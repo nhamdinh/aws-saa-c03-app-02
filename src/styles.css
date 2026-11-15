@@ -1563,3 +1563,26 @@ button:disabled {
     width: 100%;
   }
 }
+.options-list {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.option-row {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: pointer;
+}
+
+.option-text,
+.option-letter {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Không cho các icon ảnh hưởng đến thao tác chọn chữ */
+.option-row svg {
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}

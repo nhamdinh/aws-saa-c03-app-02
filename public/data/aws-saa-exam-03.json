@@ -35,9 +35,7 @@
           "text": "Create an S3 Multi-Region Access Point to identify all S3 buckets that are not versioning-enabled across Regions."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -75,9 +73,7 @@
           "text": "Use a data stream in Amazon Kinesis Data Streams in on-demand mode to capture the clickstream data. Use AWS Lambda to process the data in real time."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -116,9 +112,7 @@
           "text": "Create a customer managed key in AWS Key Management Service (AWS KMS). Configure AWS Migration Hub to use the key when the company migrates workloads."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -161,10 +155,7 @@
           "text": "Use AWS Database Migration Service (AWS DMS) to rewrite the SQL queries in the applications."
         }
       ],
-      "correctAnswers": [
-        "B",
-        "D"
-      ],
+      "correctAnswers": ["B", "D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -206,10 +197,7 @@
           "text": "Purchase a SageMaker Savings Plan."
         }
       ],
-      "correctAnswers": [
-        "E",
-        "D"
-      ],
+      "correctAnswers": ["E", "D"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -254,21 +242,11 @@
           "text": "Configure the security group for the application tier to allow inbound HTTPS traffic from the security group for the web tier."
         }
       ],
-      "correctAnswers": [
-        "E",
-        "C",
-        "F"
-      ],
+      "correctAnswers": ["E", "C", "F"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "hard",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Networking",
-          "Database",
-          "Access control"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Networking", "Database", "Access control"]
       },
       "explanation": "📝 Tóm tắt đề: Ba tầng ứng dụng web (three-tier web application) : ALB → Web tier → Application tier → Database tier Tất cả EC2 instances đều ở private subnets Database là Microsoft SQL Server Security là ưu tiên cao Cần chọn 3 cấu hình security group đúng ✅ Đáp án đúng: Configure the security group for the web tier to allow inbound HTTPS traffic from the security group for the ALB. → Đúng vì ALB cần gửi traffic HTTPS đến web tier. Web tier chỉ nhận traffic từ ALB, không phải từ internet. Configure the security group for the database tier to allow inbound Microsoft SQL Server traffic from the security group for the application tier. → Đúng vì application tier cần kết nối đến database để xử lý business logic. Database chỉ nhận kết nối từ application tier. Configure the security group for the application tier to allow inbound HTTPS traffic from the security group for the web tier. → Đúng vì web tier cần forward request đến application tier để xử lý business logic. Các đáp án sai: ❌ Configure the security group for the web tier to allow outbound HTTPS traffic to 0.0.0.0/0. → Sai vì không cần thiết và vi phạm nguyên tắc least privilege. Web tier chỉ cần gửi traffic đến application tier, không cần ra internet. ❌ Configure the security group for the database tier to allow outbound HTTPS traffic and Microsoft SQL Server traffic to the security group for the web tier. → Sai vì database không cần gửi traffic ngược lại. Database tier chỉ nhận kết nối, không khởi tạo outbound connections đến web tier. ❌ Configure the security group for the application tier to allow outbound HTTPS traffic and Microsoft SQL Server traffic to the security group for the web tier. → Sai vì application tier không gửi SQL Server traffic về web tier. Traffic flow chỉ một chiều từ web → application → database. 🔑 Tips and tricks: \"Three-tier architecture\" → Luồng traffic: ALB → Web → App → DB \"High security priority\" → Áp dụng least privilege principle \"Private subnets\" → Chỉ cho phép traffic nội bộ giữa các tiers Security Group Pattern cho 3-tier: Inbound rules : Chỉ cho phép traffic từ tier trước đó Outbound rules : Mặc định allow all, chỉ restrict khi cần thiết Database tier : Chỉ nhận kết nối, không initiate outbound connections Traffic flow : Một chiều từ ALB xuống database, không có reverse traffic"
     },
@@ -294,9 +272,7 @@
           "text": "Instruct each developer to tag all their resources with a tag that has a key of CostCenter and a value of the developer's name. Use the required-tags AWS Config managed rule to check for the tag. Create an AWS Lambda function to terminate resources that do not have the tag. Configure AWS Cost Explorer to send a daily report to each developer to monitor their spending."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -335,9 +311,7 @@
           "text": "Purchase an EC2 Instance Savings Plan. Connect the Lambda functions to the private subnets that contain the EC2 instances."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -380,21 +354,11 @@
           "text": "Add a Cache-Control max-age directive of 24 hours to the objects in Amazon S3. On deployment, create a CloudFront invalidation to clear any changed files from edge caches."
         }
       ],
-      "correctAnswers": [
-        "D",
-        "E"
-      ],
+      "correctAnswers": ["D", "E"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon S3",
-          "AWS Lambda",
-          "Amazon CloudFront",
-          "Caching",
-          "Serverless",
-          "Storage"
-        ]
+        "tags": ["Amazon S3", "AWS Lambda", "Amazon CloudFront", "Caching", "Serverless", "Storage"]
       },
       "explanation": "📝 Tóm tắt đề: Trang web tĩnh (static website) trên S3 + CloudFront CloudFront default TTL = 0 giây (không cache) Cần caching để cải thiện performance Đảm bảo nội dung cũ không được phục vụ quá vài phút sau deployment Chọn 2 đáp án ✅ Đáp án đúng: Set the CloudFront default TTL to 2 minutes. Thiết lập TTL 2 phút cho CloudFront đáp ứng yêu cầu cache để tăng performance, đồng thời đảm bảo nội dung cũ không tồn tại quá lâu (chỉ vài phút). Add a Cache-Control max-age directive of 24 hours to the objects in Amazon S3. On deployment, create a CloudFront invalidation to clear any changed files from edge caches. Cache-Control max-age=24h cho phép cache lâu hơn để tối ưu performance. Khi deployment, dùng CloudFront invalidation để xóa ngay nội dung cũ, đảm bảo không phục vụ stale content. Các đáp án sai: ❌ Set a default TTL of 2 minutes on the S3 bucket. → S3 bucket không có tính năng set TTL. TTL chỉ được cấu hình ở CloudFront level. ❌ Add a Cache-Control private directive to the objects in Amazon S3. → Cache-Control private ngăn không cho cache tại shared caches (như CloudFront), trái ngược với yêu cầu muốn caching. ❌ Create an AWS Lambda@Edge function to add an Expires header to HTTP responses. → Lambda@Edge phức tạp và không cần thiết khi có thể dùng CloudFront TTL và Cache-Control headers đơn giản hơn. 🔑 Tips and tricks: \" Static website + performance \" → CloudFront caching \" Stale content + deployment \" → CloudFront invalidation \" TTL control \" → Cache-Control max-age headers CloudFront Caching Strategy: TTL ngắn (vài phút) cho nội dung thay đổi thường xuyên TTL dài (24h) + invalidation cho nội dung ít thay đổi Best Practice cho Static Website: Dùng Cache-Control max-age dài để tối ưu bandwidth Kết hợp CloudFront invalidation khi deployment để đảm bảo fresh content Tránh TTL = 0 vì mất lợi ích caching 📖 Reference: CloudFront Expiration Individual Objects Controlling how long Amazon S3 content is cached by Amazon CloudFront"
     },
@@ -420,9 +384,7 @@
           "text": "Share an Amazon CloudWatch dashboard that includes the requested table visual. Configure CloudWatch to use Amazon Athena to query the new report."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -465,10 +427,7 @@
           "text": "Configure an Amazon AP! Gateway REST API with a usage plan."
         }
       ],
-      "correctAnswers": [
-        "B",
-        "C"
-      ],
+      "correctAnswers": ["B", "C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -507,9 +466,7 @@
           "text": "Configure AWS Shield."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -546,9 +503,7 @@
           "text": "Migrate the website from Amazon S3 to Amazon EC2 instances that run Windows Server. Use Internet Information Services (IIS) for Windows Server to host the webpage. Use client-side scripting to build the contact form. Integrate the form with Amazon WorkMail."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -591,10 +546,7 @@
           "text": "Configure new EC2 instances in a different Availability Zone. Use Amazon Route 53 to route traffic to all instances."
         }
       ],
-      "correctAnswers": [
-        "D",
-        "A"
-      ],
+      "correctAnswers": ["D", "A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -632,9 +584,7 @@
           "text": "Deploy a NAT gateway to access the S3 buckets."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
@@ -673,9 +623,7 @@
           "text": "Create an Auto Scaling group and an ELB in the DR Region. Configure the DynamoDB table as a global table. Create an Amazon CloudWatch alarm with an evaluation period of 10 minutes to invoke an AWS Lambda function that updates Amazon Route 53 to point to the DR Region's ELB."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -714,9 +662,7 @@
           "text": "Set up Amazon GuardDuty in the account to monitor all EC2 instances. Deploy AWS Config to automate patch installations on the EC2 instances."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -755,18 +701,11 @@
           "text": "Create an organization in AWS Organizations in the management account with the default policy. Create a service control policy (SCP) that denies the launch of large EC2 instances, and apply it to the AWS accounts."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "AWS IAM",
-          "AWS Organizations",
-          "Access control"
-        ]
+        "tags": ["Amazon EC2", "AWS IAM", "AWS Organizations", "Access control"]
       },
       "explanation": "📝 Tóm tắt đề: Development team sử dụng multiple AWS accounts (dev, staging, production) Team members launch large EC2 instances nhưng underutilized (không sử dụng hết) Cần prevent large instances được launch trong all accounts Yêu cầu LEAST operational overhead ✅ Đáp án đúng: Create an organization in AWS Organizations in the management account with the default policy. Create a service control policy (SCP) that denies the launch of large EC2 instances, and apply it to the AWS accounts. AWS Organizations với Service Control Policies (SCPs) được thiết kế để manage permissions across multiple accounts SCP có thể deny specific actions (như launch large instances) ở organization level Centralized management - chỉ cần config 1 lần, apply cho tất cả accounts LEAST operational overhead vì không cần update từng account riêng lẻ Inherit by default - new accounts sẽ tự động có policy này Các đáp án sai: ❌ Update the IAM policies to deny the launch of large EC2 instances. Apply the policies to all users. → Phải update IAM policies trong từng account riêng lẻ cho tất cả users. High operational overhead và khó maintain khi có nhiều accounts. ❌ Define a resource in AWS Resource Access Manager that prevents the launch of large EC2 instances. → Resource Access Manager (RAM) dùng để share resources across accounts, không có khả năng prevent/deny actions như launch instances. ❌ Create an IAM role in each account that denies the launch of large EC2 instances. Grant the developers IAM group access to the role. → Phải tạo IAM role trong từng account, rất nhiều operational overhead. Ngoài ra logic này cũng không đúng - role để deny thì không practical. 🔑 Tips and tricks: \"Multiple AWS accounts\" + \"centralized control\" → AWS Organizations + SCP \"LEAST operational overhead\" + \"all accounts\" → SCP (1 policy applies to many accounts) \"Prevent/deny actions across accounts\" → Service Control Policies AWS RAM = resource sharing, không phải permission control SCP = organizational level permissions, IAM = account level permissions Organizations pattern : Management account → Create SCP → Apply to OUs/accounts 📖 Reference: Managing AWS Organizations Service Control Policies"
     },
@@ -792,9 +731,7 @@
           "text": "Configure AWS Directory Service for Microsoft Active Directory for authentication. Implement Lambda@Edge for authorization. Use AWS Elastic Beanstalk to serve the web application globally."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -831,19 +768,11 @@
           "text": "Create two policy documents by using the AWS Management Console in each account. Assign the policy to developers who need access."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "Amazon EC2",
-          "AWS IAM",
-          "Serverless",
-          "Access control"
-        ]
+        "tags": ["Amazon S3", "Amazon EC2", "AWS IAM", "Serverless", "Access control"]
       },
       "explanation": "📝 Tóm tắt đề: Two AWS accounts : Production và Development Cần push code changes từ Development account tới Production account Alpha phase : chỉ 2 senior developers cần access Production Beta phase : more developers sẽ cần access để testing Cần solution scale được theo phases ✅ Đáp án đúng: Create an IAM role in the Production account. Define a trust policy that specifies the Development account. Allow developers to assume the role. Cross-account role là best practice cho access giữa multiple AWS accounts IAM role trong Production account đảm bảo Production account control permissions Trust policy specify Development account cho phép users từ Development assume role Scalable : có thể add/remove developers dễ dàng bằng cách modify trust policy hoặc group membership Security : temporary credentials thay vì permanent access keys 🔧 Setup Phase: Create IAM Role \"ProdDeployRole\" in Production Account (222222222222) Define Trust Policy allowing Development Account (111111111111) to assume role Attach permissions policies to role (EC2, S3, Lambda deployment permissions) Create IAM Group \"ProdAccess\" in Development Account with AssumeRole permission Các đáp án sai: ❌ Create two policy documents by using the AWS Management Console in each account. Assign the policy to developers who need access. → Không rõ ràng về cross-account access mechanism. Policy documents alone không giải quyết được cross-account authentication. ❌ Create an IAM role in the Development account. Grant the IAM role access to the Production account. Allow developers to assume the role. → Sai direction. Role nên tạo trong Production account để Production control access permissions, không phải Development account control Production. ❌ Create an IAM group in the Production account. Add the group as a principal in a trust policy that specifies the Production account. Add developers to the group. → Developers không thể directly join group trong Production account khi họ là users của Development account. Trust policy specify Production account cũng sai logic. 🔑 Tips and tricks: \"Cross-account access\" → IAM Role với Trust Policy \"Production account control\" → Role tạo trong Production account \"Development account users\" → Trust policy specify Development account Cross-account pattern : Role in target account + Trust policy specify source account Best practice : Production account always controls who can access Production resources Scalability : Role-based access dễ manage hơn individual user permissions 📖 Reference: IAM tutorial: Delegate access across AWS accounts using IAM roles"
     },
@@ -869,9 +798,7 @@
           "text": "Create an Amazon Simple Queue Service (Amazon SQS) FIFO queue. Put all the orders in the SQS queue. Configure an AWS Lambda function as the target to process the orders."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -917,11 +844,7 @@
           "text": "Set up an AWS Glue crawler to create a table based on the data that is in Amazon S3."
         }
       ],
-      "correctAnswers": [
-        "E",
-        "F",
-        "C"
-      ],
+      "correctAnswers": ["E", "F", "C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
@@ -960,9 +883,7 @@
           "text": "Use Amazon Inspector reporting to generate EBS volume recommendations for optimization."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -1001,9 +922,7 @@
           "text": "Create an AWS Direct Connect connection between the VPC and an S3 regional endpoint."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -1042,19 +961,11 @@
           "text": "Use the compute optimized instance family for the application. Use the memory optimized instance family for the database."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Cost optimization",
-          "Migration",
-          "Caching",
-          "Database",
-          "Storage"
-        ]
+        "tags": ["Cost optimization", "Migration", "Caching", "Database", "Storage"]
       },
       "explanation": "📝 Tóm tắt đề: SAP application với SQL Server database trong on-premises environment Muốn migrate application và database server lên AWS Cần instance type đáp ứng high demands của SAP database Performance data cho thấy both SAP application và database có high memory utilization ✅ Đáp án đúng: Use the memory optimized instance family for both the application and the database. SAP applications nổi tiếng về yêu cầu high memory để cache data và maintain performance SQL Server database cũng benefit greatly từ large memory cho buffer pools và caching Performance data confirms cả hai components đều có high memory utilization Memory optimized instances (R-series, X-series) được thiết kế specifically cho workloads như SAP và in-memory databases Consistent instance family cho cả app và DB giúp simplified management và cost optimization Các đáp án sai: ❌ Use the compute optimized instance family for the application. Use the memory optimized instance family for the database. → SAP applications cũng require high memory, không chỉ compute power. Performance data đã confirm high memory usage cho cả application. ❌ Use the storage optimized instance family for both the application and the database. → Storage optimized instances (I-series) focus vào high sequential read/write performance, không address memory requirements mà performance data đã chỉ ra. ❌ Use the high performance computing (HPC) optimized instance family for the application. Use the memory optimized instance family for the database. → HPC optimized instances designed cho scientific computing workloads, không phù hợp cho SAP business applications. SAP cần memory hơn là HPC capabilities. 🔑 Tips and tricks: \"SAP\" + \"high memory utilization\" → Memory optimized instances \"SQL Server database\" + \"high memory\" → Memory optimized instances"
     },
@@ -1080,9 +991,7 @@
           "text": "Create a second Aurora DB cluster. Configure a copy job to replicate the users’ data to the new database. Update the application to use the second database to read the data."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -1121,9 +1030,7 @@
           "text": "Write an AWS Lambda function to create an RDS snapshot every day."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1162,19 +1069,11 @@
           "text": "Configure the S3 bucket to use dual-layer server-side encryption with AWS KMS keys (SSE-KMS). Configure the application to use the S3 bucket to store the archival files."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "AWS KMS",
-          "Encryption",
-          "Access control",
-          "Storage"
-        ]
+        "tags": ["Amazon S3", "AWS KMS", "Encryption", "Access control", "Storage"]
       },
       "explanation": "📝 Tóm tắt đề: Application tạo sensitive archival data files Muốn encrypt data files và đảm bảo third parties không có access to data before encryption Data phải được encrypted trước khi sent to AWS Đã tạo S3 bucket sẵn ✅ Đáp án đúng: Configure the application to use client-side encryption with a key stored in AWS Key Management Service (AWS KMS). Configure the application to store the archival files in the S3 bucket. Client-side encryption đảm bảo data được encrypt trước khi leave application environment Third parties không có access đến unencrypted data vì encryption happens tại client side KMS key management provides secure key storage và rotation capabilities Data encrypted in transit và at rest với complete control over encryption process Architecture: Các đáp án sai: ❌ Configure the S3 bucket to use client-side encryption with an Amazon S3 managed encryption key. Configure the application to use the S3 bucket to store the archival files. → \"Client-side encryption with S3 managed key\" không chính xác. S3 managed keys dành cho server-side encryption. Client-side encryption cần customer-managed keys. ❌ Configure the S3 bucket to use server-side encryption with AWS KMS keys (SSE-KMS). Configure the application to use the S3 bucket to store the archival files. → Server-side encryption nghĩa là data travel unencrypted đến AWS, sau đó mới được encrypt. Vi phạm requirement về third parties không access data before encryption. ❌ Configure the S3 bucket to use dual-layer server-side encryption with AWS KMS keys (SSE-KMS). Configure the application to use the S3 bucket to store the archival files. → Vẫn là server-side encryption, không giải quyết requirement về encrypting data before sending to AWS. 🔑 Tips and tricks: \"Third parties không access before encryption\" → Client-side encryption \"Encrypt before sent to AWS\" → Client-side encryption required Server-side encryption = data encrypted after reaching AWS Client-side encryption = data encrypted before leaving customer environment 📖 Reference: Protecting data by using client-side encryption"
     },
@@ -1200,9 +1099,7 @@
           "text": "Provision an Amazon RDS for MySQL DB instance with Provisioned IOPS SSD storage. Monitor write operation metrics by using Amazon CloudWatch. Adjust the provisioned IOPS if necessary."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -1241,9 +1138,7 @@
           "text": "Create a single NAT gateway in a public subnet. In the route tables for the private subnets, add a default route that points to the NAT gateway."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1286,10 +1181,7 @@
           "text": "Review the Trusted Advisor checks for compute optimization. Crosscheck the results by using AWS Compute Optimizer."
         }
       ],
-      "correctAnswers": [
-        "D",
-        "C"
-      ],
+      "correctAnswers": ["D", "C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -1326,18 +1218,11 @@
           "text": "Two AWS Direct Connect connections from each of the primary and secondary data centers terminating at two Direct Connect locations on two separate devices."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon VPC",
-          "AWS Direct Connect",
-          "Networking",
-          "High availability"
-        ]
+        "tags": ["Amazon VPC", "AWS Direct Connect", "Networking", "High availability"]
       },
       "explanation": "📝 Tóm tắt đề: Company có primary và secondary data centers cách nhau 500 miles Kết nối với high-speed cáp quang Cần highly available và secure network connection giữa data centers và VPC on AWS Mission-critical workload yêu cầu maximum resiliency ✅ Đáp án đúng: Two AWS Direct Connect connections from each of the primary and secondary data centers terminating at two Direct Connect locations on two separate devices. Maximum resiliency với multiple layers dự phòng 4 total Direct Connect connections (2 từ mỗi data center) 2 separate Direct Connect locations loại bỏ rủi ro lỗi từ một địa điểm 2 separate devices tại mỗi location loại bỏ rủi ro lỗi từ một thiết bị Geographic redundancy với cả primary và secondary data centers được kết nối Mission-critical workload protection với mức độ chịu lỗi cao nhất Architecture: Các đáp án sai: ❌ Two AWS Direct Connect connections from the primary data center terminating at two Direct Connect locations on two separate devices. → Chỉ kết nối từ primary data center, thiếu tính dự phòng về mặt địa lý. Nếu primary data center gặp sự cố thì mất kết nối hoàn toàn. ❌ A single AWS Direct Connect connection from each of the primary and secondary data centers terminating at one Direct Connect location on the same device. → Single point of failure tại Direct Connect location và device level. Không đạt maximum resiliency requirement. ❌ A single AWS Direct Connect connection from each of the primary and secondary data centers terminating at one Direct Connect location on two separate devices. → Vẫn có single point of failure tại Direct Connect location level. Separate devices không đủ khi chỉ có 1 location. 🔑 Tips and tricks: \"Maximum resiliency\" + \"mission-critical\" → Multiple redundancy layers \"Primary và secondary data centers\" → Both locations cần connectivity Direct Connect resiliency = Multiple connections + Multiple locations + Multiple devices Single point of failure elimination across all components Geographic redundancy important cho mission-critical workloads 📖 Reference: AWS Direct Connect Resiliency Toolkit"
     },
@@ -1363,17 +1248,11 @@
           "text": "Configure the EC2 instances to be part of a cluster placement group."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "Networking",
-          "Cost optimization"
-        ]
+        "tags": ["Amazon EC2", "Networking", "Cost optimization"]
       },
       "explanation": "📝 Tóm tắt đề: High performance computing (HPC) workload trên EC2 instances Yêu cầu low-latency network performance Cần high network throughput Tightly coupled node-to-node communication ✅ Đáp án đúng: Configure the EC2 instances to be part of a cluster placement group. Cluster placement groups được thiết kế chuyên biệt cho HPC workloads Low latency với instances được đặt gần nhau physically trong cùng AZ High bandwidth (10 Gbps network performance) giữa instances Tightly coupled communication được optimize với minimal network hops Same rack placement khi có thể để minimize latency Các đáp án sai: ❌ Launch the EC2 instances with Dedicated Instance tenancy. → Dedicated tenancy cung cấp hardware isolation nhưng không optimize network performance hay latency giữa instances. Không address HPC communication requirements. ❌ Launch the EC2 instances as Spot Instances. → Spot instances là pricing model, không ảnh hưởng đến network performance. HPC workloads thường cần stability, Spot instances có thể bị interrupted. ❌ Configure an On-Demand Capacity Reservation when the EC2 instances are launched. → Capacity reservation đảm bảo availability nhưng không improve network performance hay latency cho HPC workloads. 🔑 Tips and tricks: \"HPC workload\" + \"low latency\" + \"high throughput\" → Cluster placement groups \"Tightly coupled node-to-node\" → Physical proximity cần thiết \"Network performance\" cho HPC → Placement groups optimize này Dedicated tenancy = hardware isolation, không phải network optimization Spot instances = cost optimization, không phải performance optimization Capacity reservation = availability guarantee, không phải performance 📖 Reference: Placement groups for your Amazon EC2 instances"
     },
@@ -1399,19 +1278,11 @@
           "text": "Create a new S3 bucket that is configured to host a public static website. Migrate the operations data to the new S3 bucket. Share the S3 website URL with the external consultant."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "AWS IAM",
-          "Migration",
-          "Access control",
-          "Storage"
-        ]
+        "tags": ["Amazon S3", "AWS IAM", "Migration", "Access control", "Storage"]
       },
       "explanation": "📝 Tóm tắt đề: Company lưu operations data trong S3 bucket External consultant cần access annual report trong S3 bucket Consultant chỉ cần access for 7 days cho annual audit Cần allow access only to the report (không phải toàn bộ bucket) Yêu cầu MOST operational efficiency ✅ Đáp án đúng: Generate a presigned URL that has the required access to the location of the report on the S3 bucket. Share the presigned URL with the external consultant. Presigned URL cho phép temporary access đến specific object trong S3 Time-limited (có thể set expiration exactly 7 days) Object-specific access - chỉ access được report, không phải entire bucket No IAM management cần thiết cho external user Automatically expires sau 7 days, không cần manual cleanup Most operationally efficient - minimal setup và automatic cleanup Architecture: Các đáp án sai: ❌ Create a new S3 bucket that is configured to host a public static website. Migrate the operations data to the new S3 bucket. Share the S3 website URL with the external consultant. → Migrate toàn bộ data là unnecessary và complex. Public website expose data publicly, không secure cho confidential operations data. ❌ Enable public access to the S3 bucket for 7 days. Remove access to the S3 bucket when the external consultant completes the audit. → Expose entire bucket publicly là rủi ro security lớn. Ví phạm nguyên tắc đặc quyền tối thiểu - consultant chỉ cần access to specific report. ❌ Create a new IAM user that has access to the report in the S3 bucket. Provide the access keys to the external consultant. Revoke the access keys after 7 days. → High operational overhead: create IAM user, manage permissions, distribute keys, manual cleanup. Security risk với long-lived access keys. 🔑 Tips and tricks: \"External consultant\" + \"temporary access\" → Presigned URLs \"Only the report\" + \"7 days\" → Object-specific, time-limited access \"MOST operational efficiency\" → Automatic expiration, no manual cleanup Presigned URLs perfect cho temporary, granular access Avoid public access cho sensitive operations data IAM users add unnecessary management overhead cho short-term access 📖 Reference: Download and upload objects with presigned URLs Sharing objects with presigned URLs"
     },
@@ -1437,17 +1308,11 @@
           "text": "Request an Amazon issued public certificate from AWS Certificate Manager (ACM) in the us-east-1 Region."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon CloudFront",
-          "AWS Certificate Manager",
-          "Cost optimization"
-        ]
+        "tags": ["Amazon CloudFront", "AWS Certificate Manager", "Cost optimization"]
       },
       "explanation": "📝 Tóm tắt đề: Muốn configure CloudFront distribution để sử dụng SSL/TLS certificates Không muốn dùng default domain name cho distribution Muốn sử dụng different domain name (custom domain) Yêu cầu deploy certificate without incurring additional costs ✅ Đáp án đúng: Request an Amazon issued public certificate from AWS Certificate Manager (ACM) in the us-east-1 Region. Amazon-issued public certificates từ ACM là hoàn toàn free us-east-1 region required cho CloudFront certificates - đây là requirement bắt buộc Public certificate cần thiết để validate custom domain name publicly No additional costs vì ACM public certificates không tính phí Custom domain support với public certificate validation Các đáp án sai: ❌ Request an Amazon issued private certificate from AWS Certificate Manager (ACM) in the us-east-1 Region. → Private certificates từ ACM có monthly charges ($400/month cho private CA). Không meet requirement \"without additional costs\". ❌ Request an Amazon issued private certificate from AWS Certificate Manager (ACM) in the us-west-1 Region. → Sai region (CloudFront requires us-east-1) và private certificates có cost. ❌ Request an Amazon issued public certificate from AWS Certificate Manager (ACM) in the us-west-1 Region. → Sai region. CloudFront chỉ accept certificates từ us-east-1 region. 🔑 Tips and tricks: \"CloudFront\" + \"SSL certificate\" → ACM certificate trong us-east-1 \"Custom domain\" + \"no additional costs\" → Public certificate (free) \"Private certificate\" = paid service ($400+/month) \"Public certificate\" = free từ ACM CloudFront certificate region requirement = us-east-1 only Custom domain cần public certificate để domain validation 📖 Reference: Requirements for using SSL/TLS certificates with CloudFront"
     },
@@ -1473,9 +1338,7 @@
           "text": "Create a database user with a user name and password. Add parameters for the database user name and password to the CloudFormation template. Pass the parameters to the EC2 instances when the instances are launched."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -1513,9 +1376,7 @@
           "text": "Use AWS Firewall Manager to perform threat detection. Configure Amazon EventBridge to filter for Firewall Manager findings and to invoke an AWS Lambda function to adjust the AWS WAF web ACL."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -1554,9 +1415,7 @@
           "text": "Update the EC2 user data in the Auto Scaling group lifecycle policy to copy the website assets from the EC2 instance that was launched most recently. Configure the ALB to make changes to the website assets only in the newest EC2 instance."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1595,9 +1454,7 @@
           "text": "Create an Amazon Aurora Serverless cluster. Develop an AWS Service Catalog product to launch databases in the cluster with the default capacity settings. Grant the developers access to the product."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -1635,9 +1492,7 @@
           "text": "Use Amazon DynamoDB to store the data. Use PartiQL to query the data to identify security risks."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -1676,9 +1531,7 @@
           "text": "Use AWS Config to set lifecycle management to take snapshots of all data sources on a schedule."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1717,9 +1570,7 @@
           "text": "Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -1758,9 +1609,7 @@
           "text": "Store the password in AWS Secrets Manager. Enable automatic rotation on the secret."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -1799,18 +1648,11 @@
           "text": "Increase the minimum and maximum number of EC2 instances in the Auto Scaling group during the peak demand period."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Amazon SNS",
-          "Monitoring"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Amazon SNS", "Monitoring"]
       },
       "explanation": "📝 Tóm tắt đề: Application chạy trên EC2 instances trong Auto Scaling group sau ELB load balancer Company anticipates spike in traffic during holiday hàng năm dựa trên application history Cần strategy để Auto Scaling group proactively increases capacity Mục tiêu minimize performance impact cho application users ✅ Đáp án đúng: Create a recurring scheduled action to scale up the Auto Scaling group before the expected period of peak demand. Scheduled scaling cho phép mở rộng chủ động trước khi traffic tăng đột biến xảy ra Recurring action có thể thiết lập cho mô hình holiday hàng năm Proactive approach đảm bảo capacity sẵn sàng trước peak demand Minimize performance impact vì instances đã được provision trước Predictable pattern phù hợp với traffic spikes trong holiday đã biết Các đáp án sai: ❌ Create an Amazon CloudWatch alarm to scale up the EC2 instances when CPU utilization exceeds 90%. Đây là reactive scaling (phản ứng), không phải proactive(chủ động). Khi CPU đạt 90% thì performance đã bị impact. Scaling takes time để provision new instances. ❌ Increase the minimum and maximum number of EC2 instances in the Auto Scaling group during the peak demand period. Manual process require human intervention để change configuration. Không tự động và có nguy cơ lỗi người dùng hoặc vấn đề về thời gian. ❌ Configure an Amazon Simple Notification Service (Amazon SNS) notification to send alerts when there are autoscaling:EC2_INSTANCE_LAUNCH events. SNS notification chỉ là monitoring tool, không thực sự scale capacity. Không giải quyết yêu cầu mở rộng chủ động. 🔑 Tips and tricks: \"Proactively increases capacity\" → Scheduled scaling \"Predictable traffic spike\" → Schedule trước known events \"Holiday each year\" → Recurring scheduled actions \"Minimize performance impact\" → Scale trước khi cần, không react sau 📖 Reference: Scheduled scaling for Amazon EC2 Auto Scaling"
     },
@@ -1836,9 +1678,7 @@
           "text": "Create an AWS Lambda function that scans the DynamoDB table and uses Amazon Simple Notification Service (Amazon SNS) to send email messages to employees when necessary. Schedule this Lambda function to run every day."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1877,9 +1717,7 @@
           "text": "Amazon Elastic File System (Amazon EFS)"
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1918,9 +1756,7 @@
           "text": "Migrate the web application to two Amazon EC2 instances across two Availability Zones behind an Application Load Balancer. Migrate the database to Amazon RDS for Microsoft SQL Server with read replicas in both Availability Zones."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -1959,9 +1795,7 @@
           "text": "Create a VPC in another Region. Establish a cross-Region VPC peer. Run a nightly rsync to copy data from the original Region to the new Region."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -2000,9 +1834,7 @@
           "text": "Configure AWS Security Hub for all Regions. Create an AWS Config rule to analyze the data that is in Amazon S3."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -2041,9 +1873,7 @@
           "text": "Amazon EC2 instances and AWS Elastic IP addresses"
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -2080,9 +1910,7 @@
           "text": "Provision a transit gateway. Place transit gateway attachments in the private subnets where the Lambda function is running."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -2121,9 +1949,7 @@
           "text": "Configure Amazon Elastic Block Store (Amazon EBS) encryption and Amazon RDS encryption with AWS Key Management Service (AWS KMS) keys to encrypt instance and database volumes."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -2162,9 +1988,7 @@
           "text": "Mount an Amazon Elastic File System (Amazon EFS) file system across all the EC2 instances. Instruct the employees to access the files from the EC2 instances."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -2203,9 +2027,7 @@
           "text": "An Amazon Route 53 simple routing policy"
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -2244,18 +2066,11 @@
           "text": "Set up VPC peering connections between each VPC. Update each associated subnet's route table"
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon VPC",
-          "AWS Site-to-Site VPN",
-          "AWS Transit Gateway",
-          "Networking"
-        ]
+        "tags": ["Amazon VPC", "AWS Site-to-Site VPN", "AWS Transit Gateway", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Cần connect several VPCs trong us-east-1 Region VPCs span hundreds of AWS accounts Networking team có own AWS account để manage cloud network Yêu cầu MOST operationally efficient solution ✅ Đáp án đúng: Create an AWS Transit Gateway in the networking team's AWS account. Configure static routes from each VPC. AWS Transit Gateway được thiết kế chuyên biệt cho large-scale VPC connectivity Centralized management trong networking team's account Hub-and-spoke model thay vì mesh connectivity giữa hundreds of VPCs Cross-account sharing cho phép VPCs từ different accounts connect đến central Transit Gateway Most operationally efficient cho scale lớn với hundreds of accounts Architectural diagram Các đáp án sai: ❌ Set up VPC peering connections between each VPC. Update each associated subnet's route table . VPC peering tạo mesh topology với n(n-1)/2 connections. Với hundreds of VPCs = thousands of peering connections. Extremely complex route table management và operational overhead. ❌ Configure a NAT gateway and an internet gateway in each VPC to connect each VPC through the internet . Routing qua internet không secure cho internal VPC communication. Higher latency, security risks, và không phải best practice cho VPC-to-VPC connectivity. ❌ Deploy VPN gateways in each VPC. Create a transit VPC in the networking team's AWS account to connect to each VPC. VPN gateways trong each VPC tạo high operational overhead. Transit VPC approach là older pattern được replaced bởi Transit Gateway với better performance và management. 🔑 Tips and tricks: \"Hundreds of accounts\" + \"several VPCs\" → AWS Transit Gateway"
     },
@@ -2281,9 +2096,7 @@
           "text": "Create an Amazon Aurora MySQL Multi-AZ DB cluster with multiple read replicas. Configure the application to use the reader endpoint for reports."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -2322,9 +2135,7 @@
           "text": "Create a VPN connection between the on-premises NAS system and the nearest AWS Region. Transfer the data over the VPN connection."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -2362,9 +2173,7 @@
           "text": "Create an AWS Transfer Family server with SFTP endpoints. Choose the AWS Directory Service option as the identity provider. Use AD Connector to connect the on-premises Active Directory."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -2402,9 +2211,7 @@
           "text": "Implement AWS Direct Connect."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -2442,9 +2249,7 @@
           "text": "Use an Amazon S3 bucket to store the datasets. Use Amazon Athena to perform SQL JOIN queries to find connections."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -2482,9 +2287,7 @@
           "text": "Create an S3 Lifecycle rule to transition objects to the S3 Intelligent-Tiering storage class."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -2522,9 +2325,7 @@
           "text": "Use AWS App2Container (A2C) to containerize the job. Run the job as an Amazon Elastic Container Service (Amazon ECS) task on AWS Fargate with 0.5 virtual CPU (vCPU) and 1 GB of memory."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -2562,19 +2363,11 @@
           "text": "Configure the cluster storage type as Provisioned IOPS."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon Aurora",
-          "Cost optimization",
-          "Serverless",
-          "Database",
-          "Storage"
-        ]
+        "tags": ["Amazon Aurora", "Cost optimization", "Serverless", "Database", "Storage"]
       },
       "explanation": "📝 Tóm tắt đề: Aurora PostgreSQL Serverless v2 cluster sẽ receive large amounts of traffic Muốn optimize storage performance khi load increases Yêu cầu MOST cost-effectively ✅ Đáp án đúng: Configure the cluster to use the Aurora I/O-Optimized storage configuration. Aurora I/O-Optimized được thiết kế chuyên biệt cho high I/O workloads Better cost-effectiveness cho applications với high I/O operations vì pricing model khác Optimized performance cho large traffic volumes với reduced I/O costs Automatic scaling của I/O performance without manual intervention Most suitable cho scenarios với \"large amounts of traffic\" Các đáp án sai: ❌ Configure the cluster to use the Aurora Standard storage configuration. → Aurora Standard tính phí per I/O request, có thể expensive với large traffic volumes. Không optimize cho high I/O workloads. ❌ Configure the cluster storage type as Provisioned IOPS. → Provisioned IOPS require pre-allocation và payment cho specific IOPS capacity. Higher costs và less flexible cho variable workloads trong Serverless v2. ❌ Configure the cluster storage type as General Purpose. → General Purpose storage có performance limitations và burstable IOPS. Không optimal cho consistently high traffic applications. 🔑 Tips and tricks: \"Large amounts of traffic\" → High I/O requirements \"Aurora Serverless v2\" + \"cost-effective\" → I/O-Optimized better pricing model 📖 Reference: Storage configurations for Amazon Aurora DB clusters"
     },
@@ -2600,19 +2393,11 @@
           "text": "Use AWS Directory Service and create a two-way trust relationship with the company's self-managed Active Directory."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "AWS IAM",
-          "AWS Organizations",
-          "Migration",
-          "Access control"
-        ]
+        "tags": ["Amazon EC2", "AWS IAM", "AWS Organizations", "Migration", "Access control"]
       },
       "explanation": "📝 Tóm tắt đề: Company migrate từ on-premises Microsoft Active Directory lên AWS Applications deploy trong multiple AWS accounts managed bởi AWS Organizations Security team cần single sign-on solution across all AWS accounts Company must continue to manage users và groups trong on-premises Active Directory ✅ Đáp án đúng: Enable AWS IAM Identity Center. Configure a two-way forest trust relationship to connect the company's self-managed Active Directory with IAM Identity Center by using AWS Directory Service for Microsoft Active Directory. AWS IAM Identity Center (formerly AWS SSO) là solution chuyên biệt cho single sign-on across multiple AWS accounts Two-way forest trust cho phép users và groups từ on-premises AD được used trong AWS Continue managing users trong on-premises - không cần migrate users/groups AWS Directory Service acts as bridge giữa on-premises AD và IAM Identity Center Centralized SSO across all accounts trong Organizations Architecture: Các đáp án sai: ❌ Create an Enterprise Edition Active Directory in AWS Directory Service for Microsoft Active Directory. Configure the Active Directory to be the identity source for IAM Identity Center. → Tạo new AD trong AWS yêu cầu migrating users/groups, không meet requirement về continuing to manage users trong on-premises AD. ❌ Use AWS Directory Service and create a two-way trust relationship with the company's self-managed Active Directory. → Directory Service alone không provide SSO capabilities across multiple AWS accounts. Missing IAM Identity Center component cho centralized access management. ❌ Deploy an identity provider (IdP) on Amazon EC2. Link the IdP as an identity source within AWS IAM Identity Center. → Self-managed IdP trên EC2 có high operational overhead và complexity. Không tận dụng existing on-premises AD infrastructure hiệu quả. 🔑 Tips and tricks: \"Single sign-on\" + \"multiple AWS accounts\" → AWS IAM Identity Center \"Continue managing on-premises AD\" → Two-way trust relationship IAM Identity Center = modern SSO solution for AWS 📖 Reference: AWS Managed Microsoft AD Creating a trust relationship between your AWS Managed Microsoft AD and self-managed AD"
     },
@@ -2638,20 +2423,11 @@
           "text": "Migrate the data to the S3 bucket. Use server-side encryption with Amazon S3 managed keys (SSE-S3). Use the built-in key rotation behavior of SSE-S3 encryption keys."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon S3",
-          "AWS KMS",
-          "Encryption",
-          "Cost optimization",
-          "Migration",
-          "Storage"
-        ]
+        "tags": ["Amazon S3", "AWS KMS", "Encryption", "Cost optimization", "Migration", "Storage"]
       },
       "explanation": "📝 Tóm tắt đề: Migrate data to S3 bucket với encryption at rest requirement Encryption key must be rotated automatically every year Yêu cầu LEAST operational overhead ✅ Đáp án đúng: Create an AWS Key Management Service (AWS KMS) customer managed key. Enable automatic key rotation. Set the S3 bucket's default encryption behavior to use the customer managed KMS key. Migrate the data to the S3 bucket. KMS customer managed keys có guaranteed automatic rotation every 365 days khi enabled Documented rotation schedule meet compliance requirements cho yearly rotation SSE-KMS cung cấp encryption at rest với predictable key rotation Automatic rotation eliminates manual intervention và operational errors Các đáp án sai: ❌ Migrate the data to the S3 bucket. Use server-side encryption with Amazon S3 managed keys (SSE-S3). Use the built-in key rotation behavior of SSE-S3 encryption keys. → AWS không publish rotation frequency cho SSE-S3 keys. Không guarantee yearly rotation requirement. Built-in rotation frequency không documented. https://repost.aws/questions/QUES_1VN01TU-eRSO3LXergA/s3-managed-key-sse-s3-rotation-period ❌ Create an AWS Key Management Service (AWS KMS) customer managed key. Set the S3 bucket's default encryption behavior to use the customer managed KMS key. Migrate the data to the S3 bucket. Manually rotate the KMS key every year. → Manual rotation tạo operational overhead và risk of human error. Không meet \"least operational overhead\" requirement. ❌ Use customer key material to encrypt the data. Migrate the data to the S3 bucket. Create an AWS Key Management Service (AWS KMS) key without key material. Import the customer key material into the KMS key. Enable automatic key rotation. → Customer-provided key material không support automatic rotation trong KMS. Very high operational overhead với key material management. 🔑 Tips and tricks: \"Automatically every year\" → KMS customer managed keys với documented 365-day rotation \"Guaranteed rotation frequency\" → KMS, không phải SSE-S3 SSE-S3 = undocumented rotation frequency 📖 Reference: Using server-side encryption with AWS KMS keys (SSE-KMS) Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys"
     }

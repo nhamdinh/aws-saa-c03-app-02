@@ -35,17 +35,11 @@
           "text": "Store newer movie video files in S3 Standard. Store older movie video files in S3 Glacier Flexible Retrieval. When a user orders an older movie, retrieve the video file by using bulk retrieval."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "Amazon S3 Glacier",
-          "Cost optimization"
-        ]
+        "tags": ["Amazon S3", "Amazon S3 Glacier", "Cost optimization"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty media lưu phim trong S3 , mỗi file 1-10 GB Phải cung cấp streaming content trong 5 phút sau khi user mua Nhu cầu cao hơn cho phim < 20 năm tuổi so với phim > 20 năm tuổi Muốn minimize hosting costs dựa trên demand ✅ Đáp án đúng: Store newer movie video files in S3 Standard. Store older movie video files in S3 Standard-infrequent Access (S3 Standard-IA). When a user orders an older movie, retrieve the video file by using standard retrieval. S3 Standard cho phim mới đảm bảo truy immediate access cho nội dung có nhu cầu cao S3 Standard-IA cho phim cũ giảm chi phí lưu trữ với chi phí truy xuất cao hơn một chút Standard retrieval từ S3 Standard-IA vẫn immediate access, đáp ứng yêu cầu 5 phút Cost optimization dựa trên demand patterns - trả ít hơn cho content cũ, ít được access Các đáp án sai: ❌ Store all media content in Amazon S3. Use S3 Lifecycle policies to move media data into the Infrequent Access tier when the demand for a movie decreases. Lifecycle policies dựa trên tuổi, không phải nhu cầu thực tế. Không tính đến việc movies có thể popular bất kể age. ❌ Store newer movie video files in S3 Intelligent-Tiering. Store older movie video files in S3 Glacier Flexible Retrieval. When a user orders an older movie, retrieve the video file by using expedited retrieval. Glacier Flexible Retrieval với truy xuất nhanh vẫn mất 1-5 phút, có rủi ro không đáp ứng yêu cầu 5 phút một cách nhất quán. Expedited retrieval chỉ dành cho objects < 250 MB, không phù hợp với movie files 1-10 GB. ❌ Store newer movie video files in S3 Standard. Store older movie video files in S3 Glacier Flexible Retrieval. When a user orders an older movie, retrieve the video file by using bulk retrieval. Bulk retrieval mất 5-12 giờ, hoàn toàn không đáp ứng yêu cầu 5 phút cho streaming ngay lập tức. 🔑 Tips and tricks: \"Within 5 minutes\" → Cần truy cập ngay lập tức (Standard hoặc Standard-IA) \"Higher demand vs lower demand\" → Different storage tiers dựa trên access patterns Thời gian truy xuất Glacier = từ phút đến giờ, có rủi ro cho truy cập ngay lập tức S3 Standard-IA = truy cập ngay lập tức với chi phí lưu trữ thấp hơn"
     },
@@ -71,9 +65,7 @@
           "text": "Use Amazon Elastic Container Service (Amazon ECS). Configure Amazon ECS Service Auto Scaling to use target tracking scaling. Set the minimum capacity to 3. Set the task placement strategy type to spread with an Availability Zone attribute."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -112,9 +104,7 @@
           "text": "Enable termination protection for the EC2 instance."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -152,9 +142,7 @@
           "text": "Create an Amazon DynamoDB table. Create an AWS Lambda function that reads only the data in the files that does not contain PII. Configure the Lambda function to store the non-PII data in the DynamoDB table when a new file is written to Amazon S3. Grant the external service provider access to the DynamoDB table."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -192,9 +180,7 @@
           "text": "Switch from Aurora to Amazon RDS with Multi-AZ cluster deployment."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -233,9 +219,7 @@
           "text": "Put the EC2 instances behind Network Load Balancers (NLBs) in each Region. Deploy AWS WAF on the NLBs. Create an Amazon CloudFront distribution with an origin that uses Amazon Route 53 latency-based routing to route requests to the NLBs."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -274,9 +258,7 @@
           "text": "Deploy an Amazon EC2 instance that runs Linux and an SFTP service. Use an Amazon Elastic File System (Amazon EFS) file system for storage. Use an Auto Scaling group with the minimum number of instances and desired number of instances set to 1."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -319,10 +301,7 @@
           "text": "Use containers that are based on Amazon Elastic Kubernetes Service (Amazon EKS) for the compute layers in the architecture."
         }
       ],
-      "correctAnswers": [
-        "A",
-        "C"
-      ],
+      "correctAnswers": ["A", "C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
@@ -361,16 +340,11 @@
           "text": "Attach the SystemAdministrator resource-based policy to the IAM user group. Place each of the five designated employee IAM users in the IAM user group."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS IAM",
-          "Identity and access management"
-        ]
+        "tags": ["AWS IAM", "Identity and access management"]
       },
       "explanation": "📝 Tóm tắt đề: Solutions architect thiết kế IAM authorization model cho AWS account Company đã chỉ định five specific employees có full access to AWS services và resources Đã tạo IAM user cho mỗi employee và IAM user group Cần solution để meet requirements ✅ Đáp án đúng: Attach the AdministratorAccess identity-based policy to the IAM user group. Place each of the five designated employee IAM users in the IAM user group. AdministratorAccess là AWS managed policy cung cấp full access to all AWS services và resources Identity-based policy attach to users hoặc groups để grant permissions IAM user group approach efficient để manage permissions cho multiple users Best practice - manage permissions through groups thay vì individual users AdministratorAccess policy chính xác meet requirement \"full access\" Các đáp án sai: ❌ Attach the AdministratorAccess resource-based policy to the IAM user group. → AdministratorAccess là identity-based policy, không phải resource-based policy. ❌ Attach the SystemAdministrator identity-based policy to the IAM user group. → SystemAdministrator chỉ provide limited administrative permissions ❌ Attach the SystemAdministrator resource-based policy to the IAM user group. → SystemAdministrator chỉ provide limited administrative permissions và cũng không phải resource-based policy. 🔑 Tips and tricks: \"Full access to AWS services\" → AdministratorAccess managed policy IAM policy types → Identity-based (attach to users/groups) vs Resource-based (attach to resources) Group management → best practice cho multiple users với same permissions AWS managed policies → AdministratorAccess, ReadOnlyAccess, PowerUserAccess, SystemAdministrator SystemAdministrator chỉ provide limited administrative permissions 📖 Reference: SystemAdministrator AdministratorAccess IAM Identity-Based vs Resource-Based Policies"
     },
@@ -396,17 +370,11 @@
           "text": "Use AWS Resource Access Manager (AWS RAM) to share access to the AWS accounts with the users in the existing IdP."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
-        "tags": [
-          "AWS IAM",
-          "AWS Organizations",
-          "Identity and access management"
-        ]
+        "tags": ["AWS IAM", "AWS Organizations", "Identity and access management"]
       },
       "explanation": "📝 Tóm tắt đề: Company có AWS Organizations với 10 AWS accounts Cần provide access cho several thousand employees Company có existing identity provider (IdP) Muốn sử dụng existing IdP for authentication to AWS ✅ Đáp án đúng: Configure AWS IAM Identity Center (AWS Single Sign-On). Connect IAM Identity Center to the existing IdP. Provision users and groups from the existing IdP. IAM Identity Center được thiết kế specifically cho multi-account organizations Centralized access management across multiple AWS accounts Native integration với external IdPs (SAML, OIDC) Automatic user/group provisioning từ existing IdP via SCIM Single Sign-On experience cho users across all AWS accounts Scalable solution cho thousands of employees Architecture: Các đáp án sai: ❌ Create IAM users for the employees in the required AWS accounts. Connect IAM users to the existing IdP. Configure federated authentication for the IAM users. Creating thousands of IAM users across 10 accounts = operational overhead khổng lồ IAM users không directly federate với external IdPs Không scalable approach cho large organizations ❌ Set up AWS account root users with user email addresses and passwords that are synchronized from the existing IdP. → Root users là security risk và không được recommend cho regular user access. ❌ Use AWS Resource Access Manager (AWS RAM) to share access to the AWS accounts with the users in the existing IdP. → AWS RAM share resources giữa accounts, không provide authentication mechanism với external IdPs. 🔑 Tips and tricks: \"Multi-account + thousands of users\" → IAM Identity Center là best choice \"Existing IdP integration\" → IAM Identity Center support SAML/OIDC federation \"AWS Organizations\" → IAM Identity Center integrates natively 📖 Reference: What is IAM Identity Center? Manage an external identity provider"
     },
@@ -432,9 +400,7 @@
           "text": "Modify the security groups for the EC2 instances in the target groups behind the ALB to deny the malicious IP address."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -473,9 +439,7 @@
           "text": "Enable CloudWatch cross-account observability for the monitoring account. Deploy an AWS CloudFormation template provided by the monitoring account in each AWS account to share the data with the monitoring account."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -514,18 +478,11 @@
           "text": "Run the EC2 instances in a cluster placement group."
         }
       ],
-      "correctAnswers": [
-        "B",
-        "E"
-      ],
+      "correctAnswers": ["B", "E"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "hard",
-        "tags": [
-          "Amazon EC2",
-          "Amazon EBS",
-          "Networking"
-        ]
+        "tags": ["Amazon EC2", "Amazon EBS", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Company đang triển khai ứng dụng xử lý streaming data trong near-real time Dự định sử dụng Amazon EC2 instances cho workload Network architecture phải có thể cấu hình để cung cấp độ trễ thấp nhất có thể giữa các nodes Choose two network solutions ✅ Đáp án đúng: Enable and configure enhanced networking on each EC2 instance. Enhanced networking sử dụng Single Root I/O Virtualization (SR-IOV) để cung cấp hiệu năng mạng cao Giảm độ trễ mạng và tăng packet per second performance Lower CPU utilization cho network processing Essential cho các ứng dụng yêu cầu low latency Run the EC2 instances in a cluster placement group. Cluster placement group đặt các instances gần nhau về mặt vật lý trong cùng Availability Zone 10 Gbps network performance giữa các instances trong group Lowest possible latency giữa các instances Optimal cho high performance computing và applications cần low network latency Các đáp án sai: ❌ Group the EC2 instances in separate accounts. → Đặt instances ở các accounts riêng biệt sẽ tăng độ phức tạp và không giảm latency. ❌ Attach multiple elastic network interfaces to each EC2 instance. → Multiple ENIs không giảm latency giữa các nodes, chỉ tăng bandwidth capacity. ❌ Use Amazon Elastic Block Store (Amazon EBS) optimized instance types. → EBS optimization cải thiện storage performance, không ảnh hưởng đến network latency giữa instances. 🔑 Tips and tricks: \"Lowest possible latency\" → Cluster placement group + Enhanced networking \"Streaming data + real-time\" → Cần network optimization solutions Cluster placement group = physical proximity cho lowest latency Enhanced networking = SR-IOV cho better network performance 📖 Reference: Enhanced networking on Amazon EC2 instances Thông tin bổ sung quan trọng: Các EC2 instances được chọn phải hỗ trợ cluster networking khi được khởi chạy trong cluster placement group. Cluster placement group cung cấp low-latency networking giữa tất cả instances trong cluster. Băng thông mà EC2 instance có thể sử dụng phụ thuộc vào loại instance và thông số hiệu năng mạng của nó."
     },
@@ -551,16 +508,11 @@
           "text": "Create IAM users for daily administrative tasks. Disable the root user."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS IAM",
-          "Identity and access management"
-        ]
+        "tags": ["AWS IAM", "Identity and access management"]
       },
       "explanation": "📝 Tóm tắt đề: Company đã thành lập AWS account mới Account mới được cung cấp và không có thay đổi nào với default settings Company lo ngại về bảo mật của AWS account root user ✅ Đáp án đúng: Create IAM users for daily administrative tasks. Enable multi-factor authentication on the root user. Tạo IAM users cho các tác vụ quản trị hằng ngày là best practice bảo mật Enable MFA trên root user bảo vệ account khỏi unauthorized access Root user chỉ được sử dụng cho các tác vụ đặc biệt cần root privileges MFA adds extra layer bảo mật cho root account Không disable root user vì cần thiết cho một số specific tasks Các đáp án sai: ❌ Create IAM users for daily administrative tasks. Disable the root user. → Không thể disable root user - root user cần thiết cho một số tác vụ chỉ root mới có thể thực hiện. ❌ Generate an access key for the root user. Use the access key for daily administration tasks instead of the AWS Management Console. → Tạo access keys cho root user là security risk cao, không được khuyến nghị cho daily tasks. ❌ Provide the root user credentials to the most senior solutions architect. Have the solutions architect use the root user for daily administration tasks. → Chia sẻ root credentials vi phạm security best practices, root user không nên được dùng cho daily tasks. 🔑 Tips and tricks: \"Root user security\" → MFA + IAM users cho daily tasks \"Never disable root user\" → Root user cần thiết cho specific administrative tasks \"No access keys for root\" → Access keys cho root user là major security risk Root user chỉ dùng cho → billing, account settings, support cases đặc biệt Daily administration → luôn dùng IAM users với permissions phù hợp 📖 Reference: Root user best practices for your AWS account"
     },
@@ -586,18 +538,11 @@
           "text": "An A record in an Amazon Route 53 hosted zone pointing to an Elastic IP address."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Amazon Route 53",
-          "Networking"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Amazon Route 53", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Company đang thiết kế web service mới sẽ chạy trên EC2 instances phía sau ELB load balancer Nhiều web service clients chỉ có thể kết nối tới IP addresses được ủy quyền trên firewalls của họ Cần giải pháp để đáp ứng nhu cầu của clients ✅ Đáp án đúng: A Network Load Balancer with an associated Elastic IP address. Network Load Balancer có thể được gán static Elastic IP addresses Elastic IP addresses cung cấp địa chỉ IP cố định mà clients có thể whitelist trên firewalls NLB hoạt động ở Layer 4 và preserve source IP addresses Static IP requirement được đáp ứng hoàn hảo bởi NLB + EIP combination High performance và low latency cho web service traffic Architecture: Các đáp án sai: ❌ An Application Load Balancer with an associated Elastic IP address. → ALB không hỗ trợ static Elastic IP addresses - ALB sử dụng dynamic IP addresses. ❌ An A record in an Amazon Route 53 hosted zone pointing to an Elastic IP address. → Chỉ có DNS record không giải quyết được vấn đề cần load balancing cho multiple EC2 instances. ❌ An EC2 instance with a public IP address running as a proxy in front of the load balancer. → Tạo thêm single point of failure và tăng độ phức tạp không cần thiết cho architecture. 🔑 Tips and tricks: \"IP addresses authorized on firewalls\" → Cần static IP addresses \"Static IP requirement\" → Network Load Balancer + Elastic IP ALB vs NLB → ALB không hỗ trợ static IPs, NLB có thể Firewall whitelist → Static IPs essential cho corporate security policies 📖 Reference: How do I attach an Elastic IP address to new or existing internet-facing Network Load Balancers?"
     },
@@ -623,9 +568,7 @@
           "text": "Download AWS-provided root certificates. Provide the certificates in all connections to the RDS instance."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -663,9 +606,7 @@
           "text": "Use AWS AppConfig to store and manage the application configuration. Use Amazon RDS to store and retrieve the credentials."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -704,9 +645,7 @@
           "text": "Create a Simple AD directory in AWS. Enable zone transfer between the DNS provider and AWS Directory Service for Microsoft Active Directory for the domain records."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -742,18 +681,11 @@
           "text": "Create a list of unencrypted objects by filtering the AWS usage report for Amazon S3. Configure an AWS Batch job to encrypt the objects from the list with a server-side encryption with AWS KMS keys (SSE-KMS). Configure the S3 default encryption feature to use a server-side encryption with AWS KMS keys (SSE-KMS)."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "AWS KMS",
-          "Encryption",
-          "Data migration"
-        ]
+        "tags": ["Amazon S3", "AWS KMS", "Encryption", "Data migration"]
       },
       "explanation": "📝 Tóm tắt đề: Company đã migrate hàng triệu archival files lên Amazon S3 Solutions architect cần implement giải pháp mã hóa tất cả archival data bằng customer-provided key Solution phải encrypt existing unencrypted objects và future objects ✅ Đáp án đúng: Create a list of unencrypted objects by filtering an Amazon S3 Inventory report. Configure an S3 Batch Operations job to encrypt the objects from the list with a server-side encryption with a customer-provided key (SSE-C). Configure the S3 default encryption feature to use a server-side encryption with a customer-provided key (SSE-C). S3 Inventory report cung cấp detailed list của tất cả objects và encryption status S3 Batch Operations có thể process hàng triệu objects efficiently để encrypt existing unencrypted data SSE-C sử dụng customer-provided encryption keys như yêu cầu S3 default encryption với SSE-C đảm bảo future objects sẽ được mã hóa tự động Scalable solution cho millions of archival files Các đáp án sai: ❌ Use S3 Storage Lens metrics to identify unencrypted S3 buckets. Configure the S3 default encryption feature to use a server-side encryption with AWS KMS keys (SSE-KMS). → Sai vì sử dụng AWS KMS keys thay vì customer-provided keys như yêu cầu. ❌ Create a list of unencrypted objects by filtering the AWS usage report for Amazon S3. Configure an AWS Batch job to encrypt the objects from the list with a server-side encryption with AWS KMS keys (SSE-KMS). AWS usage report không cung cấp object-level encryption details Sử dụng AWS KMS thay vì customer-provided keys AWS Batch không phải là optimal tool cho S3 object operations ❌ Create a list of unencrypted objects by filtering the AWS usage report for Amazon S3. Configure the S3 default encryption feature to use a server-side encryption with a customer-provided key (SSE-C). → Chỉ giải quyết future objects, không encrypt existing unencrypted objects. 🔑 Tips and tricks: \"Customer-provided key\" → SSE-C (không phải SSE-KMS) \"Millions of objects\" → S3 Batch Operations cho bulk processing \"Existing + Future objects\" → S3 Batch Operations + Default encryption S3 Inventory → Best tool để identify unencrypted objects AWS usage report → Không cung cấp object-level encryption details 📖 Reference: Encrypting objects with Amazon S3 Batch Operations"
     },
@@ -779,9 +711,7 @@
           "text": "Send the requests from the API Gateway REST API to Amazon EventBridge. Configure EventBridge to invoke the target Lambda functions."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -818,19 +748,11 @@
           "text": "Create an S3 Lifecycle policy that copies the objects from one of the application S3 buckets to the centralized S3 bucket."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon S3",
-          "AWS Lambda",
-          "Cost optimization",
-          "Serverless",
-          "Data migration"
-        ]
+        "tags": ["Amazon S3", "AWS Lambda", "Cost optimization", "Serverless", "Data migration"]
       },
       "explanation": "📝 Tóm tắt đề: Company có multiple AWS accounts với applications deployed trong us-west-2 Region Application logs được lưu trong Amazon S3 buckets ở mỗi account Muốn xây dựng centralized log analysis solution sử dụng single S3 bucket Logs must not leave us-west-2 và muốn minimal operational overhead Tìm giải pháp MOST cost-effective ✅ Đáp án đúng: Use S3 Same-Region Replication to replicate logs from the S3 buckets to another S3 bucket in us-west-2. Use this S3 bucket for log analysis. S3 Same-Region Replication là fully managed service, đảm bảo minimal operational overhead Automatic replication của logs từ multiple source buckets đến centralized bucket Logs remain trong us-west-2 như yêu cầu Cost-effective vì chỉ trả phí cho storage và replication, không có compute costs Real-time replication đảm bảo centralized logs luôn up-to-date Cross-account replication support để replicate từ multiple AWS accounts S3 Same-Region Replication Các đáp án sai: ❌ Create an S3 Lifecycle policy that copies the objects from one of the application S3 buckets to the centralized S3 bucket. → Lifecycle policy không thể copy objects từ bucket này sang bucket khác, chỉ có thể transition storage classes hoặc delete objects. ❌ Write a script that uses the PutObject API operation every day to copy the entire contents of the buckets to another S3 bucket in us-west-2. → Daily script tăng operational overhead, không real-time, và có thể duplicate costs khi copy entire contents. ❌ Write AWS Lambda functions in these accounts that are triggered every time logs are delivered to the S3 buckets (s3:ObjectCreated: event). Copy the logs to another S3 bucket in us-west-2. → Lambda functions tăng operational overhead, có compute costs, và cần maintain code across multiple accounts. 🔑 Tips and tricks: \"Centralized logs from multiple accounts\" → S3 Same-Region Replication với cross-account setup \"Minimal operational overhead\" → Managed services thay vì custom scripts/Lambda \"Most cost-effective\" → S3 replication không có compute costs như Lambda \"Logs must not leave region\" → Same-Region Replication đảm bảo requirement này S3 Lifecycle vs Replication → Lifecycle không copy objects, chỉ manage object lifecycle 📖 Reference: Configuring replication for buckets in different accounts"
     },
@@ -856,9 +778,7 @@
           "text": "Publish all the Aurora PostgreSQL database events in AWS CloudTrail to a central Amazon S3 bucket."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "hard",
@@ -896,19 +816,11 @@
           "text": "Use security groups and network ACLs to secure the database and application servers."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "Amazon RDS",
-          "AWS WAF",
-          "Networking",
-          "Cost optimization"
-        ]
+        "tags": ["Amazon EC2", "Amazon RDS", "AWS WAF", "Networking", "Cost optimization"]
       },
       "explanation": "📝 Tóm tắt đề: Company đã deploy application trên Amazon EC2 instances với Amazon RDS database Đã sử dụng principle of least privilege để configure database access credentials Security team muốn bảo vệ application và database khỏi SQL injection và các web-based attacks khác Tìm giải pháp với LEAST operational overhead ✅ Đáp án đúng: Use AWS WAF to protect the application. Use RDS parameter groups to configure the security settings. AWS WAF được thiết kế đặc biệt để bảo vệ web applications khỏi SQL injection, XSS, và các web-based attacks Built-in managed rules cho SQL injection protection với minimal configuration RDS parameter groups cho phép configure database security settings như connection limits, SSL enforcement Fully managed services - least operational overhead Cost-effective và không require custom development Các đáp án sai: ❌ Use security groups and network ACLs to secure the database and application servers. → Security groups và NACLs chỉ control network access, không bảo vệ khỏi SQL injection attacks ở application layer. ❌ Use AWS Network Firewall to protect the application and the database. → Network Firewall hoạt động ở network layer, không phân tích và block SQL injection attacks ở application layer. ❌ Use different database accounts in the application code for different functions. Avoid granting excessive privileges to the database users. → Đây là good practice nhưng đã được implement (principle of least privilege), và không protect khỏi SQL injection attacks. 🔑 Tips and tricks: \"SQL injection protection\" → AWS WAF với managed rules \"Web-based attacks\" → Application layer protection cần thiết \"LEAST operational overhead\" → Managed services thay vì custom solutions Network vs Application layer → SQL injection cần application layer protection WAF managed rules → Built-in protection cho common web attacks 📖 Reference: Working with SQL injection match conditions"
     },
@@ -934,9 +846,7 @@
           "text": "Implement an Amazon ElastiCache for Redis cluster between the application and the DB cluster."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -973,18 +883,11 @@
           "text": "Set up a simple scaling policy. Increase the cooldown period based on the EC2 instance startup time."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "hard",
-        "tags": [
-          "Amazon EC2",
-          "Amazon VPC",
-          "Auto Scaling",
-          "Networking"
-        ]
+        "tags": ["Amazon EC2", "Amazon VPC", "Auto Scaling", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Company chạy three-tier web application trong VPC across multiple Availability Zones EC2 instances chạy trong Auto Scaling group cho application tier Cần automated scaling plan phân tích daily và weekly historical workload trends của từng resource Configuration phải điều chỉnh quy mô tài nguyên một cách phù hợp theo cả dự báo và các thay đổi trực tiếp trong việc sử dụng ✅ Đáp án đúng: Enable predictive scaling to forecast and scale. Configure dynamic scaling with target tracking. Predictive scaling sử dụng machine learning để analyze historical workload trends và forecast future demand Learns daily và weekly patterns để proactively scale trước khi như cầu đột biến xảy ra Dynamic scaling với target tracking handle live changes trong utilization real-time Combined approach đáp ứng cả forecast-based và reactive scaling requirements Automated và intelligent - không cần manual intervention cho traffic patterns Các đáp án sai: ❌ Implement dynamic scaling with step scaling based on average CPU utilization from the EC2 instances. → Chỉ reactive scaling, không analyze historical trends hoặc forecast future demand. ❌ Create an automated scheduled scaling action based on the traffic patterns of the web application. → Scheduled scaling dựa trên fixed schedule, không adaptive với changing patterns và không handle unexpected spikes. ❌ Set up a simple scaling policy. Increase the cooldown period based on the EC2 instance startup time. → Simple scaling là basic approach, không analyze historical data hoặc provide intelligent forecasting. 🔑 Tips and tricks: \"Historical workload trends analysis\" → Predictive scaling với machine learning \"Forecast + live changes\" → Predictive + Dynamic scaling combination \"Daily and weekly patterns\" → Predictive scaling learns these patterns automatically Target tracking → Best dynamic scaling method cho stable metrics Scheduled vs Predictive → Predictive adapts, scheduled cố định 📖 Reference: Predictive scaling for Amazon EC2 Auto Scaling"
     },
@@ -1010,9 +913,7 @@
           "text": "Configure a trail in AWS CloudTrail. Create an Amazon EventBridge rule for delete actions. Create an AWS Lambda function to automatically restore deleted DynamoDB tables."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -1049,18 +950,11 @@
           "text": "Switch from multipart uploads to Amazon S3 Transfer Acceleration."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon S3",
-          "Amazon CloudFront",
-          "Cost optimization",
-          "Data migration"
-        ]
+        "tags": ["Amazon S3", "Amazon CloudFront", "Cost optimization", "Data migration"]
       },
       "explanation": "📝 Tóm tắt đề: Company duy trì khoảng 300 TB trong Amazon S3 Standard storage hàng tháng S3 objects khoảng 50 GB mỗi object và frequently replaced với multipart uploads Số lượng và kích thước objects không đổi nhưng S3 storage costs tăng hàng tháng Cần giảm costs trong tình huống này ✅ Đáp án đúng: Enable an S3 Lifecycle policy that deletes incomplete multipart uploads. Incomplete multipart uploads tạo ra hidden storage costs từ các parts không hoàn thành Khi multipart upload bị interrupted hoặc không complete, các parts vẫn được stored và tính phí S3 Lifecycle policy có thể automatically delete incomplete multipart uploads sau một khoảng thời gian nhất định Cost optimization bằng cách loại bỏ unnecessary storage từ failed uploads Explains increasing costs mặc dù object count và size không đổi Cách thực hiện: Vào bucket -> Management -> Tạo Lifecycle rule actions: Delete expired object delete markers or incomplete multipart uploads Các đáp án sai: ❌ Switch from multipart uploads to Amazon S3 Transfer Acceleration. → Transfer Acceleration cải thiện upload speed nhưng không giải quyết vấn đề storage costs tăng. ❌ Configure S3 inventory to prevent objects from being archived too quickly. → S3 Inventory chỉ provide reports về objects, không prevent archiving hoặc giảm costs. ❌ Configure Amazon CloudFront to reduce the number of objects stored in Amazon S3. → CloudFront là CDN service, không giảm số lượng objects stored trong S3, chỉ cache objects. 🔑 Tips and tricks: \"Costs increasing mặc dù object count/size không thay đổi\" → Hidden storage costs từ incomplete parts \"Multipart upload issues\" → Incomplete parts consume storage và tính phí S3 Lifecycle policies → Có rule để cleanup incomplete multipart uploads Cost optimization pattern → Clean up unused/incomplete data 📖 Reference: Configuring a bucket lifecycle configuration to delete incomplete multipart uploads"
     },
@@ -1086,9 +980,7 @@
           "text": "Use an Amazon EC2 Auto Scaling group to distribute the workload."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -1125,9 +1017,7 @@
           "text": "Use origin access control (OAC) to limit the access of non-premium customers."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -1163,18 +1053,11 @@
           "text": "Create a transit gateway, and associate the Direct Connect connection with a new transit VIF. Turn on the transit gateway's route propagation feature."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
-        "tags": [
-          "AWS Direct Connect",
-          "AWS Site-to-Site VPN",
-          "Amazon VPC",
-          "Networking"
-        ]
+        "tags": ["AWS Direct Connect", "AWS Site-to-Site VPN", "Amazon VPC", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Company có AWS Direct Connect connection từ on-premises đến AWS account AWS account có 30 different VPCs trong cùng AWS Region VPCs sử dụng private virtual interfaces (VIFs) Mỗi VPC có CIDR block không overlap với networks khác Muốn centrally manage networking architecture nhưng vẫn cho phép each VPC communicate với all other VPCs và on-premises networks Tìm giải pháp với LEAST operational overhead ✅ Đáp án đúng: Create a transit gateway, and associate the Direct Connect connection with a new transit VIF. Turn on the transit gateway's route propagation feature. Transit Gateway là central hub cho việc kết nối multiple VPCs và on-premises networks Transit VIF kết nối Direct Connect với Transit Gateway hiệu quả hơn multiple private VIFs Route propagation tự động manage routing giữa all connected networks Centralized management - single point để control all network connections Scalable solution - dễ dàng add/remove VPCs mà không impact existing connections Least operational overhead - automatic routing thay vì manual route table management AWS Direct Connect and AWS Transit Gateway Các đáp án sai: ❌ Create a Direct Connect gateway. Recreate the private VIFs to use the new gateway. Associate each VPC by creating new virtual private gateways. → Direct Connect Gateway không enable VPC-to-VPC communication, chỉ on-premises-to-VPC, cần additional solutions cho inter-VPC connectivity. ❌ Create a transit VPC. Connect the Direct Connect connection to the transit VPC. Create a peering connection between all other VPCs in the Region. → Transit VPC approach phức tạp hơn và require manual management của peering connections (29 VPCs = hàng trăm peering connections). ❌ Create AWS Site-to-Site VPN connections from on premises to each VPC. → Thay thế Direct Connect bằng VPN giảm performance và tăng complexity với 30 separate VPN connections. 🔑 Tips and tricks: \"Centrally manage + 30 VPCs\" → Transit Gateway là optimal hub-and-spoke model \"Direct Connect + multiple VPCs\" → Transit VIF thay vì multiple private VIFs \"All VPCs communicate với nhau\" → Transit Gateway enable full mesh connectivity \"LEAST operational overhead\" → Automatic route propagation thay vì manual routing Direct Connect Gateway vs Transit Gateway → Transit Gateway support inter-VPC communication 📖 Reference: AWS Direct Connect + AWS Transit Gateway"
     },
@@ -1200,9 +1083,7 @@
           "text": "Use a Spot Fleet with auto scaling of EC2 instances that run the most recent Amazon Linux operating system."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "hard",
@@ -1240,9 +1121,7 @@
           "text": "Run the application on Amazon EC2 Spot Instances as microservices with a Spot Fleet default allocation strategy."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1279,9 +1158,7 @@
           "text": "Create an Amazon S3 bucket that uses S3 Intelligent-Tiering. Migrate the data to the S3 bucket by using an AWS Storage Gateway Amazon S3 File Gateway."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -1320,9 +1197,7 @@
           "text": "Use an AWS Snowball device to migrate the data to an Amazon S3 bucket. Create an Amazon EMR cluster to process the data."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "hard",
@@ -1359,9 +1234,7 @@
           "text": "Configure public subnets in the existing VPC. Deploy an MSK cluster in the public subnets. Update the MSK cluster security settings to enable mutual TLS authentication."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
@@ -1399,9 +1272,7 @@
           "text": "Create a daily budget for the Savings Plans by using AWS Budgets. Configure the budget with a coverage threshold to send notifications to the appropriate email message recipients."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -1438,9 +1309,7 @@
           "text": "Store the photos in Amazon DynamoDB. Turn on DynamoDB Accelerator (DAX) to cache frequently viewed items."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -1476,9 +1345,7 @@
           "text": "Add additional reader instances to the Aurora cluster. Create an Amazon RDS Proxy target group for the Aurora cluster."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "hard",
@@ -1517,9 +1384,7 @@
           "text": "Set up an access key ID and a secret access key to access the S3 bucket."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -1560,17 +1425,11 @@
           "text": "Attach the SCP to the root OU for the organization."
         }
       ],
-      "correctAnswers": [
-        "C",
-        "D"
-      ],
+      "correctAnswers": ["C", "D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "hard",
-        "tags": [
-          "Amazon EC2",
-          "AWS Organizations"
-        ]
+        "tags": ["Amazon EC2", "AWS Organizations"]
       },
       "explanation": "📝 Tóm tắt đề: Company có organization trong AWS Organizations với 4 AWS accounts trong root OU 3 nonproduction accounts và 1 production account Muốn ngăn chặn users khỏi việc khởi chạy EC2 instances có kích thước nhất định trong nonproduction accounts Đã tạo service control policy (SCP) để deny quyền truy cập để khởi chạy các loại instance bị cấm Choose two solutions để deploy SCP ✅ Đáp án đúng: Attach the SCP to the three nonproduction Organizations member accounts. Direct attachment to nonproduction accounts đảm bảo SCP chỉ apply cho accounts cần restrict Granular control - chỉ affect nonproduction accounts, production account không bị impact Create an OU for the required accounts. Attach the SCP to the OU. Move the nonproduction member accounts into the new OU. OU-based approach cho phép centralized management của nonproduction accounts Scalable solution - dễ add/remove accounts vào OU mà không cần modify SCP attachments Clean organizational structure - separate nonproduction từ production accounts Best practice cho Organizations management với logical grouping Các đáp án sai: ❌ Attach the SCP to the root OU for the organization. → Root OU attachment sẽ apply policy cho tất cả accounts including production account. ❌ Attach the SCP to the Organizations management account. → Management account attachment không apply policy cho member accounts. ❌ Create an OU for the production account. Attach the SCP to the OU. Move the production member account into the new OU. → Tạo OU cho production account nhưng attach restrictive SCP sẽ restrict production account thay vì nonproduction accounts. 🔑 Tips and tricks: \"Nonproduction accounts only\" → Target specific accounts hoặc create separate OU SCP inheritance → Policies attach ở OU apply cho all child accounts Management account → SCPs không apply cho management account itself 📖 Reference: Service control policies (SCPs)"
     },
@@ -1596,17 +1455,11 @@
           "text": "Create private NAT gateways in public subnets in the same VPCs as the EC2 instances."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "Amazon VPC",
-          "Networking"
-        ]
+        "tags": ["Amazon EC2", "Amazon VPC", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Company muốn sử dụng NAT gateways trong AWS environment EC2 instances trong private subnets phải có khả năng kết nối đến public internet thông qua NAT gateways ✅ Đáp án đúng: Create public NAT gateways in public subnets in the same VPCs as the EC2 instances. NAT gateways phải được đặt trong public subnets để có internet access Public NAT gateways cần Elastic IP addresses để communicate với internet EC2 instances trong private subnets route traffic đến NAT gateway để reach internet Same VPC requirement đảm bảo routing có thể được configured properly Standard architecture pattern cho outbound internet connectivity từ private subnets Architecture: Các đáp án sai: ❌ Create public NAT gateways in the same private subnets as the EC2 instances. → NAT gateways không thể hoạt động trong private subnets vì chúng cần direct internet access. ❌ Create private NAT gateways in the same private subnets as the EC2 instances. → Private NAT gateways được dùng cho VPC-to-VPC communication, không cho internet access. ❌ Create private NAT gateways in public subnets in the same VPCs as the EC2 instances. → Private NAT gateways không provide internet connectivity, chỉ dành cho internal VPC communication. 🔑 Tips and tricks: \"EC2 in private subnets connect to internet\" → Public NAT gateway required \"NAT gateway placement\" → Phải trong public subnets để có internet access Public vs Private NAT gateway → Public cho internet, Private cho VPC-to-VPC Internet connectivity pattern → Private subnet → NAT gateway (in public subnet) → Internet Gateway 📖 Reference: NAT gateways"
     },
@@ -1632,9 +1485,7 @@
           "text": "Enable ALB access logging to Amazon S3. Open each file in a text editor, and search each line for the relevant information."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -1673,18 +1524,11 @@
           "text": "Use Amazon ElastiCache to cache the common queries that the script runs against the database."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon RDS",
-          "Amazon ElastiCache",
-          "High availability",
-          "Cost optimization"
-        ]
+        "tags": ["Amazon RDS", "Amazon ElastiCache", "High availability", "Cost optimization"]
       },
       "explanation": "📝 Tóm tắt đề: Company host database trên RDS instance deployed to multiple Availability Zones Định kỳ chạy script against database để report new entries được add vào database Script ảnh hưởng tiêu cực đến hiệu suất của critical application Cần cải thiện application performance với minimal costs Tìm giải pháp với LEAST operational overhead ✅ Đáp án đúng: Create a read replica of the database. Configure the script to query only the read replica to report the total new entries. Read replica tách biệt read workload khỏi primary database Script chạy trên read replica không impact performance của critical application trên primary instance Automatic synchronization giữa primary và read replica đảm bảo data consistency Minimal operational overhead - RDS managed read replica setup và maintenance Cost-effective solution so với scaling primary instance hoặc complex caching layers Các đáp án sai: ❌ Add functionality to the script to identify the instance that has the fewest active connections. Configure the script to read from that instance to report the total new entries. → Multi-AZ RDS chỉ có standby instance cho failover, không phải multiple active instances cho load balancing. ❌ Instruct the development team to manually export the new entries for the day in the database at the end of each day. → Manual process tăng operational overhead và không scalable, có thể có human errors. ❌ Use Amazon ElastiCache to cache the common queries that the script runs against the database. → ElastiCache thêm complexity và costs, không guarantee fresh data cho reporting new entries. 🔑 Tips and tricks: \"Script affects critical application performance\" → Read replica isolates workloads \"LEAST operational overhead\" → RDS managed read replica thay vì manual processes \"Minimal costs\" → Read replica cost-effective hơn scaling primary instance Multi-AZ vs Read Replica → Multi-AZ cho HA, Read Replica cho performance 📖 Reference: Working with DB instance read replicas"
     },
@@ -1714,19 +1558,11 @@
           "text": "Configure an Aurora MySQL read replica for the RDS for MySQL DB instance."
         }
       ],
-      "correctAnswers": [
-        "B",
-        "D"
-      ],
+      "correctAnswers": ["B", "D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
-        "tags": [
-          "Amazon RDS",
-          "Amazon Aurora",
-          "Amazon VPC",
-          "Data migration"
-        ]
+        "tags": ["Amazon RDS", "Amazon Aurora", "Amazon VPC", "Data migration"]
       },
       "explanation": "📝 Tóm tắt đề: Company chạy three-tier application trong VPC với database tier sử dụng Amazon RDS for MySQL Dự định migrate RDS MySQL sang Amazon Aurora PostgreSQL DB cluster Cần solution replicate data changes xảy ra during migration đến new database Choose two combination of steps ✅ Đáp án đúng: Use AWS Database Migration Service (AWS DMS) Schema Conversion to transform the database objects. Schema Conversion Tool (SCT) convert database schema từ MySQL sang PostgreSQL format Database objects transformation bao gồm tables, indexes, constraints, stored procedures Essential step cho cross-engine migration từ MySQL sang PostgreSQL Automated conversion giảm manual effort và errors Define an AWS Database Migration Service (AWS DMS) task with change data capture (CDC) to migrate the data. DMS task handle actual data migration từ source đến target database Change Data Capture (CDC) replicate ongoing changes during migration process Continuous replication đảm bảo target database stays synchronized với source Minimal downtime migration vì CDC captures real-time changes Architecture: Các đáp án sai: ❌ Use AWS Database Migration Service (AWS DMS) Schema Conversion to create an Aurora PostgreSQL read replica on the RDS for MySQL DB instance. → Không thể tạo PostgreSQL read replica từ MySQL instance - different database engines. ❌ Configure an Aurora MySQL read replica for the RDS for MySQL DB instance. → Tạo Aurora MySQL replica không giải quyết requirement migrate sang PostgreSQL. ❌ Promote the Aurora PostgreSQL read replica to a standalone Aurora PostgreSQL DB cluster when the replica lag is zero. → Cannot create cross-engine read replica, vậy nên không thể promote. 🔑 Tips and tricks: \"MySQL to PostgreSQL migration\" → Cross-engine migration cần DMS + SCT \"Replicate data changes during migration\" → CDC essential feature 📖 Reference: What is AWS Database Migration Service? Converting database schemas using DMS Schema Conversion"
     },
@@ -1752,18 +1588,11 @@
           "text": "Configure a Network Load Balancer with the required protocol and ports for the internet traffic. Specify the EC2 instances as the targets."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Networking",
-          "Cost optimization"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Networking", "Cost optimization"]
       },
       "explanation": "📝 Tóm tắt đề: Online video game company cần maintain ultra-low latency cho game servers Game servers chạy trên EC2 instances Cần solution handle millions of UDP internet traffic requests mỗi giây Tìm giải pháp MOST cost-effectively ✅ Đáp án đúng: Configure a Network Load Balancer with the required protocol and ports for the internet traffic. Specify the EC2 instances as the targets. Network Load Balancer hoạt động ở Layer 4 với ultra-low latency performance Native UDP support - perfect cho game server traffic requirements Handle millions of requests per second với high throughput capability Cost-effective - chỉ pay cho actual usage, không có additional compute costs Direct routing preserve source IP addresses quan trọng cho gaming applications Health checks đảm bảo traffic chỉ route đến healthy game servers Architecture: Các đáp án sai: ❌ Configure an Application Load Balancer with the required protocol and ports for the internet traffic. → ALB hoạt động ở Layer 7, không hỗ trợ UDP protocol, chỉ support HTTP/HTTPS. ❌ Configure a Gateway Load Balancer for the internet traffic. → GWLB được thiết kế cho network appliances và security services, không phù hợp cho game server traffic. ❌ Launch an identical set of game servers on EC2 instances in separate AWS Regions. → Multi-region deployment tăng costs significantly và không address load balancing requirements. 🔑 Tips and tricks: \"UDP traffic\" → Network Load Balancer là only AWS LB hỗ trợ UDP \"Ultra-low latency gaming\" → Layer 4 NLB performance tốt hơn Layer 7 ALB \"Millions of requests per second\" → NLB built cho high-throughput scenarios 📖 Reference: What is a Network Load Balancer?"
     },
@@ -1789,9 +1618,7 @@
           "text": "Set up an AWS Direct Connect connection between the on-premises data center and a VPC, and copy the data to Amazon S3."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -1830,9 +1657,7 @@
           "text": "Create an Amazon S3 bucket and an Amazon Elastic File System (Amazon EFS) file system. Import the data into the S3 bucket. Copy the data from the S3 bucket to the EFS file system. Access the EFS file system from the HPC cluster instances."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "hard",
@@ -1870,9 +1695,7 @@
           "text": "Subscribe to Amazon Inspector. Engage the AWS DDoS Response Team (DRT) to integrate mitigating controls into the service."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
@@ -1913,10 +1736,7 @@
           "text": "Create external Application Load Balancers in front of the application in each Region."
         }
       ],
-      "correctAnswers": [
-        "A",
-        "D"
-      ],
+      "correctAnswers": ["A", "D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
@@ -1953,9 +1773,7 @@
           "text": "Use Amazon Elastic Container Service (Amazon ECS) with an AWS Fargate launch type. Create an Amazon S3 bucket. Map the S3 bucket as a persistent storage volume mounted in the containers."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1994,9 +1812,7 @@
           "text": "Create an Amazon Elastic Block Store (Amazon EBS) volume. Register the volume in a StorageClass object on an EKS cluster. Use the same volume for all containers."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -2035,19 +1851,11 @@
           "text": "Launch a NAT gateway in a private subnet. Update the route table for the private subnets to add a default route to the NAT gateway. Attach a public Elastic IP address to the NAT gateway."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Amazon VPC",
-          "Auto Scaling",
-          "Networking"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Amazon VPC", "Auto Scaling", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Solutions architect tạo VPC với 2 public subnets và 2 private subnets Corporate security mandate yêu cầu launch tất cả EC2 instances trong private subnet Khi launch EC2 instance chạy web server trên ports 80 và 443 trong private subnet, không có external internet traffic có thể kết nối đến server ✅ Đáp án đúng: Provision an internet-facing Application Load Balancer (ALB) in a public subnet. Add the EC2 instance to the target group that is associated with the ALB. Ensure that the DNS record for the website resolves to the ALB. ALB trong public subnet có thể nhận external internet traffic EC2 instances trong private subnet vẫn tuân thủ security mandate ALB forward traffic đến EC2 instances trong private subnet thông qua internal routing DNS resolves đến ALB cho phép external users access website Security và accessibility - giữ servers private nhưng vẫn serve web traffic Architecture: Application Load Balancer Các đáp án sai: ❌ Attach the EC2 instance to an Auto Scaling group in a private subnet. Ensure that the DNS record for the website resolves to the Auto Scaling group identifier. → Auto Scaling group trong private subnet vẫn không giải quyết vấn đề internet connectivity, và ASG identifier không phải là routable endpoint. ❌ Launch a NAT gateway in a private subnet. Update the route table for the private subnets to add a default route to the NAT gateway. → NAT gateway phải được đặt trong public subnet, không phải private subnet, và NAT gateway cho outbound traffic, không phải inbound. ❌ Ensure that the security group that is attached to the EC2 instance allows HTTP traffic on port 80 and HTTPS traffic on port 443. Ensure that the DNS record for the website resolves to the public IP address of the EC2 instance. → EC2 trong private subnet không có public IP address, vi phạm security mandate về private placement. 🔑 Tips and tricks: \"Private subnet + external access\" → Load balancer trong public subnet \"Security mandate\" → Keep EC2 private, expose qua ALB \"Inbound internet traffic\" → ALB solution, không phải NAT gateway NAT gateway placement → Phải trong public subnet cho outbound connectivity"
     },
@@ -2073,9 +1881,7 @@
           "text": "Provision an AWS Certificate Manager (ACM) certificate for each customer. Encrypt the data client-side. In the public certificate policy, deny access to the certificate for all principals except an IAM role that the customer provides."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -2112,9 +1918,7 @@
           "text": "Use AWS Trusted Advisor to understand the performance of the application."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "hard",
@@ -2150,17 +1954,11 @@
           "text": "Set the Auto Scaling group's minimum capacity to four. Deploy two On-Demand Instances in one Availability Zone and two On-Demand Instances in a second Availability Zone."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
-        "tags": [
-          "Amazon EC2",
-          "High availability",
-          "Auto Scaling"
-        ]
+        "tags": ["Amazon EC2", "High availability", "Auto Scaling"]
       },
       "explanation": "📝 Tóm tắt đề: Company chạy stateful production application trên Amazon EC2 instances Application yêu cầu ít nhất 2 EC2 instances luôn running Solutions architect cần thiết kế highly available và fault-tolerant architecture Đã tạo Auto Scaling group của EC2 instances ✅ Đáp án đúng: Set the Auto Scaling group's minimum capacity to four. Deploy two On-Demand Instances in one Availability Zone and two On-Demand Instances in a second Availability Zone. Minimum capacity = 4 đảm bảo có thể tồn tại hoàn toàn khi AZ failure và vẫn đáp ứng requirement 2 instances per AZ - nếu 1 AZ hoàn toàn fail, vẫn còn 2 instances trong AZ khác True fault tolerance - application vẫn function normally với đủ capacity ngay cả trong worst-case scenario On-Demand instances đảm bảo reliability cho stateful production application Highly available architecture - không có single point of failure tại AZ level Các đáp án sai: ❌ Set the Auto Scaling group's minimum capacity to two. Deploy one On-Demand Instance in one Availability Zone and one On-Demand Instance in a second Availability Zone. → Nếu 1 AZ fail, chỉ còn 1 instance - không đủ để meet requirement \"at least 2 instances always running\". ❌ Set the Auto Scaling group's minimum capacity to two. Deploy four Spot Instances in one Availability Zone. → Spot instances không suitable cho stateful applications vì có thể bị interrupted, và single AZ deployment không fault-tolerant. ❌ Set the Auto Scaling group's minimum capacity to four. Deploy two On-Demand Instances in one Availability Zone and two Spot Instances in a second Availability Zone. → Spot instances có thể bị interrupted, không reliable cho stateful production applications. 🔑 Tips and tricks: \"Highly available + fault-tolerant\" → Phải chịu được sự cố AZ hoàn toàn \"Stateful production\" → On-Demand instances cho stability \"At least 2 instances always\" → Design cho tình huống xấu nhất Fault tolerance calculation → Nếu lose 1 AZ, vẫn phải có đủ capacity"
     },
@@ -2186,9 +1984,7 @@
           "text": "Configure an Auto Scaling group with an Amazon EC2 instance. Use an Amazon FSx for OpenZFS file system to run the application."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -2226,9 +2022,7 @@
           "text": "Create a custom AWS Lambda function to start and stop the database based on minimum CPU utilization."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -2266,9 +2060,7 @@
           "text": "Use DynamoDB Accelerator (DAX)."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -2306,9 +2098,7 @@
           "text": "Use AWS Certificate Manager (ACM) to create a certificate. Use email validation for the domain."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -2343,9 +2133,7 @@
           "text": "Interface VPC endpoint"
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -2382,9 +2170,7 @@
           "text": "Create an Amazon RDS database with Multi-AZ DB cluster deployment."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
@@ -2421,9 +2207,7 @@
           "text": "Migrate the existing RDS for MySQL database to an Amazon EC2 instance that runs MySQL. Purchase an instance reservation for the EC2 instance."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -2461,9 +2245,7 @@
           "text": "Increase the memory of the Lambda functions."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -2499,9 +2281,7 @@
           "text": "Migrate the databases to Amazon EC2. Use an AWS Key Management Service (AWS KMS) AWS managed key for encryption."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "hard",
@@ -2540,9 +2320,7 @@
           "text": "Search CloudTrail logs with Amazon QuickSight. Create a dashboard to identify the errors."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",

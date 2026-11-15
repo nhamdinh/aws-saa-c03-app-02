@@ -35,9 +35,7 @@
           "text": "Deploy the application to EC2 instances that run in an Auto Scaling group behind an Application Load Balancer. Create an Amazon Redshift cluster that has multiple MySQL-compatible nodes."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -76,9 +74,7 @@
           "text": "Use a Network Load Balancer with a certificate attached from AWS Certificate Manager (ACM). Use query parameter-based routing."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -114,18 +110,11 @@
           "text": "Create AWS Systems Manager templates for the customers."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "AWS CloudFormation",
-          "AWS Systems Manager",
-          "AWS Service Catalog"
-        ]
+        "tags": ["Amazon EC2", "AWS CloudFormation", "AWS Systems Manager", "AWS Service Catalog"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty tư vấn cung cấp dịch vụ chuyên nghiệp cho khách hàng toàn cầu Cần quản lý tập trung (centrally manage) và triển khai (deploy) một bộ giải pháp và công cụ chung Cần giải pháp cho phép khách hàng tự triển khai các template/solution đã được chuẩn bị sẵn này ✅ Đáp án đúng: Create AWS Service Catalog products for the customers. AWS Service Catalog là dịch vụ cho phép các tổ chức tạo và quản lý catalog tập trung các sản phẩm IT đã được phê duyệt (như CloudFormation templates, AMIs, applications) mà end users có thể tự triển khai thông qua giao diện web đơn giản. AWS Service Catalog được thiết kế chính xác cho use case bài toán yêu cầu, do đó là lựa chọn phù hợp. Console của Service Catalog như bên dưới, cho phép quản lý các sản phẩm IT, có thể triển khai thông qua 1 cú click \"Launch Product\" Các đáp án sai: ❌ Create AWS CloudFormation templates for the customers. → CloudFormation chỉ là công cụ tạo template, thiếu khả năng quản lý tập trung catalog và self-service interface cho end users. Khách hàng vẫn phải biết cách sử dụng CloudFormation templates mới triển khai được. ❌ Create AWS Systems Manager templates for the customers. → Systems Manager chủ yếu dùng cho việc quản lý và vận hành EC2, không phải để tạo catalog self-service cho customers triển khai solutions. ❌ Create AWS Config items for the customers. → AWS Config dùng để đảm bảo tuân thủ trong account, không phải tool để customers tự triển khai solutions. 🔑 Tips and tricks: \"Centrally manage + Self-service\" → AWS Service Catalog \"Common set of solutions + Deploy\" → Service Catalog products 📖 Reference: What is AWS Service Catalog"
     },
@@ -151,9 +140,7 @@
           "text": "Create an AWS PrivateLink connection in the VPC to Salesforce. Use Amazon AppFlow to transfer data."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -191,9 +178,7 @@
           "text": "Create a container image for the cron jobs. Use Amazon EventBridge Scheduler to create a recurring schedule. Run the cron job tasks as AWS Lambda functions."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -232,9 +217,7 @@
           "text": "Create an AWS Lambda function that uses gzip compression to compress the large objects as they are written to a DynamoDB table."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -270,9 +253,7 @@
           "text": "Create and configure AWS DataSync agents on the EC2 instances. Configure DataSync tasks to transfer data from the EC2 instances to the S3 bucket."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "hard",
@@ -311,9 +292,7 @@
           "text": "Provide the extracted insights to Amazon Comprehend for analysis. Save the analysis to an Amazon S3 bucket."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -351,16 +330,11 @@
           "text": "Configure a VPC peering connection between the ap-southeast-2 VPC and the eu-west-1 VPC. Update the subnet route tables. Create an inbound rule in the ap-southeast-2 database security group that allows traffic from the eu-west-1 application server IP addresses."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon VPC",
-          "Networking"
-        ]
+        "tags": ["Amazon VPC", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty có ứng dụng chạy ở 2 region : eu-west-1 và ap-southeast-2 Ứng dụng ở eu-west-1 cần kết nối an toàn với database ở ap-southeast-2 Cả hai đều chạy trong VPC riêng biệt ở 2 region khác nhau Cần thiết kế network để kết nối cross-region giữa 2 VPC ✅ Đáp án đúng: Configure a VPC peering connection between the ap-southeast-2 VPC and the eu-west-1 VPC. Update the subnet route tables. Create an inbound rule in the ap-southeast-2 database security group that references the security group ID of the application servers in eu-west-1. VPC Peering hỗ trợ cross-region peering , cho phép kết nối trực tiếp giữa 2 VPC ở khác region, free không tốn chi phí Update route tables là bước bắt buộc để cho phép routing traffic giữa 2 VPC Allow traffic dựa theo security group ID (cross-region security group reference) là best practice cho việc setup kết nối của security group, không cần quản lý địa chỉ IP adresses Kiến trúc tham khảo: Các đáp án sai: ❌ Create a VPC peering connection between the eu-west-1 VPC and the ap-southeast-2 VPC. Create an inbound rule in the eu-west-1 application security group that allows traffic from the database server IP addresses in the ap-southeast-2 security group. Sai hướng: tạo rule ở application security group (eu-west-1) thay vì database security group (ap-southeast-2) Thiếu bước update route tables - không thể route traffic giữa 2 VPC Flow phải là: application → database, nên việc setting rule phải ở database security group ❌ Configure a VPC peering connection between the ap-southeast-2 VPC and the eu-west-1 VPC. Update the subnet route tables. Create an inbound rule in the ap-southeast-2 database security group that allows traffic from the eu-west-1 application server IP addresses. Cũng đúng nhưng sử dụng IP addresses thay vì security group ID Không tối ưu vì: phải hard-code IP, khó maintain khi scale/thay đổi sau này Security group reference linh hoạt và tự động hơn ❌ Create a transit gateway with a peering attachment between the eu-west-1 VPC and the ap-southeast-2 VPC. After the transit gateways are properly peered and routing is configured, create an inbound rule in the database security group that references the security group ID of the application servers in eu-west-1. Over-engineering: Transit Gateway phức tạp và tốn phí hơn cho kịch bản đơn giản (chỉ 2 VPC) Transit Gateway phù hợp khi có nhiều VPC (3+) hoặc cần kiến trúc dạng hub-and-spoke VPC Peering đơn giản, rẻ hơn và đủ cho yêu cầu này 🔑 Tips and tricks: Trong trường hợp chỉ cần kết nối VPC số lượng ít khoảng 2~3 thì luôn ưu tiên VPC Peering 📖 Reference: What is VPC Peering"
     },
@@ -386,9 +360,7 @@
           "text": "Create Application Load Balancers (ALBs) in each Region to replace the existing NLBs. Register the existing EC2 instances as targets for the ALBs in each Region."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -424,9 +396,7 @@
           "text": "Use highly available Amazon EC2 instances to run the application. Use Amazon MQ to retrieve the messages."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -465,18 +435,11 @@
           "text": "Place all the instances in the same target group. Create an A Record for the development website. Set the value to the ALB. Create a listener rule on the ALB that forwards requests for the development website to the target group."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Amazon Route 53",
-          "Networking"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Amazon Route 53", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Web app chạy trên nhiều EC2 instances , mỗi instance nằm trong target group riêng đằng sau ALB Cần cho phép engineers truy cập một development instance cụ thể qua development website Yêu cầu: solution phải tự động route đến dev instance mới nếu instance đó bị thay thế Sử dụng Route 53 hosted zone để cấu hình DNS ✅ Đáp án đúng: Create an A Record for the development website that has the value set to the ALB. Create a listener rule on the ALB that forwards requests for the development website to the target group that contains the development instance. A Record chỉ cần trỏ đến ALB , còn sau đó traffic đến instance nào thì sẽ do ALB routing Listener rule dựa trên host-based routing : ALB sẽ forward request từ development domain đến đúng target group chứa dev instance Tự động routing : khi dev instance cũ bị chết, instance mới được thêm vào target group, ALB tự động route đến instance mới mà không cần thay đổi cấu hình gì cả Kiến trúc tham khảo: Ví dụ application có domain example.com , có thể tạo subdomain dev.example.com để trỏ đến một Target group mới riêng - chỉ chứa instance dev cụ thể. Các đáp án sai: ❌ Recreate the development instance with a public IP address. Create an A Record for the development website that has the value set to the public IP address of the development instance. → Sai vì A Record trỏ trực tiếp đến IP của instance. Khi instance bị thay thế, IP thay đổi do đó phải cập nhật DNS thủ công, không đáp ứng yêu cầu \"automatically route\". ❌ Create an A Record for the development website that has the value set to the ALB. Create a listener rule on the ALB to redirect requests for the development website to the public IP address of the development instance. → Sai vì ALB listener rule không thể redirect đến public IP của instance. Listener rule chỉ có thể forward đến target group, không dùng IP trực tiếp. ❌ Place all the instances in the same target group. Create an A Record for the development website. Set the value to the ALB. Create a listener rule on the ALB that forwards requests for the development website to the target group. → Sai vì đặt tất cả instances (production + development) vào cùng một target group, do đó ALB sẽ load balance requests đến tất cả instances, không thể đảm bảo route đến đúng dev instance cụ thể. 🔑 Tips and tricks: \" Access specific instance via domain \" → Host-based routing với ALB listener rule \" Automatically route when instance replaced \" → Dùng ALB + Target Group (không routing theo IP) 📖 Reference: How can I set up host-based routing using an Application Load Balancer?"
     },
@@ -502,9 +465,7 @@
           "text": "Use Amazon Elastic Container Service (Amazon ECS) on AWS Fargate to run the job. Create a standalone task based on the container image of the job. Use Windows task scheduler to run the job every10 minutes."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -543,9 +504,7 @@
           "text": "Create an Amazon Managed Grafana workspace without a VPCreate an AWS PrivateLink endpoint to establish a connection between Amazon Managed Grafana and Amazon RDS. Set up Amazon RDS as a data source in Amazon Managed Grafana."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -582,9 +541,7 @@
           "text": "Instruct the vendor to sign up for the AWS Hosted Connection Direct Connect Program. Use VPC peering to connect the company's VPC and the vendor's VPC."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -621,16 +578,11 @@
           "text": "Use provisioned mode and DynamoDB Standard-Infrequent Access (DynamoDB Standard-IA). Reserve capacity for the forecasted workload."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon DynamoDB",
-          "Cost Optimization"
-        ]
+        "tags": ["Amazon DynamoDB", "Cost Optimization"]
       },
       "explanation": "📝 Tóm tắt đề: Bài toán thu thập dữ liệu từ thiết bị đeo (wearable devices) và lưu vào DynamoDB Workload vào DB ổn định và dự đoán được (constant and predictable) Mục tiêu: đảm bảo chi phí DynamoDB nằm trong mức dự kiến (stay at or below forecasted budget) ✅ Đáp án đúng: Use provisioned mode. Specify the read capacity units (RCUs) and write capacity units (WCUs). Provisioned mode là chế độ băng thông ổn định, phù hợp với các workload mà có thể dự đoán trước được lượng traffic (predictable), tiết kiệm hơn on-demand Chỉ trả đúng số tiền dựa theo lượng băng thông đọc / ghi ( RCU/WCU) đã setting , giúp kiểm soát ngân sách chính xác Các đáp án sai: ❌ Use provisioned mode and DynamoDB Standard-Infrequent Access (DynamoDB Standard-IA). Reserve capacity for the forecasted workload. Standard-IA có storage cost thấp hơn nhưng RCU/WCU đắt gấp đôi (2x read cost, 2x write cost) Với workload constant (truy cập thường xuyên) nên Standard-IA sẽ ĐẮT HƠN Standard class Reserved capacity tốt nhưng không cần thiết nếu đã dự đoán được chính xác RCU/WCU ❌ Use on-demand mode. Set the read capacity units (RCUs) and write capacity units (WCUs) high enough to accommodate changes in the workload. On-demand mode KHÔNG cho phép set RCU/WCU, vô lý On-demand đắt hơn so với provisioned khi đối với công việc ổn định (workload predictable) ❌ Use on-demand mode. Specify the read capacity units (RCUs) and write capacity units (WCUs) with reserved capacity. On-demand không hỗ trợ RCU/WCU và không có reserved capacity, vô lý hoàn toàn 🔑 Tips and tricks: Workload ổn định + dự đoán được → Provisioned mode (set RCU/WCU) Workload không đều, bất ổn, thất thường → On-demand mode 📖 Reference: DynamoDB Provisioned vs On-Demand DynamoDB pricing"
     },
@@ -656,9 +608,7 @@
           "text": "Deploy the workloads to Amazon Elastic Kubernetes Service (Amazon EKS). Use Amazon Elastic Container Registry (Amazon ECR) as a private image repository. Specify scan on push filters for the ECR enhanced scan."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -696,16 +646,11 @@
           "text": "Configure reserved concurrency for the Lambda functions. Decrease the memory allocated to the Lambda functions."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "AWS Lambda"
-        ]
+        "tags": ["Amazon EC2", "AWS Lambda"]
       },
       "explanation": "📝 Tóm tắt đề: Lambda xử lý message queue Code chạy tiêu tốn nhiều CPU (CPU intensive) Số lượng message liên tục tăng trong marketing events Yêu cầu: giảm chi phí compute + duy trì service latency thấp ✅ Đáp án đúng: Configure provisioned concurrency for the Lambda functions. Increase the memory according to AWS Compute Optimizer recommendations. Provisioned concurrency là tính năng giữ cho môi trường thực thi Lambda luôn sẵn sàng, có thể chạy luôn mà không cần khởi tạo lại từ đầu, giúp loại bỏ cold start, đảm bảo latency thấp và ổn định AWS Compute Optimizer là dịch vụ phân tích machine learning để đề xuất cấu hình tối ưu cho Lambda, EC2, v.v.. dựa trên lịch sử sử dụng thực tế, giúp cải thiện performance và giảm chi phí . Do đó việc tăng memory theo khuyến cáo của Compute Optimizer sẽ đồng thời tăng CPU , giúp xử lý code nhanh hơn và giảm thời gian code chạy, từ đó giảm cả chi phí. Các đáp án sai: ❌ Configure reserved concurrency for the Lambda functions. Decrease the memory allocated to the Lambda functions. Reserved concurrency chỉ giới hạn số function chạy đồng thời, không giúp giảm cold start hay cải thiện latency Giảm memory sẽ làm giảm CPU → code chạy chậm hơn, tăng execution time → tăng chi phí và latency cao hơn ❌ Configure reserved concurrency for the Lambda functions. Increase the memory according to AWS Compute Optimizer recommendations. Reserved concurrency không giải quyết vấn đề cold start → vẫn có latency cao khi scale Tuy tăng memory đáp ứng yêu cầu về CPU nhưng thiếu provisioned concurrency nên không đảm bảo latency ổn định ❌ Configure provisioned concurrency for the Lambda functions. Decrease the memory allocated to the Lambda functions. Provisioned concurrency là lựa chọn đúng nhưng giảm memory lại làm giảm CPU → code CPU-intensive chạy chậm hơn → execution time tăng → chi phí cao hơn 🔑 Tips and tricks: Khi nhắc đến giảm độ trễ cho Lambda → Provisioned Concurrency Khi nhắc đến kiểm soát khả năng scale của Lambda → Reserved Concurrency 📖 Reference: About Lambda concurrency"
     },
@@ -731,9 +676,7 @@
           "text": "Set up an AWS Storage Gateway Volume Gateway. Use an Amazon S3 Lifecycle policy to transition the data to the appropriate storage class."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -770,9 +713,7 @@
           "text": "Install an AWS Snowball Edge Storage Optimized node in the data center."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -811,9 +752,7 @@
           "text": "Migrate the simulation application to Linux Amazon EC2 instances. Migrate the visualization application to Windows EC2 instances. Configure Amazon Simple Queue Service (Amazon SQS) to exchange data between the applications."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -852,15 +791,11 @@
           "text": "Configure AWS IAM Identity Center (AWS Single Sign-On) authentication for user authentication. Configure the permission sets to require multi-factor authentication (MFA)."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS IAM"
-        ]
+        "tags": ["AWS IAM"]
       },
       "explanation": "📝 Tóm tắt đề: Cần thiết kế giải pháp xác thực người dùng (user authentication) Yêu cầu xác thực 2 lớp two-factor authentication (2FA) khi phát hiện bất thường: Đăng nhập từ vị trí địa lý không nhất quán (inconsistent geographical locations) Địa chỉ IP khác thường (IP addresses) Đăng nhập từ thiết bị lạ Có khả năng scale đáp ứng được đến hàng triệu users ✅ Đáp án đúng: Configure Amazon Cognito user pools for user authentication. Enable the risk-based adaptive authentication feature with multifactor authentication (MFA). Cognito User Pools là dịch vụ chuyên về user authentication và quản lý identity cho ứng dụng Tính năng risk-based adaptive authentication tự động phát hiện hành vi đăng nhập bất thường (vị trí, IP, thiết bị) và yêu cầu MFA khi cần Scale tự động lên đến hàng triệu users mà không cần quản lý infrastructure Đáp ứng chính xác yêu cầu: authentication + adaptive MFA dựa trên risk Các đáp án sai: ❌ Configure Amazon Cognito identity pools for user authentication. Enable multi-factor authentication (MFA). Cognito Identity Pools dùng để cấp quyền truy cập AWS resources (authorization), không phải solution về xác thực (authentication) Identity Pools không có tính năng adaptive MFA dựa trên risk như User Pools ❌ Configure AWS Identity and Access Management (IAM) users for user authentication. Attach an IAM policy that allows the AllowManageOwnUserMFA action. IAM users dùng cho việc đăng nhập vào môi trường AWS, không dùng cho việc end-user đăng nhập vào ứng dụng Không có tính năng risk-based adaptive authentication Không thiết kế để scale đến hàng triệu users (IAM có giới hạn số lượng users) ❌ Configure AWS IAM Identity Center (AWS Single Sign-On) authentication for user authentication. Configure the permission sets to require multi-factor authentication (MFA). IAM Identity Center dùng cho use case single sign-on đăng nhập vào môi trường AWS, không dùng cho việc end-user đăng nhập vào ứng dụng MFA luôn bật cho mọi login, không có tính năng adaptive/conditional dựa trên risk Không phù hợp cho hàng triệu external users 🔑 Tips and tricks: User authentication\" + \"millions of users\" + \"external/customer\" → Amazon Cognito User Pools \"Adaptive/conditional MFA\" + \"inconsistent location/IP/device\" → Risk-based adaptive authentication 📖 Reference: Working with adaptive authentication in Cognito"
     },
@@ -886,9 +821,7 @@
           "text": "Deploy a VPN connection between the data center and Amazon VPC. Use the AWS CLI to copy the data from on premises to Amazon S3 Glacier."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -927,17 +860,11 @@
           "text": "Encrypt the data in the S3 bucket with server-side encryption (SSE) that uses an AWS Key Management Service (AWS KMS) AWS managed key."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "AWS KMS",
-          "Encryption"
-        ]
+        "tags": ["Amazon S3", "AWS KMS", "Encryption"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty có data lưu trữ trên S3 bucket Yêu cầu: mã hóa trên đường truyền và mã hoá đầu cuối (encrypted in transit and at rest) Key mã hoá phải quản lý bên ngoài AWS Cloud (manage keys outside AWS) ✅ Đáp án đúng: Encrypt the data at the company's data center before storing the data in the S3 bucket. Đây là hình thức mã hoá client-side encryption - mã hóa dữ liệu trước khi gửi lên S3 Do đó công ty hoàn toàn kiểm soát encryption keys tại data center của mình (ngoài AWS) Dữ liệu đã được mã hóa trước khi truyền đi nên nghiễm nhiên được coi là có mã hoá trên đường truyền (in-transit) và mã hoá đầu cuối (at rest) Các đáp án sai: ❌ Encrypt the data in the S3 bucket with server-side encryption (SSE) that uses an AWS Key Management Service (AWS KMS) customer managed key. Đây là loại mã hoá đầu cuối SSE-KMS với customer managed key Mặc dù khách hàng quản lý key policy, nhưng key vẫn lưu trữ trong AWS KMS, không phải bên ngoài AWS Cloud Không đáp ứng yêu cầu \"manage keys outside AWS\" ❌ Encrypt the data in the S3 bucket with server-side encryption (SSE) that uses an AWS Key Management Service (AWS KMS) AWS managed key. Đây là SSE-KMS với AWS managed key AWS hoàn toàn quản lý key, khách hàng không kiểm soát được Vi phạm yêu cầu công ty phải tự quản lý keys ❌ Encrypt the data in the S3 bucket with the default server-side encryption (SSE). Đây là SSE-S3 (mã hóa mặc định) S3 quản lý toàn bộ keys, khách hàng không có quyền kiểm soát Không đáp ứng yêu cầu quản lý keys bên ngoài AWS 🔑 Tips and tricks: \"manage keys outside AWS\" → Client-side encryption (mã hóa trước khi upload) 📖 Reference: Understanding Amazon S3 client-side encryption options"
     },
@@ -963,9 +890,7 @@
           "text": "Create a new EFS file system in the primary account. Use AWS DataSync to copy the contents of the original EFS file system to the new EFS file system."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -1002,19 +927,11 @@
           "text": "Create Amazon Machine Images (AMIs) of the EC2 instances. Copy the AMIs to the separate Region. Create a read replica for the RDS DB instance in the separate Region."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "Amazon S3",
-          "Amazon RDS",
-          "AWS Backup",
-          "Amazon EBS"
-        ]
+        "tags": ["Amazon EC2", "Amazon S3", "Amazon RDS", "AWS Backup", "Amazon EBS"]
       },
       "explanation": "📝 Tóm tắt đề: Hạ tầng gồm EC2 instances và RDS DB instance tại một Region Cần copy data sang Region khác Yêu cầu LEAST operational overhead (ít công sức vận hành nhất) ✅ Đáp án đúng: Use AWS Backup to copy EC2 backups and RDS backups to the separate Region. → AWS Backup là dịch vụ quản lý backup tập trung, hỗ trợ tự động sao lưu cross-region cho cả EC2 và RDS chỉ với vài setting đơn giản. Đây là giải pháp có ít overhead nhất vì không cần quản lý thủ công từng loại backup riêng lẻ. Các đáp án sai: ❌ Use Amazon Data Lifecycle Manager (Amazon DLM) to copy EC2 backups and RDS backups to the separate Region. Amazon DLM chỉ hỗ trợ quản lý lifecycle & backup cho EBS snapshots và AMIs, không hỗ trợ RDS backups ❌ Create Amazon Machine Images (AMIs) of the EC2 instances. Copy the AMIs to the separate Region. Create a read replica for the RDS DB instance in the separate Region. Phải thủ công tạo AMIs và copy sang Region khác → tốn công vận hành Read replica không phải là backup thực sự, mà là bản dựng đồng bộ dữ liệu từ primary RDS, do đó không tránh khỏi data corruption hoặc xoá nhầm data Operational overhead cao hơn AWS Backup ❌ Create Amazon Elastic Block Store (Amazon EBS) snapshots. Copy the EBS snapshots to the separate Region. Create RDS snapshots. Export the RDS snapshots to Amazon S3. Configure S3 Cross-Region Replication (CRR) to the separate Region. Quá trình phức tạp: phải tự tạo EBS snapshots, RDS snapshots, export sang S3, cấu hình CRR Operational overhead rất cao so với việc dùng AWS Backup làm tất cả tự động Không phải giải pháp tối ưu về mặt vận hành 🔑 Tips and tricks: \"LEAST operational overhead\" + \"backup cross-region\" → AWS Backup 📖 Reference: Creating backup copies across AWS Regions"
     },
@@ -1040,17 +957,11 @@
           "text": "Use an IAM role to restrict all users from deleting or changing objects in the S3 bucket. Use an S3 bucket policy to only allow the IAM role."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "AWS Lambda",
-          "AWS IAM"
-        ]
+        "tags": ["Amazon S3", "AWS Lambda", "AWS IAM"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty cần lưu data vào S3 repository Yêu cầu phân quyền: một vài nhà khoa học có thể thêm file mới , còn lại chỉ đọc (read-only) Không ai được phép sửa hoặc xóa file nào Phải giữ mỗi file tối thiểu 1 năm kể từ ngày tạo ✅ Đáp án đúng: Use S3 Object Lock in compliance mode with a retention period of 365 days. → S3 Object Lock compliance mode là giải pháp chính xác vì: Compliance mode đảm bảo không ai (kể cả root user) có thể xóa hoặc sửa object trong thời gian retention Retention period 365 days thỏa mãn yêu cầu giữ file tối thiểu 1 năm Vẫn cho phép thêm file mới (upload), chỉ khóa không cho xóa/sửa Đáp ứng chính xác yêu cầu bảo vệ dữ liệu y tế (compliance requirement) Các đáp án sai: ❌ Use S3 Object Lock in governance mode with a legal hold of 1 year. Governance mode cho phép các user có quyền như s3:BypassGovernanceRetention vẫn có thể xóa/sửa object Không để đáp ứng yêu cầu \"no users can modify or delete\" ❌ Use an IAM role to restrict all users from deleting or changing objects in the S3 bucket. Use an S3 bucket policy to only allow the IAM role. IAM policy có thể bị thay đổi hoặc bypass bởi admin/root user Không có cơ chế khoá object hoàn toàn như Object Lock Không đảm bảo tuyệt đối việc không ai có thể xóa/sửa file ❌ Configure the S3 bucket to invoke an AWS Lambda function every time an object is added. Configure the function to track the hash of the saved object so that modified objects can be marked accordingly. Lambda chỉ chạy sau khi object đã bị sửa/xóa → không bảo vệ được dữ liệu Phức tạp, không hiệu quả, và không đáp ứng yêu cầu compliance 🔑 Tips and tricks: \"Cannot delete/modify\" + \"minimum retention\" → S3 Object Lock \"No one can delete (including admins)\" → Compliance mode 📖 Reference: Locking objects with Object Lock"
     },
@@ -1076,16 +987,11 @@
           "text": "Set up a backup administrator account that the company can use to log in if the company loses the MFA device."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS IAM",
-          "Disaster Recovery"
-        ]
+        "tags": ["AWS IAM", "Disaster Recovery"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty chạy nền tảng thương mại điện tử trên AWS Đã bật MFA cho root user account để bảo mật Quan ngại: nếu mất thiết bị MFA thì sẽ không truy cập được root user Giải pháp nào để đảm bảo vẫn truy cập được root user nếu mất MFA? ✅ Đáp án đúng: Add multiple MFA devices for the root user account to handle the disaster scenario. AWS cho phép đăng ký nhiều thiết bị MFA cho cùng một root user account (tối đa 8 thiết bị) Nếu mất một thiết bị, vẫn có thể dùng thiết bị MFA khác để đăng nhập Đây là giải pháp trực tiếp, an toàn và được AWS khuyến nghị cho việc đảm bảo quyền truy cập vào root account Các đáp án sai: ❌ Set up a backup administrator account that the company can use to log in if the company loses the MFA device. Tài khoản root user chỉ có duy nhất một, do đó không thể tạo backup account Nếu có thì cũng chỉ là tài khoản iam với quyền admin, như thế vẫn không giải quyết vấn đề mất quyền truy cập root user ❌ Create a new administrator account when the company cannot access the root account. Tài khoản root user chỉ có duy nhất một, nếu đã mất quyền truy cập root, không thể tạo tài khoản mới từ bên trong AWS ❌ Attach the administrator policy to another IAM user when the company cannot access the root account. Tương tự, nếu không truy cập được root, không thể thực hiện thao tác gán policy IAM user dù có full admin quyền vẫn không thay thế được root user về mặt chức năng 🔑 Tips and tricks: \" Root user + MFA + disaster recovery \" → Đăng ký nhiều MFA devices \" Lost MFA device \" → Cần có backup MFA từ trước để phòng tránh 📖 Reference: AWS Multi-factor authentication in IAM AWS account root user best practices"
     },
@@ -1111,9 +1017,7 @@
           "text": "Create an Amazon CloudFront function that uses Amazon Comprehend to detect unwanted content. Associate the function with the web application."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -1154,10 +1058,7 @@
           "text": "Create an accelerator in AWS Global Accelerator. Configure custom routing for the accelerator."
         }
       ],
-      "correctAnswers": [
-        "B",
-        "D"
-      ],
+      "correctAnswers": ["B", "D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -1195,9 +1096,7 @@
           "text": "Run the program in AWS Lambda. Create an Amazon EventBridge rule to run a Lambda function when reports are requested."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -1236,9 +1135,7 @@
           "text": "Configure an Amazon EventBridge rule that invokes an AWS Lambda function when an EC2 instance is created. Stop disallowed EC2 instance types."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -1277,17 +1174,11 @@
           "text": "Configure an AWS Lambda function to handle user authentication. Implement Amazon API Gateway REST APIs with a Lambda authorizer."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS Lambda",
-          "Amazon VPC",
-          "AWS IAM"
-        ]
+        "tags": ["AWS Lambda", "Amazon VPC", "AWS IAM"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty phân tích muốn cung cấp RESTful APIs cho hàng triệu người dùng Yêu cầu xác thực người dùng (authentication) trước khi truy cập APIs Cần giải pháp có hiệu quả vận hành cao nhất (MOST operational efficiency) ✅ Đáp án đúng: Configure an Amazon Cognito user pool for user authentication. Implement Amazon API Gateway REST APIs with a Cognito authorizer. Cognito User Pool là service chuyên dụng cho việc quản lý và xác thực người dùng (authentication) với đầy đủ tính năng: sign-up, sign-in, password recovery, MFA API Gateway REST APIs + Cognito Authorizer là pattern chuẩn cho RESTful APIs với authentication Các service này hoàn toàn fully managed → không cần viết code xử lý authentication, tự động scale cho hàng triệu users Operational efficiency cao nhất vì tất cả đều managed, không cần maintain infrastructure Kiến trúc tham khảo: Các đáp án sai: ❌ Configure an Amazon Cognito identity pool for user authentication. Implement Amazon API Gateway HTTP APIs with a Cognito authorizer. Cognito Identity Pool dùng cho việc authorization (cấp quyền truy cập các AWS service), KHÔNG dùng cho xác thực (authentication) Sai mục đích sử dụng service ❌ Configure an AWS Lambda function to handle user authentication. Implement Amazon API Gateway REST APIs with a Lambda authorizer. Phải tự code logic authentication trong Lambda → tốn effort phát triển và maintain Phải tự xử lý user database, password hashing, token management, v.v... → operational efficiency thấp ❌ Configure an IAM user to handle user authentication. Implement Amazon API Gateway HTTP APIs with an IAM authorizer. IAM users dùng cho việc xác thực và đăng nhập vào môi trường AWS services/resources, KHÔNG phù hợp cho hàng triệu user cần xác thực API Không thể tạo hàng triệu IAM users cho external users IAM authorizer dùng cho việc access AWS trong nội bộ, không phải public 🔑 Tips and tricks: \"Authentication\" + \"millions of users\" → Cognito User Pool \"RESTful APIs\" → API Gateway REST APIs Lưu ý Cognito User Pool dùng để quản lý và xác thực đăng nhập người dùng (authentication) , Cognito Identity Pool dùng để cấp quyền cho người dùng thao tác với AWS Service (authorization) 📖 Reference: API Gateway intergrate with Cognito"
     },
@@ -1313,19 +1204,11 @@
           "text": "Create an AWS Key Management Service (AWS KMS) key. Enable encryption helpers on the Lambda functions to use the KMS key to store and encrypt the environment variables."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "AWS Lambda",
-          "AWS KMS",
-          "AWS Certificate Manager",
-          "Encryption"
-        ]
+        "tags": ["Amazon EC2", "AWS Lambda", "AWS KMS", "AWS Certificate Manager", "Encryption"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty có Lambda functions sử dụng environment variables Yêu cầu: developers không được nhìn thấy environment variables dưới dạng plaintext Cần giải pháp để mã hóa environment variables ✅ Đáp án đúng: Create an AWS Key Management Service (AWS KMS) key. Enable encryption helpers on the Lambda functions to use the KMS key to store and encrypt the environment variables. Lambda hỗ trợ mã hoá biến môi trường liến kết trực tiêp với AWS KMS Developers chỉ thấy giá trị đã mã hóa trong Lambda console, không thấy plaintext Lambda sẽ tự động giải mã các biến môi trường này khi chạy Các đáp án sai: ❌ Deploy code to Amazon EC2 instances instead of using Lambda functions. Đổi sang EC2 vẫn không giải quyết vấn đề mã hóa environment variables Thay đổi kiến trúc hoàn toàn, không phải giải pháp tối ưu EC2 cũng cần cơ chế mã hóa tương tự nếu muốn bảo vệ biến môi trường ❌ Configure SSL encryption on the Lambda functions to use AWS CloudHSM to store and encrypt the environment variables. SSL encryption dùng cho mã hoá trên đường truyền (data encryption in transit), không phải dùng cho mã hoá biến môi trường CloudHSM quá phức tạp và không cần thiết cho use case này Lambda không có setting SSL encryption cho environment variables ❌ Create a certificate in AWS Certificate Manager (ACM). Configure the Lambda functions to use the certificate to encrypt the environment variables. ACM (AWS Certificate Manager) dùng để tạo SSL/TLS certificates (bảo mật web traffic) Không dùng để mã hóa environment variables Lambda không hỗ trợ dùng ACM certificate cho mã hóa biến môi trường 🔑 Tips and tricks: \"Lambda + environment variables + encrypt\" → sử dụng AWS KMS 📖 Reference: Securing Lambda environment variables"
     },
@@ -1355,19 +1238,11 @@
           "text": "Replace the EC2 instance with a larger memory optimized instance."
         }
       ],
-      "correctAnswers": [
-        "B",
-        "D"
-      ],
+      "correctAnswers": ["B", "D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Auto Scaling",
-          "High Availability"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Auto Scaling", "High Availability"]
       },
       "explanation": "📝 Tóm tắt đề: Ứng dụng web chạy trên 1 EC2 instance duy nhất trong public subnet Lượng truy cập tăng đột biến → instance không đáp ứng được nhu cầu Yêu cầu: high availability và scalability mà không cần viết lại code ✅ Đáp án đúng: Configure Amazon EC2 Auto Scaling with multiple Availability Zones in private subnets. Auto Scaling tự động tăng/giảm số lượng EC2 instance theo lượng traffic thực tế, đảm bảo khả năng mở rộng tốt (scalability) Triển khai trên Multi-AZ → đảm bảo tính khả dụng cao (high availability) khi 1 AZ gặp sự cố Đặt trong private subnet → tăng bảo mật (best practice) Configure an Application Load Balancer in a public subnet to distribute web traffic. Do sử dụng AutoScaling, nên để phân chia traffic đồng đều đến các instance thì sẽ sử dụng ALB Đặt trong public subnet để nhận request từ internet Các đáp án sai: ❌ Replace the EC2 instance with a larger compute optimized instance. Vẫn chỉ 1 instance duy nhất, không có tính khả dụng cao Không đáp ứng yêu cầu về khả năng mở rộng ❌ Replace the EC2 instance with a larger memory optimized instance. Tương tự trên, Không giải quyết high availability và scalability tự động ❌ Configure a NAT gateway in a public subnet to handle web requests. NAT Gateway dùng để cho private subnet ra internet, không phải nhận web traffic từ internet vào Không liên quan đến việc phân phối đồng đều traffic hay scale EC2 Sai hoàn toàn về mục đích sử dụng 🔑 Tips and tricks: \"High availability + scalability\" → Auto Scaling + Load Balancer \"High availability → Multi-AZ 📖 Reference: What is Amazon EC2 Auto Scaling?"
     },
@@ -1393,9 +1268,7 @@
           "text": "Use AWS Config to create rules for EC2 and IAM compliance. Configure the rules to run an AWS Systems Manager Session Manager automation to delete a resource when it is not compliant."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -1431,9 +1304,7 @@
           "text": "Create an Amazon Aurora MySQL database. Migrate the data from the S3 bucket into Aurora by using AWS Database Migration Service (AWS DMS). Issue SQL statements to the Aurora database."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
@@ -1472,16 +1343,11 @@
           "text": "Use AWS Managed Services (AMS) Accelerate to build a multi-account landing zone (MALZ). Submit an RFC to self-service provision AWS Security Hub in the MALZ."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "medium",
-        "tags": [
-          "AWS Organizations",
-          "AWS CloudTrail"
-        ]
+        "tags": ["AWS Organizations", "AWS CloudTrail"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty có AWS Organizations với all features enabled Yêu cầu: audit tất cả API calls và logins trong mọi tài khoản (hiện tại + tương lai) Cần solution managed , tối ưu chi phí Cần biết khi nào tài khoản không tuân thủ AWS FSBP standard Tìm giải pháp với LEAST operational overhead ✅ Đáp án đúng: Deploy an AWS Control Tower environment in the Organizations management account. Enable AWS Security Hub and AWS Control Tower Account Factory in the environment. AWS Control Tower có khả năng enable CloudTrail cho tất cả accounts, cho phép log lại toàn bộ lịch sử API Call trên các account này, đáp ứng yêu cầu audit logging Security Hub là service quản lý các phát hiện các vấn đề về bảo mật (security findings) từ nhiều AWS services (GuardDuty, Inspector, Macie, Config...) và tự động kiểm tra đảm bảo tuân thủ với các chuẩn quốc tế như CIS, PCI-DSS, AWS FSBP - nếu phát hiện resource vi phạm sẽ cảnh báo Account Factory là tính năng trong Control Tower cho phép tự động tạo và cấu hình AWS accounts mới với các guardrails, baseline security settings (CloudTrail, Config, Security Hub...) được áp dụng sẵn - đảm bảo mọi account mới đều tuân thủ governance từ đầu mà không cần setup thủ công. Theo quy định, Control Tower phải được deploy ở management account Đây là fully managed solution với operational overhead thấp nhất Các đáp án sai: ❌ Deploy an AWS Control Tower environment in a dedicated Organizations member account. Enable AWS Security Hub and AWS Control Tower Account Factory in the environment. Sai vị trí triển khai: Control Tower phải được deploy ở management account, không phải member account ❌ Use AWS Managed Services (AMS) Accelerate to build a multi-account landing zone (MALZ). Submit an RFC to self-service provision Amazon GuardDuty in the MALZ. AMS Accelerate tốn phí cao và cần RFC (Request for Change) - đây là quy trình yêu cầu thay đổi chính thức trong môi trường managed services như AWS AMS - bạn phải submit ticket và chờ approval/implementation từ team quản lý thay vì tự thực hiện, dẫn đến tăng thời gian và operational overhead. GuardDuty là service giúp phát hiện hiểm hoạ trong account, không audit API calls/logins và không check FSBP compliance, do đó không đáp ứng yêu cầu ❌ Use AWS Managed Services (AMS) Accelerate to build a multi-account landing zone (MALZ). Submit an RFC to self-service provision AWS Security Hub in the MALZ. Solution thiếu CloudTrail/audit cho API calls và logins 🔑 Tips and tricks: \"Audit all API calls + logins\" → AWS CloudTrail (using with Control Tower) \"Compliance with FSBP/security standards\" → AWS Security Hub 📖 Reference: Logging AWS Control Tower Actions with AWS CloudTrail The Security Hub standard"
     },
@@ -1507,9 +1373,7 @@
           "text": "Use the AWS Schema Conversion Tool (AWS SCT) to create the relevant templates. Use AWS Trusted Advisor to collect data about the on-premises servers."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -1545,18 +1409,11 @@
           "text": "Use Lambda to retrieve all due payments. Publish the due payments to an Amazon Simple Queue Service (Amazon SQS) FIFO queue. Configure another Lambda function to poll the FIFO queue and to process the due payments."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "Amazon DynamoDB",
-          "AWS Lambda",
-          "Amazon SQS"
-        ]
+        "tags": ["Amazon S3", "Amazon DynamoDB", "AWS Lambda", "Amazon SQS"]
       },
       "explanation": "📝 Tóm tắt đề: Ứng dụng xử lý thanh toán (payment processing) chạy trên Lambda trong private subnets trên nhiều AZ Xử lý hàng triệu giao dịch mỗi ngày Yêu cầu: KHÔNG được xử lý trùng lặp thanh toán (no duplicate payments) ✅ Đáp án đúng: Use Lambda to retrieve all due payments. Publish the due payments to an Amazon Simple Queue Service (Amazon SQS) FIFO queue. Configure another Lambda function to poll the FIFO queue and to process the due payments. SQS FIFO Queue có cơ chế Message Deduplication giúp đảm bảo xử lý trùng lặp, mỗi message chỉ được xử lý đúng một lần Tách ra 2 Lambda xử lý riêng biệt sẽ giúp kiến trúc được decouple, tăng khả năng scale độc lập cho các Lambda này Kiến trúc tham khảo: Các đáp án sai: ❌ Use Lambda to retrieve all due payments. Publish the due payments to an Amazon S3 bucket. Configure the S3 bucket with an event notification to invoke another Lambda function to process the due payments. S3 event notification không đảm bảo exactly-once delivery → có thể trigger Lambda nhiều lần cho cùng một object Không có cơ chế deduplication Không phù hợp cho payment processing cần độ chính xác cao ❌ Use Lambda to retrieve all due payments. Publish the due payments to an Amazon Simple Queue Service (Amazon SQS) queue. Configure another Lambda function to poll the SQS queue and to process the due payments. SQS Standard queue chỉ đảm bảo at-least-once delivery, tức là cùng một message có thể được deliver từ một đến nhiều lần Không có message deduplication tự động Có thể dẫn đến xử lý trùng lặp (duplicate payment processing) ❌ Use Lambda to retrieve all due payments. Store the due payments in an Amazon DynamoDB table. Configure streams on the DynamoDB table to invoke another Lambda function to process the due payments. DynamoDB Streams không đảm bảo chỉ xử lý một lần (exactly-once processing) Stream records có thể được deliver nhiều lần đến Lambda Cần logic deduplication phức tạp ở application layer Không phải giải pháp tối ưu 🔑 Tips and tricks: \"No duplicate\" / \"Exactly-once\" → SQS FIFO Queue 📖 Reference: Amazon SQS FIFO Queues Exactly-Once Processing with SQS FIFO"
     },
@@ -1586,17 +1443,11 @@
           "text": "Configure a service control policy (SCP) to manage the AWS accounts. Add AWS IAM Identity Center (AWS Single Sign-On) to AWS Directory Service."
         }
       ],
-      "correctAnswers": [
-        "C",
-        "A"
-      ],
+      "correctAnswers": ["C", "A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS IAM",
-          "AWS Organizations"
-        ]
+        "tags": ["AWS IAM", "AWS Organizations"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty muốn chuyển từ nhiều account đơn lẻ (standalone AWS accounts) sang kiến trúc multi-account tập trung Sẽ tạo nhiều AWS accounts mới cho các business units khác nhau Cần xác thực truy cập (authenticate) vào các accounts này bằng corporate directory service ✅ Đáp án đúng: Create a new organization in AWS Organizations with all features turned on. Create the new AWS accounts in the organization. AWS Organizations là dịch vụ quản lý multi-account tập trung \"All features turned on\" cho phép quản lý tập trung về billing, policies, và tích hợp liên kết với IAM Identity Center Đây là bước đầu tiên bắt buộc để xây dựng kiến trúc multi-account Set up AWS IAM Identity Center (AWS Single Sign-On) in the organization. Configure IAM Identity Center, and integrate it with the company's corporate directory service. IAM Identity Center là giải pháp quản lý đăng nhập cho multi-account AWS Hỗ trợ liên kết trực tiếp với corporate directory (Active Directory, Azure AD, Google Workspace...) Cho phép user dùng username / password quản lý ở corporate directory để truy cập nhiều AWS accounts Kiến trúc tham khảo: Các đáp án sai: ❌ Set up an Amazon Cognito identity pool. Configure AWS IAM Identity Center (AWS Single Sign-On) to accept Amazon Cognito authentication. Amazon Cognito dùng cho việc xác thực và đăng nhập của mobile/web apps, không phải để quản lý access vào AWS accounts IAM Identity Center không cần Cognito làm trung gian, có thể tích hợp trực tiếp với corporate directory luôn ❌ Configure a service control policy (SCP) to manage the AWS accounts. Add AWS IAM Identity Center (AWS Single Sign-On) to AWS Directory Service. SCP dùng để kiểm soát permissions trong Organization, không phải authentication ❌ Create a new organization in AWS Organizations. Configure the organization's authentication mechanism to use AWS Directory Service directly. AWS Organizations không có cơ chế authentication mechanism riêng Không có khả năng liên kết trực tiếp với Directory Service Cần IAM Identity Center để làm trung gian mới đúng 🔑 Tips and tricks: \"Multi-account\" + \"centralized\" → AWS Organizations \"Corporate directory\" + \"authenticate\" → IAM Identity Center (AWS SSO) 📖 Reference: AWS Organizations Multi-Account Best Practices IAM Identity Center Integration"
     },
@@ -1622,16 +1473,11 @@
           "text": "Use S3 replication to transition infrequently accessed objects to S3 Standard-Infrequent Access (S3 Standard-IA)"
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "Storage"
-        ]
+        "tags": ["Amazon S3", "Storage"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty lưu dữ liệu raw trong S3 bucket Công ty không thể dự đoán hoặc kiểm soát access pattern Yêu cầu: giảm chi phí S3 ✅ Đáp án đúng: Use S3 Lifecycle rules to transition objects from S3 Standard to S3 Intelligent-Tiering S3 Intelligent-Tiering tự động di chuyển dữ liệu giữa các lớp truy cập dựa trên pattern sử dụng thực tế Phù hợp với yêu cầu \"không thể dự đoán access pattern\" vì nó tự động tối ưu Không cần phải cấu hình hay dự đoán trước các pattern Các đáp án sai: ❌ Use S3 replication to transition infrequently accessed objects to S3 Standard-Infrequent Access (S3 Standard-IA) Sai vì S3 replication không phải công cụ để chuyển đổi storage class Replication dùng để copy dữ liệu giữa các bucket, không phục vụ mục đích tiết kiệm chi phí ❌ Use S3 Lifecycle rules to transition objects from S3 Standard to Standard-Infrequent Access (S3 Standard-IA) Không phù hợp khi access pattern không thể dự đoán S3 Standard-IA tính phí cao hơn cho việc truy cập dữ liệu, sẽ tốn kém nếu có objects vẫn được truy cập thường xuyên ❌ Use S3 Inventory to identify and transition objects that have not been accessed from S3 Standard to S3 Intelligent-Tiering S3 Inventory chỉ liệt kê tình trạng các loại objects và metadata, không tự động chuyển đổi storage class Dùng S3 Inventory để đánh giá rồi thực hiện thủ công để phân tích và di chuyển dữ liệu, không phù hợp với access pattern không thể dự đoán 🔑 Tips and tricks: Khi thấy \" không thể dự đoán access pattern \" → nghĩ ngay đến S3 Intelligent-Tiering 📖 Reference: Amazon S3 Intelligent-Tiering storage class"
     },
@@ -1657,18 +1503,11 @@
           "text": "Deploy the web application on Amazon EC2 instances in private subnets behind a public Application Load Balancer (ALB). Attach an internet gateway to the VPC. Set the outbound destination of the ALB’s security group to 0.0.0.0/0."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Amazon VPC",
-          "Networking"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Amazon VPC", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty cần deploy web application nội bộ trên AWS Yêu cầu: Web app chỉ truy cập được từ văn phòng công ty Cần cho web app kết nối ra internet để tải security patches Đã có VPC và Site-to-Site VPN kết nối tới văn phòng Cần thiết kế kiến trúc an toàn ✅ Đáp án đúng: Deploy the web application on Amazon EC2 instances in private subnets behind an internal Application Load Balancer (ALB). Deploy NAT gateways in public subnets. Attach an internet gateway to the VPC. Set the inbound source of the ALB's security group to the company's office network CIDR block. EC2 trong private subnet để bảo mật tốt nhất, không thể truy cập trực tiếp từ internet Internal ALB đảm bảo web app chỉ có thể truy cập từ trong VPC (qua VPN) NAT Gateway cho phép EC2 trong private subnet tải patches từ internet mà không cần public IP Giới hạn inbound của ALB chỉ cho phép traffic từ CIDR block văn phòng công ty Kiến trúc tham khảo: Các đáp án sai: ❌ Deploy the web application on Amazon EC2 instances in public subnets behind a public Application Load Balancer (ALB). Attach an internet gateway to the VPC. Set the inbound source of the ALB's security group to 0.0.0.0/0. Sai vì sử dụng public subnets và public ALB khiến ứng dụng công khai ra bên ngoài, có thể bị tấn công Security group với inbound source 0.0.0.0/0 cho phép truy cập từ bất kỳ đâu, vi phạm yêu cầu chỉ truy cập từ văn phòng ❌ Deploy the web application on Amazon EC2 instances in public subnets behind an internal Application Load Balancer (ALB). Deploy NAT gateways in private subnets. Attach an internet gateway to the VPC. Set the outbound destination of the ALB's security group to the company's office network CIDR block. Sai vì NAT Gateway trong private subnet là không hợp lý (NAT Gateway phải đặt trong public subnet) ❌ Deploy the web application on Amazon EC2 instances in private subnets behind a public Application Load Balancer (ALB). Attach an internet gateway to the VPC. Set the outbound destination of the ALB's security group to 0.0.0.0/0. Sai vì sử dụng public ALB mở ra internet, vi phạm yêu cầu chỉ truy cập từ văn phòng Không có NAT Gateway nên EC2 trong private subnet không thể tải patches từ internet 🔑 Tips and tricks: \"Internal web app\" → Private subnet + Internal ALB \"Access only from company office\" → Security group giới hạn + Internal ALB 📖 Reference: Create an Application Load Balancer"
     },
@@ -1694,9 +1533,7 @@
           "text": "Use AWS Cost Explorer forecasts to determine resource owners. Create usage budgets in AWS Budgets. Add an alert threshold to receive notification when spending exceeds 60% of the budget."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -1726,15 +1563,11 @@
           "text": "Create an IAM group in the company’s account. Add the automated tool’s IAM user from the vendor account to the group. Attach the appropriate IAM policies to the group for the permissions that the vendor requires."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS IAM"
-        ]
+        "tags": ["AWS IAM"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty cần cấp quyền truy cập cho automated tool của vendor vào AWS account của công ty một cách an toàn nhất Vendor không có IAM access vào account của công ty, có AWS account riêng ✅ Đáp án đúng: Create an IAM role in the company's account to delegate access to the vendor's IAM role. Attach the appropriate IAM policies to the role for the permissions that the vendor requires. Sử dụng IAM role và cross-account access là giải pháp bảo mật nhất cho trường hợp này Không cần chia sẻ thông tin đăng nhập (credentials) giữa các tài khoản Cho phép vendor truy cập tạm thời thông qua việc mượn role trung gian (AssumeRole API) và STS (Security Token Service) Áp dụng nguyên tắc cấp quyền tối thiểu (Principle of least privilege) khi gán IAM policy chỉ với quyền cần thiết Kiến trúc tham khảo: Các đáp án sai: ❌ Create an IAM user in the company's account with a password that meets the password complexity requirements. Attach the appropriate IAM policies to the user for the permissions that the vendor requires. Kém bảo mật vì phải chia sẻ thông tin đăng nhập (credentials) với bên thứ ba Không phải là best practice cho external access Không hỗ trợ truy cập tạm thời và tự động như IAM role ❌ Create an IAM group in the company's account. Add the automated tool's IAM user from the vendor account to the group. Attach the appropriate IAM policies to the group for the permissions that the vendor requires. Vô lý: Không thể thêm IAM user từ một AWS account khác vào IAM group IAM group chỉ chứa IAM user trong cùng AWS account ❌ Create an IAM user in the company's account that has a permission boundary that allows the vendor's account. Attach the appropriate IAM policies to the user for the permissions that the vendor requires. Sử dụng sai mục đích về permission boundary - không thể \"allow vendor's account\" Permission boundary giới hạn quyền tối đa của IAM entity, không phải để cấp quyền cross-account Vẫn phải chia sẻ credential như đáp án IAM user thông thường 🔑 Tips and tricks: \"External vendor/partner access\" → IAM Role với cross-account access \"Most secure access\" → Ưu tiên sử dụng temporary credentials thông qua asume role, hạn chế dùng long-term credentials như password, access key 📖 Reference: IAM tutorial: Delegate access across AWS accounts using IAM roles"
     },
@@ -1760,18 +1593,11 @@
           "text": "Use the pg_dump utility to back up the RDS for PostgreSQL database. Restore the backup to a new Aurora PostgreSQL DB cluster."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon S3",
-          "Amazon RDS",
-          "Amazon Aurora",
-          "Data Migration"
-        ]
+        "tags": ["Amazon S3", "Amazon RDS", "Amazon Aurora", "Data Migration"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty đang chạy PostgreSQL trên RDS Muốn migrate sang Aurora PostgreSQL Yêu cầu: thời gian downtime tối thiểu , hạn chế mất dữ liệu Cần giải pháp với operational overhead thấp nhất ✅ Đáp án đúng: Create an Aurora read replica of the RDS for PostgreSQL DB instance. Promote the Aurora read replicate to a new Aurora PostgreSQL DB cluster. Từ RDS PosgresQL có thể tạo trực tiếp Aurora read replica, data sẽ được đồng bộ giữa 2 instance này. Quá trình diễn ra không ảnh hưởng đến instance gốc Downtime cực ngắn - chỉ xảy ra trong thời gian promote replica thành cluster chính Không mất dữ liệu vì replica luôn đồng bộ với RDS source Overhead thấp vì quá trình được AWS quản lý hoàn toàn Diagram mô phỏng cách thức thực hiện Các đáp án sai: ❌ Create a DB snapshot of the RDS for PostgreSQL DB instance to populate a new Aurora PostgreSQL DB cluster. Snapshot cần thời gian downtime lâu hơn nhiều so với read replica Có thể mất dữ liệu phát sinh trong khoảng thời gian tạo snapshot và khôi phục Tốn thời gian tạo snapshot và restore, operational overhead cao hơn ❌ Use data import from Amazon S3 to migrate the database to an Aurora PostgreSQL DB cluster. Phương pháp này phức tạp và thủ công (xuất data, upload lên S3, import vào Aurora) Operational overhead cao do phải quản lý nhiều bước thủ công Downtime đáng kể trong quá trình export và import dữ liệu ❌ Use the pg_dump utility to back up the RDS for PostgreSQL database. Restore the backup to a new Aurora PostgreSQL DB cluster. Hoàn toàn thủ công - cần sử dụng tool ngoài là pg_dump Downtime lớn nhất trong các phương án Operational overhead cao nhất vì phải thực hiện và quản lý quá trình backup/restore Rủi ro mất dữ liệu cao trong quá trình thực hiện 🔑 Tips and tricks: \"RDS to Aurora migration\" → Aurora read replica \"Least operational overhead\" → Ưu tiên dùng các chức năng có sẵn, hạn chế dùng các tool bên ngoài hay sử dụng thêm các service khác không cần thiết 📖 Reference: Migrate from RDS MySQL to Aurora MySQL in near zero downtime"
     },
@@ -1797,9 +1623,7 @@
           "text": "Set up an AWS Storage Gateway Volume Gateway to transfer the data to Amazon S3."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -1841,18 +1665,11 @@
           "text": "Add the development team’s account Amazon Resource Name (ARN) to the launch permission list for the AMIs."
         }
       ],
-      "correctAnswers": [
-        "B",
-        "C"
-      ],
+      "correctAnswers": ["B", "C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS KMS",
-          "AWS Organizations",
-          "Encryption"
-        ]
+        "tags": ["AWS KMS", "AWS Organizations", "Encryption"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty sử dụng AWS Organizations với nhiều tài khoản Security OU cần chia sẻ AMIs với Development OU AMIs có mã hóa bằng KMS (KMS encrypted snapshots) ✅ Đáp án đúng: Add the development team's OU Amazon Resource Name (ARN) to the launch permission list for the AMIs. → Điều này cho phép toàn bộ AWS Account trong Development OU có quyền sử dụng AMIs, hiệu quả hơn việc thêm từng tài khoản riêng lẻ Update the key policy to allow the development team's OU to use the AWS KMS keys that are used to decrypt the snapshots. → Để sử dụng được AMI có mã hoá, người dùng cần quyền sử dụng KMS key để giải mã, bao gồm: quyền launch AMI và quyền sử dụng KMS key Các đáp án sai: ❌ Add the Organizations root Amazon Resource Name (ARN) to the launch permission list for the AMIs. Sai vì cấp quyền cho toàn bộ Organization quá rộng, không tuân thủ nguyên tắc cấp quyền tối thiểu ❌ Add the development team's account Amazon Resource Name (ARN) to the launch permission list for the AMIs. Sai vì đề bài yêu cầu chia sẻ với Development OU, không phải một tài khoản cụ thể Không hiệu quả nếu Development OU có nhiều tài khoản AWS ❌ Recreate the AWS KMS key. Add a key policy to allow the Organizations root Amazon Resource Name (ARN) to use the AWS KMS key. Sai vì không cần thiết phải tạo lại KMS key, có thể cập nhật policy hiện có Cấp quyền cho Organizations root quá rộng, không tuân thủ nguyên tắc cấp quyền tối thiểu 🔑 Tips and tricks: \" KMS encrypted AMI sharing \" → Cần share cả quyền giải mã KMS thông qua KMS Key policy \" AWS Organizations sharing \" → Có thể dùng OU ARN để share quyền tập trung 📖 Reference: Share an AMI with organizations and organizational units"
     },
@@ -1878,9 +1695,7 @@
           "text": "Add an Amazon ElastiCache for Redis layer in front of the database."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "medium",
@@ -1921,10 +1736,7 @@
           "text": "Create a security group entry in the endpoint's security group to provide access."
         }
       ],
-      "correctAnswers": [
-        "A",
-        "B"
-      ],
+      "correctAnswers": ["A", "B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -1961,19 +1773,11 @@
           "text": "Write an AWS Lambda script that monitors security groups for SSH being open to 0.0.0.0/0 addresses and creates a notification every time it finds one."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS Lambda",
-          "Amazon SNS",
-          "AWS IAM",
-          "Networking",
-          "Monitoring"
-        ]
+        "tags": ["AWS Lambda", "Amazon SNS", "AWS IAM", "Networking", "Monitoring"]
       },
       "explanation": "📝 Tóm tắt đề: Cần giải pháp tự động kiểm soát các quy định trong account để đảm bảo tuân thủ (compliance) Quy định: security groups không được phép có rule cho phép kết nối SSH từ internet 0.0.0.0/0 Yêu cầu: thông báo khi có vi phạm quy định Cần giải pháp với ít tốn effort vận hành nhất (least operational overhead) ✅ Đáp án đúng: Enable the restricted-ssh AWS Config managed rule and generate an Amazon Simple Notification Service (Amazon SNS) notification when a noncompliant rule is created. AWS Config là dịch vụ giúp đánh giá, kiểm tra và ghi lại setting các resource AWS. Cho phép theo dõi thay đổi cấu hình theo thời gian, đánh giá tính tuân thủ theo các quy định (rules) và tự động thông báo khi phát hiện cấu hình không tuân thủ. AWS Config đã có sẵn managed rule được cho trường hợp này, tên rule: restricted-ssh Giải pháp này hoàn toàn tự động , không yêu cầu viết code hay quản lý SNS notification tích hợp sẵn với AWS Config cho phép nhận thông báo khi có resource không tuân thủ Đây là giải pháp với ít tải vận hành nhất vì sử dụng dịch vụ quản lý sẵn Các đáp án sai: ❌ Write an AWS Lambda script that monitors security groups for SSH being open to 0.0.0.0/0 addresses and creates a notification every time it finds one. Cần phải viết code và duy trì Lambda - tăng effort vận hành Phải xử lý việc lên lịch chạy Lambda định kỳ - tăng effort vận hành Không cần thiết khi AWS Config đã có sẵn giải pháp quản lý ❌ Create an IAM role with permissions to globally open security groups and network ACLs. Create an Amazon Simple Notification Service (Amazon SNS) topic to generate a notification every time the role is assumed by a user. Solution không có khả năng ngăn chặn hay phát hiện được security groups đã mở SSH Không đáp ứng yêu cầu chính về compliance monitoring ❌ Configure a service control policy (SCP) that prevents non-administrative users from creating or editing security groups. Create a notification in the ticketing system when a user requests a rule that needs administrator permissions. Việc dùng SCP ngăn người dùng tạo/sửa các security groups là không cần thiết do đề bài không yêu cầu Dùng thêm hệ thống ticketing làm thêm tăng thêm độ phức tạp và effort vận hành Solution này thuộc dạng là ngăn chặn (preventive) chứ không phải phát hiện (detective) như yêu cầu 🔑 Tips and tricks: \"Compliance\" → Nhắc đến đảm bảo tuân thủ thì nghĩ ngay đến AWS Config 📖 Reference: What Is AWS Config? Rule restricted-ssh"
     },
@@ -2003,20 +1807,11 @@
           "text": "Use scheduled scaling to change the Auto Scaling group minimum, maximum, and desired capacity to zero for weekends. Revert to the default values at the start of the week."
         }
       ],
-      "correctAnswers": [
-        "B",
-        "E"
-      ],
+      "correctAnswers": ["B", "E"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "Elastic Load Balancing",
-          "Amazon VPC",
-          "Auto Scaling",
-          "Networking"
-        ]
+        "tags": ["Amazon EC2", "Elastic Load Balancing", "Amazon VPC", "Auto Scaling", "Networking"]
       },
       "explanation": "📝 Tóm tắt đề: Hệ thống chạy trên EC2 instances với Auto Scaling group và ALB Hệ thống sẽ có lưu lượng tăng đáng kể trong giờ hành chính (significant increases in traffic during working hours) Không cần hoạt động vào cuối tuần (not required to operate on weekends) ✅ Đáp án đúng: Use a target tracking scaling policy to scale the Auto Scaling group based on instance CPU utilization. Target Tracking Scaling Policy là hình thức TỰ ĐỘNG scale số lượng EC2 instances trong Auto Scaling Group dựa trên một metric cụ thể (như CPU, network I/O) dựa theo target đặt ra. Ví dụ: khi đặt target CPU 70%, hệ thống sẽ tự động thêm/bớt instances để duy trì mức sử dụng CPU trung bình gần 70%. Đây là cách phổ biến và hiệu quả để scale EC2 instances dựa trên mức sử dụng CPU Auto Scaling sẽ tự động thêm/bớt instances khi CPU utilization thay đổi trong giờ làm việc Use scheduled scaling to change the Auto Scaling group minimum, maximum, and desired capacity to zero for weekends. Revert to the default values at the start of the week. Scheduled Scaling Policy là hình thức scale số lượng instances trong Auto Scaling Group theo lịch trình cố định được cấu hình trước (ngày, giờ), cho phép thay đổi các giá trị minimum, maximum và desired capacity theo lịch đó Tối ưu chi phí bằng cách giảm capacity xuống 0 vào cuối tuần khi không cần thiết Phù hợp với yêu cầu không cần chạy vào cuối tuần \"not required to operate on weekends\" Các đáp án sai: ❌ Use AWS Auto Scaling to adjust the ALB capacity based on request rate. AWS không có chức năng scale ALB capacity ALB đã được thiết kể để tự động scale theo workload rồi ❌ Use AWS Auto Scaling to scale the capacity of the VPC internet gateway. Không thể scale capacity của Internet Gateway, vô lý ❌ Launch the EC2 instances in multiple AWS Regions to distribute the load across Regions. Quá phức tạp và không cần thiết cho yêu cầu đề bài Multi-region setup làm tăng chi phí, độ phức tạp mà không giải quyết yêu cầu cơ bản về scaling 🔑 Tips and tricks: \"Auto Scaling + biến động traffic\" → Target Tracking Scaling Policy \"Auto Scaling + theo lịch cố định\" → Scheduled Scaling 📖 Reference: Choose your scaling method"
     },
@@ -2046,10 +1841,7 @@
           "text": "Use Amazon Elastic Container Service (Amazon ECS) with Amazon EC2 worker nodes."
         }
       ],
-      "correctAnswers": [
-        "A",
-        "B"
-      ],
+      "correctAnswers": ["A", "B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -2087,9 +1879,7 @@
           "text": "Use an AWS Snowball device to migrate the data to an Amazon S3 bucket. Import the S3 data to Aurora PostgreSQL by using the Aurora PostgreSQL aws_s3 extension."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
@@ -2127,16 +1917,11 @@
           "text": "Use Reserved Instances for the production instances and the nonproduction instances. Shut down the nonproduction instances when not in use."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "Cost Optimization"
-        ]
+        "tags": ["Amazon EC2", "Cost Optimization"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty có ứng dụng triển khai trên EC2 instances cho kiến trúc điều khiển sự kiện Môi trường production : sử dụng liên tục Môi trường nonproduction (phát triển): chỉ sử dụng trong giờ làm hành chính ngày thường , không dùng cuối tuần Cần solution tối ưu chi phí ✅ Đáp án đúng: Use Compute Savings Plans for the production instances. Use On-Demand Instances for the nonproduction instances. Shut down the nonproduction instances when not in use. Compute Savings Plans là gói ưu đãi chi phí cho EC2 khi cam kết sử dụng lâu dài, phù hợp cho môi trường production do có mức sử dụng ổn định và liên tục , tiết kiệm hơn so với On-Demand (giảm tới 66%) On-Demand cho nonproduction phù hợp với mô hình sử dụng không thường xuyên, chỉ trong giờ làm việc Shut down nonproduction khi không dùng để tránh chi phí không cần thiết Các đáp án sai: ❌ Use On-Demand Instances for the production instances. Use Dedicated Hosts for the nonproduction instances on weekends only. Production có traffic liên tục và ổn định, về lâu về dài thì On-Demands sẽ tốn chi phí hơn so với Compute Saving Plan Ngoài ra dùng Dedicated Hosts cho nonproduction là vừa lãng phí (đắt hơn nhiều) vừa không cần thiết, đề bài cũng không có yêu cầu phải chạy trên phần cứng dành riêng ❌ Use Reserved Instances for the production instances and the nonproduction instances. Shut down the nonproduction instances when not in use. Reserved Instances phù hợp cho production (chạy lâu dài) nhưng không tối ưu cho môi trường nonproduction vì chạy ngắn ❌ Use Dedicated Hosts for the production instances. Use EC2 Instance Savings Plans for the nonproduction instances. Dedicated Hosts vừa lãng phí (đắt hơn nhiều) vừa không cần thiết, đề bài cũng không có yêu cầu phải chạy trên phần cứng dành riêng EC2 Instance Savings Plans không phù hợp với workload chạy ngắn của môi trường nonproduction 🔑 Tips and tricks: Workload liên tục, ổn định → Savings Plans hoặc Reserved Instances Workload không thường xuyên → On-Demand 📖 Reference: Compute and EC2 Instance Savings Plans"
     },
@@ -2162,9 +1947,7 @@
           "text": "Configure an Amazon Simple Notification Service (Amazon SNS) topic to process the files uploaded to Amazon S3. Invoke an AWS Lambda function to process the files."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
@@ -2203,19 +1986,11 @@
           "text": "Use AWS Backup for the table."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon EC2",
-          "Amazon S3",
-          "Amazon DynamoDB",
-          "AWS Lambda",
-          "AWS Backup"
-        ]
+        "tags": ["Amazon EC2", "Amazon S3", "Amazon DynamoDB", "AWS Lambda", "AWS Backup"]
       },
       "explanation": "📝 Tóm tắt đề: Ứng dụng quan trọng (business-critical) chạy trên EC2, lưu data vào DynamoDB Yêu cầu: có thể khôi phục table về bất kỳ thời điểm nào trong 24 giờ qua (revert to any point within last 24 hours) Mục tiêu: ít tác vụ vận hành nhất (LEAST operational overhead) ✅ Đáp án đúng: Configure point-in-time recovery for the table. → Point-in-Time Recovery (PITR) là tính năng native của DynamoDB, cho phép khôi phục table về bất cứ thời điểm trong vòng 35 ngày gần nhất, đáp ứng yêu cầu \"revert to any point within last 24 hours\" Các đáp án sai: ❌ Use AWS Backup for the table AWS Backup hỗ trợ DynamoDB nhưng chỉ backup theo lịch định kỳ (ví dụ: mỗi giờ, mỗi ngày) Không đáp ứng \"revert to any point\" – chỉ khôi phục về snapshot cụ thể, không phải bất kỳ giây nào ❌ Use an AWS Lambda function to make an on-demand backup of the table every hour. Solution phức tạp, tốn thêm effort code Lambda Hơn nữa On-demand backup là backup tại một thời điểm cụ thể, không có cơ chế quay lại bất cứ thời điểm nào trong quá khứ ❌ Turn on streams on the table to capture a log of all changes to the table in the last 24 hours. Store a copy of the stream in an Amazon S3 bucket. DynamoDB Streams chỉ cho phép capture các thay đổi phát sinh về các item trong DB Không dùng cho mục đích backup db 🔑 Tips and tricks: \"Any point in time\" / \"revert to any point\" → Point-in-Time Recovery (PITR) 📖 Reference: Enable point-in-time recovery in DynamoDB"
     },
@@ -2241,9 +2016,7 @@
           "text": "Configure an AWS Site-to-Site VPN connection from the on-premises environment to AWS. Migrate data to an Amazon Elastic File System (Amazon EFS) file system."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -2281,9 +2054,7 @@
           "text": "Create a bastion host in the public subnet of the VPConfigure the security groups and SSH keys of the bastion host to only allow connections and SSH authentication from the developers’ corporate and remote networks. Instruct the developers to connect through the bastion host by using SSH to reach the EC2 instances."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
@@ -2320,9 +2091,7 @@
           "text": "Set up Amazon ElastiCache for Memcached between the DynamoDB table and the web application. Route all read requests through Memcached."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design High-Performing Architectures",
         "difficulty": "easy",
@@ -2358,18 +2127,11 @@
           "text": "Migrate the web tier and the application tier to Amazon EC2 instances in private subnets. Migrate the database tier to Amazon RDS for MySQL in private subnets."
         }
       ],
-      "correctAnswers": [
-        "C"
-      ],
+      "correctAnswers": ["C"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "medium",
-        "tags": [
-          "Amazon EC2",
-          "Amazon RDS",
-          "Amazon Aurora",
-          "Data Migration"
-        ]
+        "tags": ["Amazon EC2", "Amazon RDS", "Amazon Aurora", "Data Migration"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty muốn migrate ứng dụng 3 tầng (three-tier) từ on-premises lên AWS Web tier và application tier đang chạy trên third-party VMs Database tier đang chạy MySQL Yêu cầu: Migrate với ít thay đổi nhất (fewest possible changes) Database có khả năng restore về thời điểm cụ thể (point-in-time recovery) It operational overhead nhất (LEAST operational overhead) ✅ Đáp án đúng: Migrate the web tier to Amazon EC2 instances in public subnets. Migrate the application tier to EC2 instances in private subnets. Migrate the database tier to Amazon Aurora MySQL in private subnets. EC2 cho web và app tier → ít thay đổi nhất vì đang chạy third-party VMs (lift-and-shift) Aurora for MySQL → giữ nguyên database engine (MySQL), hỗ trợ automated point-in-time recovery (PITR) Public subnet cho web tier → web tier sẽ được access từ internet đi vào, nên đặt ở public hợp lý Private subnet cho app và DB → đảm bảo security best practice LEAST operational overhead → Aurora là managed service, đáp ứng yêu cầu Kiến trúc tham khảo: Các đáp án sai: ❌ Migrate the web tier and the application tier to Amazon EC2 instances in private subnets. Migrate the database tier to Amazon RDS for MySQL in private subnets. Web tier trong private subnet → không thể truy cập từ Internet Web tier cần ở public subnet để người dùng truy cập được ❌ Migrate the web tier to Amazon EC2 instances in public subnets. Migrate the application tier to EC2 instances in private subnets. Migrate the database tier to Amazon RDS for MySQL in private subnets. Mặc dù solution hoàn toàn hợp lý nhưng so với Aurora thì vẫn thua hơn về mặt vận hành, tự động hoá ❌ Migrate the web tier and the application tier to Amazon EC2 instances in public subnets. Migrate the database tier to Amazon Aurora MySQL in public subnets. Database tier ở public subnet → vi phạm security best practice Database không bao giờ nên open ra Internet Application tier cũng không nên ở public subnet 🔑 Tips and tricks: Nếu xuất hiện cả RDS lẫn Aurora trong cùng một đáp án mà không có ràng buộc gì về mặt tiết kiệm chi phí, luôn ưu tiên chọn Aurora"
     },
@@ -2395,9 +2157,7 @@
           "text": "Enable Amazon S3 Transfer Acceleration and securely upload the data."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Cost-Optimized Architectures",
         "difficulty": "medium",
@@ -2435,18 +2195,11 @@
           "text": "Use Amazon Macie. Create an Amazon EventBridge rule to filter the SensitiveData event type from Macie findings and to send an Amazon Simple Notification Service (Amazon SNS) notification to the security team."
         }
       ],
-      "correctAnswers": [
-        "D"
-      ],
+      "correctAnswers": ["D"],
       "metadata": {
         "domain": "Design Resilient Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "Amazon EventBridge",
-          "Amazon SQS",
-          "Amazon SNS"
-        ]
+        "tags": ["Amazon S3", "Amazon EventBridge", "Amazon SQS", "Amazon SNS"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty lưu data trong S3 buckets Theo quy định không được chứa thông tin nhận dạng cá nhân (PII - personally identifiable information) Phát hiện một số objects trong S3 có chứa PII Cần tự động detect PII trong S3 và thông báo cho security team ✅ Đáp án đúng: Use Amazon Macie. Create an Amazon EventBridge rule to filter the SensitiveData event type from Macie findings and to send an Amazon Simple Notification Service (Amazon SNS) notification to the security team. → Amazon Macie là service chuyên dụng để phát hiện và phân loại dữ liệu cá nhân nhạy cảm như PII trong S3. EventBridge rule với filter SensitiveData event type sẽ bắt các findings về PII, từ đó thông qua SNS để gửi notification cho team. Các đáp án sai: ❌ Use Amazon GuardDuty. Create an Amazon EventBridge rule to filter the CRITICAL event type from GuardDuty findings and to send an Amazon Simple Notification Service (Amazon SNS) notification to the security team. → GuardDuty là service dùng để phát hiện các hiểm hoạ và các mối đe doạ trong account, không dùng cho mục đích quét data PII. ❌ Use Amazon Macie. Create an Amazon EventBridge rule to filter the SensitiveData:S3Object/Personal event type from Macie findings and to send an Amazon Simple Queue Service (Amazon SQS) notification to the security team. → SQS là service Queue, không dùng để gửi notification như SNS ❌ Use Amazon GuardDuty. Create an Amazon EventBridge rule to filter the CRITICAL event type from GuardDuty findings and to send an Amazon Simple Queue Service (Amazon SQS) notification to the security team. → Sai do dùng GuardDuty và SQS như trên 🔑 Tips and tricks: \"PII detection\" → Amazon Macie 📖 Reference: Amazon Macie"
     },
@@ -2472,15 +2225,11 @@
           "text": "Enable AWS IAM Identity Center (AWS Single Sign-On) between AWS and the on-premises LDAP."
         }
       ],
-      "correctAnswers": [
-        "A"
-      ],
+      "correctAnswers": ["A"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "AWS IAM"
-        ]
+        "tags": ["AWS IAM"]
       },
       "explanation": "📝 Tóm tắt đề: Công ty cần sử dụng LDAP directory service tại on-premises để xác thực người dùng vào AWS Management Console LDAP directory không tương thích với SAML Cần giải pháp authentication phù hợp Kiến trúc và luồng tham khảo: ✅ Đáp án đúng: Develop an on-premises custom identity broker application or process that uses AWS Security Token Service (AWS STS) to get short-lived credentials. Đây là giải pháp chính thức của AWS cho trường hợp LDAP không hỗ trợ SAML Custom identity broker đóng vai trò như cầu nối giữa LDAP và AWS Sử dụng AWS STS để tạo credentials tạm thời một cách an toàn Quy trình: User đăng nhập LDAP → Identity broker xác thực → STS tạo temp credentials → User truy cập AWS Console Các đáp án sai: ❌ Enable AWS IAM Identity Center (AWS Single Sign-On) between AWS and the on-premises LDAP. → IAM Identity Center yêu cầu SAML hoặc SCIM protocol, nhưng đề bài đề cập LDAP không tương thích với SAML ❌ Create an IAM policy that uses AWS credentials, and integrate the policy into LDAP. → IAM Policy không thể liên kết với LDAP, vô lý. ❌ Set up a process that rotates the IAM credentials whenever LDAP credentials are updated. → Solution này chỉ là cách quản lý credentials ra sao, không đề cập cách giải quyết vấn đề xác thực từ LDAP để đăng nhập vào AWS Console"
     },
@@ -2506,17 +2255,11 @@
           "text": "Add required IAM permissions in the resource policy of the Lambda function."
         }
       ],
-      "correctAnswers": [
-        "B"
-      ],
+      "correctAnswers": ["B"],
       "metadata": {
         "domain": "Design Secure Architectures",
         "difficulty": "easy",
-        "tags": [
-          "Amazon S3",
-          "AWS Lambda",
-          "AWS IAM"
-        ]
+        "tags": ["Amazon S3", "AWS Lambda", "AWS IAM"]
       },
       "explanation": "📝 Tóm tắt đề: Developer có Lambda cần upload files lên S3 Cần cấp quyền cho Lambda function để thực hiện chức năng này ✅ Đáp án đúng: Create an IAM execution role with the required permissions and attach the IAM role to the Lambda function. → Lambda function cần IAM execution role để có quyền truy cập AWS services. Đây là best practice bảo mật cho Lambda - luôn ưu tiên sử dụng IAM Role. Các đáp án sai: ❌ Add required IAM permissions in the resource policy of the Lambda function. → Resource Policy của Lambda dùng để cấp quyền cho khác service khác có quyền gọi đến, ví dụ: API GW gọi Lambda, không có tác dụng trong việc cấp quyền cho Lambda access service khác ❌ Create a signed request using the existing IAM credentials in the Lambda function. → Sử dụng IAM credentials trong Lambda code là vi phạm best pactice về security của AWS di credentials có thể bị lộ ra ngoài ❌ Create a new IAM user and use the existing IAM credentials in the Lambda function. → Tạo thêm IAM user không giải quyết vấn đề, lúc đó vẫn phải lưu credentials của IAM trong code thì mới có quyền access S3 🔑 Tips and tricks: \"Lambda + permissions\" → IAM Execution Role Đối với Lambda khi cấp quyền access service khác luôn ưu tiên dùng IAM role"
     }
