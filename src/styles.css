@@ -675,11 +675,12 @@ button:disabled {
 }
 .option-row:hover:not(:disabled) {
   border-color: #94b7ef;
-  background: #f9fbff;
+  border-width: 2px;
+  /* background: #f9fbff; */
 }
 .option-row.selected {
   border-color: #2866c7;
-  background: #f3f8ff;
+  /* background: #f3f8ff; */
 }
 .option-letter {
   width: 37px;

@@ -4693,7 +4693,7 @@
     },
     {
       "id": "claude-architect-professional-exam-01-q150",
-      "type": "single-select",
+      "type": "multi-select",
       "question": "A solutions architect is scoping the ethical-risk controls for a Claude-based assistant that will draft internal performance-review summaries from manager notes across a multinational workforce. The compliance team wants a set of concrete measures that address bias, fairness, and transparency before launch. Which of the following measures should be included? (Select 3)",
       "options": [
         {
@@ -4714,10 +4714,14 @@
         },
         {
           "id": "E",
-          "text": "Restrict summary review access to a single manager with no secondary sign-off, to keep the rollout process deliberately lightweight. 6 Give every employee, regardless of role or seniority, a mechanism to request the specific factors that shaped their own summary."
+          "text": "Restrict summary review access to a single manager with no secondary sign-off, to keep the rollout process deliberately lightweight."
+        },
+        {
+          "id": "F",
+          "text": " Give every employee, regardless of role or seniority, a mechanism to request the specific factors that shaped their own summary."
         }
       ],
-      "correctAnswers": ["A"],
+      "correctAnswers": ["A", "E", "F"],
       "metadata": {
         "domain": "Security & Governance",
         "difficulty": "medium",
@@ -4923,7 +4927,7 @@
     },
     {
       "id": "claude-architect-professional-exam-01-q157",
-      "type": "single-select",
+      "type": "multi-select",
       "question": "A solutions architect is designing the initial rollout of Claude Code for a mid-size company with no existing device management. The company has developers on unmanaged laptops, wants centralized visibility into token spend, and needs org-wide policy to reach both local sessions and Claude Code on the web. Which set of decisions correctly matches each requirement to the right mechanism? (Select 3)",
       "options": [
         {
@@ -4951,7 +4955,7 @@
           "text": "Choose Claude for Teams or Enterprise as the API provider so Claude Code and claude.ai share one per-seat subscription with no infrastructure to run"
         }
       ],
-      "correctAnswers": ["D"],
+      "correctAnswers": ["F", "E", "D"],
       "metadata": {
         "domain": "Claude Code & Developer Tooling",
         "difficulty": "medium",

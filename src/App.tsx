@@ -34,44 +34,15 @@ type SessionContext = {
 
 // Add future certifications/exams here. Each JSON file represents one complete exam.
 const CERTIFICATIONS: CertificationConfig[] = [
-  // {
-  //   id: 'claude-certified-developer-foundations',
-  //   title: 'Claude Certified Developer – Foundations',
-  //   description: 'Claude development, API and developer workflows',
-  //   exams: [
-  //     { id: 'claude-foundations-exam-01', path: '/data/claude-developer-foundations-exam-01.json' },
-  //   ],
-  // },
-  // {
-  //   id: 'claude-certified-associate',
-  //   title: 'Claude Certified Associate – Foundations',
-  //   description: 'Claude AI fluency, prompt engineering and responsible use',
-  //   exams: [
-  //     { id: 'claude-associate-exam-01', path: '/data/claude-associate-foundations-exam-01.json' },
-  //   ],
-  // },
   {
-    id: 'claude-certified-architect-professional',
-    title: 'Claude Certified Architect (Professional)',
+    id: 'claude-certified-associate',
+    title: 'Claude Certified Associate – Foundations',
     description: 'Claude AI fluency, prompt engineering and responsible use',
     exams: [
       {
-        id: 'claude-architect-professional-exam-01',
-        path: '/data/claude-architect-professional-exam-01.json',
+        id: 'claude-associate-exam-01',
+        path: '/data/claude-associate-foundations-exam-01-v1.4-analytics-patterns.json',
       },
-    ],
-  },
-  {
-    id: 'aws-saa-c03',
-    title: 'AWS Certified Solutions Architect – Associate',
-    description: 'AWS Certified Solutions Architect – Associate',
-    exams: [
-      { id: 'aws-saa-exam-01', path: '/data/aws-saa-exam-01.json' },
-      { id: 'aws-saa-exam-02', path: '/data/aws-saa-exam-02.json' },
-      { id: 'aws-saa-exam-03', path: '/data/aws-saa-exam-03.json' },
-      { id: 'aws-saa-exam-04', path: '/data/aws-saa-exam-04.json' },
-      { id: 'aws-saa-exam-05', path: '/data/aws-saa-exam-05.json' },
-      { id: 'aws-saa-exam-06', path: '/data/aws-saa-exam-06.json' },
     ],
   },
 ];
@@ -128,6 +99,353 @@ function getWrongQuestions(session: Session): { question: Question; globalIndex:
   });
 }
 
+type PatternEvidence = {
+  optionMatches: number;
+  correctOptionMatches: number;
+  incorrectOptionMatches: number;
+  questionMatches: number;
+  correctQuestions: number;
+  incorrectQuestions: number;
+  domains?: Record<string, number>;
+};
+type PatternDiagnostics = {
+  precisionForClassification?: number;
+  incorrectShare?: number;
+  correctOptionCoverage?: number;
+  incorrectOptionCoverage?: number;
+  liftVsBaseline?: number;
+  sampleSize?: number;
+  warning?: string;
+  interpretation?: string;
+};
+type AnswerPattern = {
+  id: string;
+  label: string;
+  value: string;
+  matchType: 'phrase';
+  classification: 'red_flag' | 'positive';
+  rationale?: string;
+  confidence?: string;
+  familyId?: string;
+  evidence?: PatternEvidence;
+  diagnostics?: PatternDiagnostics;
+  evidenceTier?: string;
+  observedInBothClasses?: boolean;
+};
+type PatternFamily = {
+  id: string;
+  label: string;
+  classification: 'red_flag' | 'positive';
+  matcherIds: string[];
+  rationale?: string;
+  aggregateEvidence?: PatternEvidence;
+  diagnostics?: PatternDiagnostics;
+  observedInBothClasses?: boolean;
+};
+type PatternAnalytics = {
+  version?: string;
+  summary?: {
+    questionCount?: number;
+    optionCount?: number;
+    correctOptionCount?: number;
+    incorrectOptionCount?: number;
+    patternMatcherCount?: number;
+    patternFamilyCount?: number;
+  };
+  patterns: AnswerPattern[];
+  patternFamilies?: PatternFamily[];
+  methodology?: { limitations?: string[]; interpretation?: string };
+};
+
+type StudyGuideData = {
+  category?: string;
+  questionSays?: string;
+  pick?: string[];
+  whySelectedOptionsAreWrong?: { optionId: string; reason: string }[];
+  correctAnswerClues?: { optionId: string; clue: string; matchedQuestionKeywords?: string[] }[];
+  generalTips?: string[];
+};
+
+type AnalyticsOption = Question['options'][number] & { pattern?: string[] };
+type AnalyticsQuestion = Question & {
+  metadata?: { domain?: string; difficulty?: string; tags?: string[] };
+  studyGuide?: StudyGuideData | null;
+};
+type AnalyticsExamFile = ExamFile & {
+  answerPatternAnalytics?: PatternAnalytics;
+};
+
+function HighlightedOptionText({
+  text,
+  patternIds = [],
+  patterns = [],
+}: {
+  text: string;
+  patternIds?: string[];
+  patterns?: AnswerPattern[];
+}) {
+  const definitions = patterns.filter((p) => patternIds.includes(p.id));
+  const matches = definitions
+    .flatMap((p) => {
+      const regex = new RegExp(
+        `(?<![A-Za-z0-9_])${p.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9_])`,
+        'gi',
+      );
+      return [...text.matchAll(regex)].map((m) => ({
+        start: m.index ?? 0,
+        end: (m.index ?? 0) + m[0].length,
+        classification: p.classification,
+        id: p.id,
+      }));
+    })
+    .sort((a, b) => a.start - b.start || b.end - a.end);
+
+  if (!matches.length) return <>{text}</>;
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  matches.forEach((m, i) => {
+    if (m.start < cursor) return;
+    if (m.start > cursor) parts.push(text.slice(cursor, m.start));
+    parts.push(
+      <mark
+        key={`${m.id}-${i}`}
+        className={m.classification === 'positive' ? 'pattern-positive' : 'pattern-red'}
+        title={
+          m.classification === 'positive'
+            ? 'Pattern thường gặp ở đáp án đúng'
+            : 'Pattern thường gặp ở đáp án sai'
+        }
+      >
+        {text.slice(m.start, m.end)}
+      </mark>,
+    );
+    cursor = m.end;
+  });
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return <>{parts}</>;
+}
+
+function formatPercent(value?: number): string {
+  return typeof value === 'number' ? `${(value * 100).toFixed(1)}%` : '—';
+}
+
+function PatternEvidenceDetails({ pattern }: { pattern: AnswerPattern }) {
+  const evidence = pattern.evidence;
+  const diagnostics = pattern.diagnostics;
+  if (!evidence) return null;
+  const lowEvidence =
+    (evidence.optionMatches ?? 0) < 5 ||
+    pattern.evidenceTier === 'low' ||
+    pattern.confidence === 'low';
+  const mixedEvidence =
+    (evidence.correctOptionMatches ?? 0) > 0 && (evidence.incorrectOptionMatches ?? 0) > 0;
+  return (
+    <div className="pattern-evidence-details">
+      <div className="pattern-evidence-metrics">
+        <span>
+          Xuất hiện: <b>{evidence.optionMatches}</b>
+        </span>
+        <span>
+          Đúng: <b>{evidence.correctOptionMatches}</b>
+        </span>
+        <span>
+          Sai: <b>{evidence.incorrectOptionMatches}</b>
+        </span>
+        <span>
+          Precision: <b>{formatPercent(diagnostics?.precisionForClassification)}</b>
+        </span>
+        {typeof diagnostics?.liftVsBaseline === 'number' && (
+          <span>
+            Lift: <b>{diagnostics.liftVsBaseline.toFixed(2)}×</b>
+          </span>
+        )}
+      </div>
+      {lowEvidence && (
+        <div className="pattern-evidence-warning">
+          ⚠ Bằng chứng còn ít. Không nên dùng Pattern này để loại đáp án độc lập.
+        </div>
+      )}
+      {mixedEvidence && (
+        <div className="pattern-evidence-warning">
+          ⚠ Pattern xuất hiện ở cả đáp án đúng và sai; cần đọc ngữ cảnh.
+        </div>
+      )}
+      {diagnostics?.warning && <div className="pattern-evidence-note">{diagnostics.warning}</div>}
+    </div>
+  );
+}
+
+function PatternEvidenceList({
+  option,
+  patterns,
+}: {
+  option: AnalyticsOption;
+  patterns: AnswerPattern[];
+}) {
+  const matched = patterns.filter((pattern) => option.pattern?.includes(pattern.id));
+  if (!matched.length) return null;
+  return (
+    <div className="option-pattern-evidence" aria-label="Bằng chứng Pattern">
+      {matched.map((pattern) => (
+        <details
+          className={`pattern-evidence-card ${pattern.classification === 'positive' ? 'is-positive' : 'is-red'}`}
+          key={pattern.id}
+        >
+          <summary>
+            <span>
+              {pattern.classification === 'positive' ? 'Positive' : 'Red Flag'} · {pattern.label}
+            </span>
+            <small>{pattern.evidence?.optionMatches ?? 0} lần</small>
+          </summary>
+          <PatternEvidenceDetails pattern={pattern} />
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function StudyGuidePanel({
+  question,
+  selectedAnswers,
+  patterns,
+  analytics,
+}: {
+  question: AnalyticsQuestion;
+  selectedAnswers: string[];
+  patterns: AnswerPattern[];
+  analytics?: PatternAnalytics;
+}) {
+  const guide = question.studyGuide;
+  const optionById = new Map<string, AnalyticsOption>(
+    question.options.map((o) => [o.id, o as AnalyticsOption]),
+  );
+  const wrongSelected = selectedAnswers.filter((id) => !question.correctAnswers.includes(id));
+  const panelStyle: CSSProperties = {
+    marginTop: 24,
+    paddingTop: 22,
+    borderTop: '1px solid var(--guide-border, #30384a)',
+    color: 'var(--guide-text, #e8edf7)',
+  };
+  const headingStyle: CSSProperties = {
+    margin: '0 0 12px',
+    color: 'var(--guide-muted, #a8b5ca)',
+    fontSize: 13,
+    fontWeight: 800,
+    letterSpacing: '0.09em',
+    textTransform: 'uppercase',
+  };
+  const cardStyle: CSSProperties = {
+    padding: '15px 16px',
+    border: '1px solid var(--guide-border, #30384a)',
+    borderRadius: 10,
+    background: 'var(--guide-card, #101522)',
+    marginBottom: 18,
+  };
+  return (
+    <section className="study-guide" style={panelStyle}>
+      <h3 style={headingStyle}>Mẹo cho câu này</h3>
+      <div style={cardStyle}>
+        <strong style={{ color: '#83a8ff', display: 'block', marginBottom: 12 }}>
+          {guide?.category ?? question.metadata?.domain ?? 'Study guide'}
+        </strong>
+        {guide?.questionSays && (
+          <div className="study-guide-line">
+            <span>QUESTION SAYS</span>
+            <p>{guide.questionSays}</p>
+          </div>
+        )}
+        {!!guide?.pick?.length && (
+          <div className="study-guide-line">
+            <span>PICK</span>
+            <p>
+              {guide.pick.map((item, i) => (
+                <mark key={i}>{item}</mark>
+              ))}
+            </p>
+          </div>
+        )}
+        {!guide?.questionSays && !guide?.pick?.length && (
+          <p className="study-guide-empty">
+            Nội dung “Question says / Pick” chưa được cung cấp cho câu này.
+          </p>
+        )}
+      </div>
+      {wrongSelected.length > 0 && (
+        <>
+          <h3 style={headingStyle}>Vì sao phương án bạn chọn sai</h3>
+          {wrongSelected.map((id) => {
+            const option = optionById.get(id);
+            const explanation = guide?.whySelectedOptionsAreWrong?.find((x) => x.optionId === id);
+            return (
+              <div
+                key={id}
+                style={{
+                  borderLeft: '4px solid #ff817b',
+                  padding: '8px 12px',
+                  margin: '8px 0',
+                  lineHeight: 1.65,
+                }}
+              >
+                <strong style={{ color: '#ff817b' }}>{id} </strong>
+                {option && (
+                  <>
+                    <HighlightedOptionText
+                      text={option.text}
+                      patternIds={option.pattern}
+                      patterns={patterns}
+                    />
+                    <PatternEvidenceList option={option} patterns={patterns} />
+                  </>
+                )}
+                {explanation?.reason && <p>{explanation.reason}</p>}
+              </div>
+            );
+          })}
+        </>
+      )}
+      <h3 style={headingStyle}>Đáp án đúng</h3>
+      {question.correctAnswers.map((id) => {
+        const option = optionById.get(id);
+        const clue = guide?.correctAnswerClues?.find((x) => x.optionId === id);
+        return (
+          <div
+            key={id}
+            style={{
+              borderLeft: '4px solid #55d69a',
+              padding: '8px 12px',
+              margin: '8px 0',
+              lineHeight: 1.65,
+            }}
+          >
+            <strong style={{ color: '#55d69a' }}>{id} </strong>
+            {option && (
+              <>
+                <HighlightedOptionText
+                  text={option.text}
+                  patternIds={option.pattern}
+                  patterns={patterns}
+                />
+                <PatternEvidenceList option={option} patterns={patterns} />
+              </>
+            )}
+            {clue?.clue && <p>{clue.clue}</p>}
+          </div>
+        );
+      })}
+      {!!guide?.generalTips?.length && (
+        <>
+          <h3 style={headingStyle}>Mẹo chung</h3>
+          <ul>
+            {guide.generalTips.map((tip, i) => (
+              <li key={i}>{tip}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}
+
 function App() {
   const [loadedExams, setLoadedExams] = useState<LoadedExam[]>([]);
   const [loadError, setLoadError] = useState('');
@@ -141,20 +459,26 @@ function App() {
   const [sessionContext, setSessionContext] = useState<SessionContext | null>(() =>
     loadStored<SessionContext | null>(SESSION_CONTEXT_KEY, null),
   );
-  const [selectedCertificationId, setSelectedCertificationId] = useState(
-    () =>
-      loadStored<SessionContext | null>(SESSION_CONTEXT_KEY, null)?.certificationId ??
-      CERTIFICATIONS[0].id,
-  );
-  const [selectedExamId, setSelectedExamId] = useState(
-    () =>
-      loadStored<SessionContext | null>(SESSION_CONTEXT_KEY, null)?.examId ??
-      CERTIFICATIONS[0].exams[0].id,
-  );
+  // This build intentionally exposes only Claude Certified Associate – Foundations.
+  // Ignore stale selections from previously enabled certifications in localStorage.
+  const [selectedCertificationId, setSelectedCertificationId] = useState(CERTIFICATIONS[0].id);
+  const [selectedExamId, setSelectedExamId] = useState(CERTIFICATIONS[0].exams[0].id);
   const [remaining, setRemaining] = useState(0);
   const [showSubmitDialog, setShowSubmitDialog] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  // Independent learning preference: disable all pattern cues for unbiased self-practice.
+  const [showPatterns, setShowPatterns] = useState<boolean>(() =>
+    loadStored('certlab-show-patterns-v1', true),
+  );
   const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('certlab-show-patterns-v1', JSON.stringify(showPatterns));
+    } catch {
+      /* storage may be unavailable */
+    }
+  }, [showPatterns]);
 
   useEffect(() => {
     let cancelled = false;
@@ -163,7 +487,7 @@ function App() {
         certification.exams.map(async (exam) => {
           const response = await fetch(exam.path);
           if (!response.ok) throw new Error(`Không thể tải dữ liệu ${exam.path}`);
-          const file = (await response.json()) as ExamFile;
+          const file = (await response.json()) as AnalyticsExamFile;
           if (
             !Array.isArray(file.questions) ||
             file.questions.length < 60 ||
@@ -637,6 +961,18 @@ function App() {
               color="coral"
             />
             <SettingCard
+              icon={<Layers3 size={21} />}
+              title="Pattern Hints"
+              description={
+                showPatterns
+                  ? 'Show Positive and Red Flag highlights with evidence'
+                  : 'Hide all Pattern highlights and analytics for independent practice'
+              }
+              active={showPatterns}
+              onToggle={() => setShowPatterns((current) => !current)}
+              color="blue"
+            />
+            <SettingCard
               icon={<CircleHelp size={21} />}
               title="Exam Mode"
               description="Hide answers until you submit, and shuffle answer order"
@@ -776,6 +1112,47 @@ function App() {
 
   return (
     <main className={`app-shell exam-shell ${isDark ? 'dark' : ''}`}>
+      <style>{`
+        .study-guide-line { display:grid; grid-template-columns: 150px minmax(0,1fr); gap:12px; margin:8px 0; align-items:start; }
+        .study-guide-line > span { color:#9aaac4; font:700 12px/1.5 ui-monospace,monospace; letter-spacing:.06em; }
+        .study-guide-line p { margin:0; line-height:1.65; overflow-wrap:anywhere; }
+        .study-guide mark { background:#f5d83f; color:#111827; padding:1px 4px; border-radius:3px; }
+        .study-guide-empty,.study-guide-muted { color:#9aaac4; font-size:.92em; }
+        .study-guide-empty { margin:0; }
+        .study-guide p { line-height:1.65; }
+        .practice-mode-indicator { display:inline-flex; align-items:center; margin-left:8px; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+        .practice-mode-indicator.with-patterns { color:#e6c84f; background:rgba(230,200,79,.12); border:1px solid rgba(230,200,79,.35); }
+        .practice-mode-indicator.without-patterns { color:#65c99a; background:rgba(65,180,125,.12); border:1px solid rgba(65,180,125,.35); }
+        .pattern-red { background:rgba(255,75,75,.24); color:#ff7777; outline:1px solid rgba(255,75,75,.45); border-radius:3px; padding:0 2px; font-weight:800; }
+        .pattern-positive { background:rgba(255,220,65,.30); color:#ffe36e; outline:1px solid rgba(255,220,65,.55); border-radius:3px; padding:0 2px; font-weight:800; }
+        .pattern-stat-pill { display:inline-flex; flex-wrap:wrap; gap:7px; align-items:center; border:1px solid #a64f4b; color:#ff817b; background:rgba(130,35,35,.12); border-radius:8px; padding:5px 10px; margin:6px 6px 2px 0; font:600 12px/1.5 ui-monospace,monospace; }
+        .pattern-stat-pill span { opacity:.9; }
+        .pattern-stat-exception { border-color:#b58b29; color:#f3c34d; background:rgba(181,139,41,.08); }
+
+        .option-pattern-evidence { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+        .pattern-evidence-card { flex:1 1 240px; min-width:220px; max-width:100%; border:1px solid var(--guide-border,#39445a); border-radius:8px; padding:6px 9px; background:rgba(120,130,150,.06); font-size:11px; }
+        .pattern-evidence-card.is-positive { border-left:3px solid #d7b93e; }
+        .pattern-evidence-card.is-red { border-left:3px solid #df6868; }
+        .pattern-evidence-card summary { cursor:pointer; display:flex; justify-content:space-between; gap:8px; font-weight:700; }
+        .pattern-evidence-card summary small { opacity:.72; white-space:nowrap; }
+        .pattern-evidence-metrics { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:8px; color:var(--guide-muted,#a8b5ca); }
+        .pattern-evidence-metrics b { color:var(--guide-text,#e8edf7); }
+        .pattern-evidence-warning { margin-top:7px; color:#f2c75c; line-height:1.45; }
+        .pattern-evidence-note { margin-top:5px; opacity:.75; }
+        .pattern-corpus-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; margin-bottom:10px; }
+        .pattern-corpus-summary div { display:flex; flex-direction:column; gap:2px; padding:10px; border:1px solid var(--guide-border,#30384a); border-radius:9px; background:var(--guide-card,#101522); }
+        .pattern-corpus-summary b { font-size:18px; }
+        .pattern-corpus-summary span,.pattern-corpus-disclaimer { font-size:11px; color:var(--guide-muted,#a8b5ca); }
+        .pattern-corpus-disclaimer { line-height:1.5; margin:0 0 12px; }
+        .pattern-limitations { margin:8px 0 18px; font-size:12px; color:var(--guide-muted,#a8b5ca); }
+        .pattern-limitations summary { cursor:pointer; font-weight:700; }
+        .pattern-limitations li { margin:5px 0; }
+
+        .pattern-stat-positive { border-color:#329b70; color:#55d69a; background:rgba(50,155,112,.10); }
+        .red-flag-list { padding-left:22px; }
+        .red-flag-list li { margin:12px 0; line-height:1.7; }
+        @media (max-width:640px) { .study-guide-line { grid-template-columns:1fr; gap:4px; } }
+      `}</style>
       <header className="exam-topbar">
         <button className="brand-mark" onClick={exitToHome} aria-label="Về trang chủ">
           CERT<span>LAB</span>
@@ -882,6 +1259,11 @@ function App() {
                 {activeExam?.title ?? 'EXAM'} · CÂU {session.currentIndex + 1}/
                 {session.questions.length}
               </span>
+              <span
+                className={`practice-mode-indicator ${showPatterns ? 'with-patterns' : 'without-patterns'}`}
+              >
+                {showPatterns ? 'Pattern hints: ON' : 'Tự luyện: không dùng Pattern'}
+              </span>
               {activeQuestion.type === 'multi-select' && (
                 <span className="select-hint">
                   Choose {activeQuestion.selectCount ?? activeQuestion.correctAnswers.length}
@@ -909,7 +1291,20 @@ function App() {
                     onClick={() => chooseOption(option.id)}
                   >
                     <span className="option-letter">{option.id}</span>
-                    <span className="option-text">{option.text}</span>
+                    <span className="option-text">
+                      {showPatterns ? (
+                        <HighlightedOptionText
+                          text={option.text}
+                          patternIds={(option as AnalyticsOption).pattern}
+                          patterns={
+                            (activeExam as AnalyticsExamFile | undefined)?.answerPatternAnalytics
+                              ?.patterns ?? []
+                          }
+                        />
+                      ) : (
+                        option.text
+                      )}
+                    </span>
                     {selected && !revealAnswer && (
                       <span className="selected-check">
                         <Check size={16} />
@@ -922,21 +1317,47 @@ function App() {
               })}
             </div>
             {revealAnswer && (
-              <div className={`answer-feedback ${correct ? 'feedback-correct' : 'feedback-wrong'}`}>
-                <strong>
-                  {correct ? (
-                    <>
-                      <CheckCircle2 size={17} /> Correct!
-                    </>
-                  ) : (
-                    <>
-                      <X size={17} /> Not quite
-                    </>
+              <>
+                <div
+                  className={`answer-feedback ${correct ? 'feedback-correct' : 'feedback-wrong'}`}
+                >
+                  <strong>
+                    {correct ? (
+                      <>
+                        <CheckCircle2 size={17} /> Chính xác
+                      </>
+                    ) : (
+                      <>
+                        <X size={17} /> Chưa đúng
+                      </>
+                    )}
+                  </strong>
+                  <span>
+                    Đáp án: <mark>{activeQuestion.correctAnswers.join(', ')}</mark>
+                    {!correct && activeAnswer.length > 0 && (
+                      <> · Bạn chọn {activeAnswer.join(', ')}</>
+                    )}
+                  </span>
+                  {!correct && activeQuestion?.explanation && (
+                    <span>{activeQuestion.explanation}</span>
                   )}
-                </strong>
-                {!correct && <span>Đáp án đúng: {activeQuestion.correctAnswers.join(', ')}</span>}
-                {!correct && <span>{activeQuestion?.explanation}</span>}
-              </div>
+                </div>
+                <StudyGuidePanel
+                  question={activeQuestion as AnalyticsQuestion}
+                  selectedAnswers={activeAnswer}
+                  patterns={
+                    showPatterns
+                      ? ((activeExam as AnalyticsExamFile | undefined)?.answerPatternAnalytics
+                          ?.patterns ?? [])
+                      : []
+                  }
+                  analytics={
+                    showPatterns
+                      ? (activeExam as AnalyticsExamFile | undefined)?.answerPatternAnalytics
+                      : undefined
+                  }
+                />
+              </>
             )}
             <div className="question-actions">
               <button
