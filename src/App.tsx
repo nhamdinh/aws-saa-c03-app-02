@@ -41,7 +41,7 @@ const CERTIFICATIONS: CertificationConfig[] = [
     exams: [
       {
         id: 'claude-associate-exam-01',
-        path: '/data/claude-associate-foundations-exam-01-v1.4-analytics-patterns.json',
+        path: '/data/claude-associate-foundations-exam-01-v1.5-analytics-patterns.json',
       },
     ],
   },
@@ -1209,7 +1209,7 @@ function App() {
                   className={`map-number ${index === session.currentIndex ? 'current' : ''} ${questionStatus(question)}`}
                   title={`Câu ${index + 1}`}
                 >
-                  {index + 1}
+                  {session.globalIndexes[index] + 1}
                 </button>
               ))}
             </div>
