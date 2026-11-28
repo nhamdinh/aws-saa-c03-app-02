@@ -1587,3 +1587,6 @@ button:disabled {
   -webkit-user-select: none;
   pointer-events: none;
 }
+.whitespace-pre-line {
+  white-space: pre-line;
+}
