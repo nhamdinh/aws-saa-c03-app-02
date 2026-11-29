@@ -10797,7 +10797,7 @@
     {
       "id": "claude-associate-exam-01-q110",
       "type": "single-select",
-      "question": "You are running a weekly feedback-and- adjustment cycle. Which is the correct order of cycle steps? (1) Translate feedback into one or two targeted adjustments for the next cycle. (2) Run the next cycle and compare results against the prior cycle. (3) Capture the specific feedback received during the review. (4) Document what changed, what effect it produced, and any remaining issues. (5) Decide whether to continue iterating, switch approach, or escalate.",
+      "question": "You are running a weekly feedback-and-adjustment cycle. Which is the correct order of cycle steps?\n\n(1) Translate feedback into one or two targeted adjustments for the next cycle.\n(2) Run the next cycle and compare results against the prior cycle.\n(3) Capture the specific feedback received during the review.\n(4) Document what changed, what effect it produced, and any remaining issues.\n(5) Decide whether to continue iterating, switch approach, or escalate.",
       "options": [
         {
           "id": "A",
@@ -57880,7 +57880,7 @@
           "questionId": "claude-associate-exam-01-q110",
           "type": "single-select",
           "domain": "Evaluation & Quality",
-          "question": "You are running a weekly feedback-and- adjustment cycle. Which is the correct order of cycle steps? (1) Translate feedback into one or two targeted adjustments for the next cycle. (2) Run the next cycle and compare results against the prior cycle. (3) Capture the specific feedback received during the review. (4) Document what changed, what effect it produced, and any remaining issues. (5) Decide whether to continue iterating, switch approach, or escalate.",
+          "question": "You are running a weekly feedback-and-adjustment cycle. Which is the correct order of cycle steps?\n\n(1) Translate feedback into one or two targeted adjustments for the next cycle.\n(2) Run the next cycle and compare results against the prior cycle.\n(3) Capture the specific feedback received during the review.\n(4) Document what changed, what effect it produced, and any remaining issues.\n(5) Decide whether to continue iterating, switch approach, or escalate.",
           "correctOptionIds": ["B"],
           "options": [
             {
