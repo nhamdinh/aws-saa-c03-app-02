@@ -35,13 +35,13 @@ type SessionContext = {
 // Add future certifications/exams here. Each JSON file represents one complete exam.
 const CERTIFICATIONS: CertificationConfig[] = [
   {
-    id: 'claude-certified-associate',
+    id: 'claude-certified-developer-professional',
     title: 'Claude Certified Associate – Foundations',
     description: 'Claude AI fluency, prompt engineering and responsible use',
     exams: [
       {
         id: 'claude-associate-exam-01',
-        path: '/data/claude-associate-foundations-exam-01-v1.7-recognition-quality.json',
+        path: '/data/Claude-Certified-Developer-Professional-exam-01-v1.2-restored-recognition-keywords.json',
       },
     ],
   },
@@ -460,7 +460,7 @@ function StudyGuidePanel({
   };
   return (
     <section className="study-guide" style={panelStyle}>
-      <h3 style={headingStyle}>Bằng chứng Pattern trong bộ đề</h3>
+      {/* <h3 style={headingStyle}>Bằng chứng Pattern trong bộ đề</h3>
       {analytics?.summary && (
         <div className="pattern-corpus-summary">
           <div>
@@ -480,7 +480,7 @@ function StudyGuidePanel({
             <span>Đáp án sai đã phân tích</span>
           </div>
         </div>
-      )}
+      )} */}
       <p className="pattern-corpus-disclaimer">
         Số liệu mô tả mối liên hệ trong bộ đề này, không phải xác suất chắc chắn. Đáp án đúng vẫn
         được xác định bằng answer key.
