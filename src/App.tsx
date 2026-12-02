@@ -49,11 +49,11 @@ const CERTIFICATIONS: CertificationConfig[] = [
       },
       {
         id: 'aws-saa-exam-03',
-        path: '/data/aws-saa-exam-03.pattern-keyword-reviewed-v1.json',
+        path: '/data/aws-saa-exam-03.pattern-keyword-reviewed-v2.json',
       },
       {
         id: 'aws-saa-exam-04',
-        path: '/data/aws-saa-exam-04.pattern-keyword-reviewed-v1.json',
+        path: '/data/aws-saa-exam-04.pattern-keyword-reviewed-v2.json',
       },
       {
         id: 'aws-saa-exam-05',
