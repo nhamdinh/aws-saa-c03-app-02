@@ -35,13 +35,13 @@ type SessionContext = {
 // Add future certifications/exams here. Each JSON file represents one complete exam.
 const CERTIFICATIONS: CertificationConfig[] = [
   {
-    id: 'claude-certified-developer-professional',
-    title: 'Claude Certified Associate – Foundations',
-    description: 'Claude AI fluency, prompt engineering and responsible use',
+    id: 'aws-saa-c03',
+    title: 'AWS Certified Solutions Architect – Associate',
+    description: 'Luyện thi SAA-C03 · 65 câu hỏi · Phân tích đáp án và nhận diện bẫy',
     exams: [
       {
-        id: 'claude-associate-exam-01',
-        path: '/data/Claude-Certified-Developer-Professional-exam-01-v1.2-restored-recognition-keywords.json',
+        id: 'aws-saa-exam-01',
+        path: '/data/aws-saa-exam-01-v1.2.json',
       },
     ],
   },
@@ -70,7 +70,8 @@ function formatTime(seconds: number): string {
   const hours = Math.floor(safe / 3600);
   const minutes = Math.floor((safe % 3600) / 60);
   const secs = safe % 60;
-  return `${hours > 0 ? `${String(hours).padStart(2, '0')}:` : ''}${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  return `${hours > 0 ? `${String(hours).padStart(2, '0')}:` : ''}${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}
+`;
 }
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -138,6 +139,7 @@ type PatternFamily = {
   classification: 'red_flag' | 'positive';
   matcherIds: string[];
   rationale?: string;
+  correctOptionFrequency?: number;
   aggregateEvidence?: PatternEvidence;
   diagnostics?: PatternDiagnostics;
   observedInBothClasses?: boolean;
@@ -154,7 +156,17 @@ type PatternAnalytics = {
   };
   patterns: AnswerPattern[];
   patternFamilies?: PatternFamily[];
-  methodology?: { limitations?: string[]; interpretation?: string };
+  methodology?: { limitations?: string | string[]; interpretation?: string };
+  semanticAnalysis?: {
+    conceptFrequencies?: { pattern: string; label: string; correctOptionFrequency: number }[];
+  };
+  lexicalDiscoveryReport?: {
+    keyword: string;
+    correctOptionFrequency: number;
+    incorrectOptionFrequency: number;
+    precision: number;
+    evidenceTier?: string;
+  }[];
 };
 
 type StudyGuideData = {
@@ -187,17 +199,31 @@ type AnalyticsOption = Question['options'][number] & {
   pattern?: string[];
   answerRecognition?: AnswerRecognition;
 };
+type QuestionAnswerRelation = {
+  questionSignal?: string;
+  correctAnswerSignal?: string;
+  uniqueDifferentiator?: string;
+  whyThisLinkIsSpecific?: string;
+  distractorContrast?: string;
+  evidenceSource?: string[];
+  confidence?: 'strong' | 'medium' | 'low' | string;
+};
 type AnalyticsQuestion = Question & {
   metadata?: { domain?: string; difficulty?: string; tags?: string[] };
   studyGuide?: StudyGuideData | null;
+  questionAnswerRelations?: QuestionAnswerRelation[];
 };
 type AnalyticsExamFile = ExamFile & {
   answerPatternAnalytics?: PatternAnalytics & {
     questionAnswerRecognition?: {
-      coveredQuestionCount?: number;
-      totalQuestionCount?: number;
-      coveragePercent?: number;
-    };
+      questionId?: string;
+      recognition?: {
+        optionId?: string;
+        pattern?: string[];
+        recognitionKeywords?: string[];
+        recognitionQuality?: string;
+      }[];
+    }[];
   };
 };
 
@@ -206,11 +232,13 @@ function HighlightedOptionText({
   patternIds = [],
   patterns = [],
   keywordPhrases = [],
+  semanticPhrases = [],
 }: {
   text: string;
   patternIds?: string[];
   patterns?: AnswerPattern[];
   keywordPhrases?: string[];
+  semanticPhrases?: string[];
 }) {
   const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const definitions = patterns.filter((p) => patternIds.includes(p.id));
@@ -223,6 +251,20 @@ function HighlightedOptionText({
       classification: p.classification,
       id: p.id,
       kind: 'pattern' as const,
+    }));
+  });
+  const semanticMatches = semanticPhrases.flatMap((phrase, index) => {
+    const normalizedPhrase = phrase.trim();
+    if (!normalizedPhrase) return [];
+    const tokens = normalizedPhrase.split(/\s+/);
+    const phrasePattern = tokens.map(escapeRegExp).join('[\\s\\p{P}]+');
+    const regex = new RegExp(`(?<![\\p{L}\\p{N}_])${phrasePattern}(?![\\p{L}\\p{N}_])`, 'giu');
+    return [...text.matchAll(regex)].map((match) => ({
+      start: match.index ?? 0,
+      end: (match.index ?? 0) + match[0].length,
+      classification: 'positive' as const,
+      id: `semantic-${index}`,
+      kind: 'semantic' as const,
     }));
   });
   const keywordMatches = keywordPhrases.flatMap((phrase, index) => {
@@ -246,8 +288,11 @@ function HighlightedOptionText({
       kind: 'keyword' as const,
     }));
   });
-  const matches = [...patternMatches, ...keywordMatches].sort(
-    (a, b) => a.start - b.start || b.end - a.end || (a.kind === 'keyword' ? -1 : 1),
+  const matches = [...patternMatches, ...semanticMatches, ...keywordMatches].sort(
+    (a, b) =>
+      a.start - b.start ||
+      b.end - a.end ||
+      (a.kind === 'semantic' ? -1 : a.kind === 'keyword' ? -1 : 1),
   );
 
   if (!matches.length) return <>{text}</>;
@@ -257,17 +302,21 @@ function HighlightedOptionText({
     if (match.start < cursor) return;
     if (match.start > cursor) parts.push(text.slice(cursor, match.start));
     const className =
-      match.kind === 'keyword'
-        ? 'recognition-keyword-highlight'
-        : match.classification === 'positive'
-          ? 'pattern-positive'
-          : 'pattern-red';
+      match.kind === 'semantic'
+        ? 'semantic-pattern-highlight'
+        : match.kind === 'keyword'
+          ? 'recognition-keyword-highlight'
+          : match.classification === 'positive'
+            ? 'pattern-positive'
+            : 'pattern-red';
     const title =
-      match.kind === 'keyword'
-        ? 'Keyword / cụm từ nhận diện đáp án đúng'
-        : match.classification === 'positive'
-          ? 'Pattern thường gặp ở đáp án đúng'
-          : 'Pattern thường gặp ở đáp án sai';
+      match.kind === 'semantic'
+        ? 'Semantic pattern – dấu hiệu ngữ nghĩa của đáp án đúng'
+        : match.kind === 'keyword'
+          ? 'Keyword / cụm từ nhận diện đáp án đúng'
+          : match.classification === 'positive'
+            ? 'Pattern thường gặp ở đáp án đúng'
+            : 'Pattern thường gặp ở đáp án sai';
     parts.push(
       <mark key={`${match.id}-${index}`} className={className} title={title}>
         {text.slice(match.start, match.end)}
@@ -358,6 +407,63 @@ function PatternEvidenceList({
   );
 }
 
+function OptionPatternSignals({
+  option,
+  questionText = '',
+  analytics,
+}: {
+  option: AnalyticsOption;
+  questionText?: string;
+  analytics?: PatternAnalytics;
+}) {
+  const ids = option.pattern ?? [];
+  const labels = new Map((analytics?.patternFamilies ?? []).map((item) => [item.id, item.label]));
+  const concepts = new Map(
+    (analytics?.semanticAnalysis?.conceptFrequencies ?? []).map((item) => [
+      item.pattern,
+      item.label,
+    ]),
+  );
+  const explicitSemantic = option.answerRecognition?.semanticPatterns ?? [];
+  const candidates = explicitSemantic.length
+    ? [...new Set(explicitSemantic)]
+    : [...new Set(ids)].map((id) => labels.get(id) ?? concepts.get(id) ?? id.replace(/_/g, ' '));
+
+  // A signal is valid only when its phrase occurs in either this answer option
+  // or the question stem. Question-derived signals are explicitly labelled.
+  const containsPhrase = (source: string, phrase: string) => {
+    const tokens = phrase.trim().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return false;
+    const escaped = tokens.map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const pattern = escaped.join('[\\s\\p{P}]+');
+    return new RegExp(`(?<![\\p{L}\\p{N}_])${pattern}(?![\\p{L}\\p{N}_])`, 'iu').test(source);
+  };
+
+  const signals = candidates.flatMap((signal) => {
+    const inAnswer = containsPhrase(option.text, signal);
+    const inQuestion = containsPhrase(questionText, signal);
+    if (!inAnswer && !inQuestion) return [];
+    return [{ text: signal, source: inAnswer ? ('answer' as const) : ('question' as const) }];
+  });
+  if (!signals.length) return null;
+  return (
+    <span className="option-pattern-signals" aria-label="Semantic pattern từ đáp án và đề bài">
+      <b>Semantic pattern:</b>
+      <span className="option-pattern-chips">
+        {signals.map(({ text, source }) => (
+          <span
+            className={source === 'question' ? 'from-question' : 'from-answer'}
+            key={`${source}-${text}`}
+          >
+            {source === 'question' ? 'Đề bài · ' : ''}
+            {text}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 function AnswerRecognitionDetails({ option }: { option: AnalyticsOption }) {
   const recognition = option.answerRecognition;
   const keywords = recognition?.recognitionKeywords ?? [];
@@ -421,6 +527,136 @@ function AnswerRecognitionDetails({ option }: { option: AnalyticsOption }) {
   );
 }
 
+function QuestionAnswerRelations({ relations }: { relations?: QuestionAnswerRelation[] }) {
+  const usable = (relations ?? []).slice(0, 2);
+  if (!usable.length) return null;
+  return (
+    <section className="qa-relations" aria-label="Liên hệ đặc hiệu giữa câu hỏi và đáp án">
+      <div className="qa-relations-heading">
+        <div>
+          <span className="qa-eyebrow">QUESTION → ANSWER</span>
+          <h3>Điểm nhận diện đặc hiệu của câu này</h3>
+        </div>
+        <span className="qa-count">Tối đa 2 liên hệ</span>
+      </div>
+      {usable.map((relation, index) => {
+        const low = relation.confidence === 'low';
+        return (
+          <article
+            className={`qa-relation-card ${low ? 'is-low-confidence' : ''}`}
+            key={`${index}-${relation.uniqueDifferentiator}`}
+          >
+            <div className="qa-relation-topline">
+              <strong>Liên hệ {index + 1}</strong>
+              <span className={`qa-confidence confidence-${relation.confidence ?? 'unknown'}`}>
+                {low
+                  ? 'Cần kiểm tra'
+                  : relation.confidence === 'strong'
+                    ? 'Độ tin cậy cao'
+                    : relation.confidence === 'medium'
+                      ? 'Độ tin cậy vừa'
+                      : 'Chưa đánh giá'}
+              </span>
+            </div>
+            <div className="qa-signal-grid">
+              <div className="qa-signal question-signal">
+                <span>ĐỀ BÀI ĐANG YÊU CẦU</span>
+                <p>{relation.questionSignal || 'Chưa trích xuất được tín hiệu cụ thể.'}</p>
+              </div>
+              <div className="qa-arrow" aria-hidden="true">
+                →
+              </div>
+              <div className="qa-signal answer-signal">
+                <span>ĐẶC ĐIỂM CỦA ĐÁP ÁN ĐÚNG</span>
+                <p>{relation.correctAnswerSignal || 'Chưa trích xuất được đặc điểm cụ thể.'}</p>
+              </div>
+            </div>
+            {relation.uniqueDifferentiator && (
+              <p className="qa-differentiator">{relation.uniqueDifferentiator}</p>
+            )}
+            {relation.whyThisLinkIsSpecific && (
+              <p className="qa-why">
+                <b>Vì sao khớp:</b> {relation.whyThisLinkIsSpecific}
+              </p>
+            )}
+            {relation.distractorContrast && (
+              <details className="qa-distractor">
+                <summary>Đối chiếu với đáp án nhiễu</summary>
+                <p>{relation.distractorContrast}</p>
+              </details>
+            )}
+            {low && (
+              <p className="qa-quality-note">
+                Tín hiệu tự động trích xuất chưa đủ đặc hiệu. Hãy ưu tiên đọc phần giải thích và so
+                sánh toàn bộ phương án, không dùng riêng liên hệ này để chọn đáp án.
+              </p>
+            )}
+          </article>
+        );
+      })}
+    </section>
+  );
+}
+
+function CorrectAnswerHint({
+  question,
+  patterns,
+  analytics,
+}: {
+  question: AnalyticsQuestion;
+  patterns: AnswerPattern[];
+  analytics?: PatternAnalytics;
+}) {
+  const optionById = new Map(
+    question.options.map((option) => [
+      String(option.id).trim().toUpperCase(),
+      option as AnalyticsOption,
+    ]),
+  );
+  const correctIds = (question.correctAnswers ?? []).map((id) => String(id).trim().toUpperCase());
+
+  return (
+    <section className="correct-answer-hint" aria-label="Đáp án đúng – Pattern hints">
+      <div className="correct-answer-hint-title">ĐÁP ÁN ĐÚNG · HIỂN THỊ KHI PATTERN HINTS ON</div>
+      {correctIds.length === 0 && (
+        <p className="correct-answer-hint-empty">JSON chưa có correctAnswers cho câu hỏi này.</p>
+      )}
+      {correctIds.map((id) => {
+        const option = optionById.get(id);
+        if (!option) {
+          return (
+            <p className="correct-answer-hint-empty" key={id}>
+              Không tìm thấy phương án {id} trong options.
+            </p>
+          );
+        }
+
+        return (
+          <div className="correct-answer-hint-option" key={id}>
+            <strong className="correct-answer-hint-letter">{id}</strong>
+            <div className="correct-answer-hint-content">
+              <div className="correct-answer-hint-text">
+                <HighlightedOptionText
+                  text={option.text}
+                  patternIds={option.pattern}
+                  patterns={patterns}
+                  keywordPhrases={option.answerRecognition?.recognitionKeywords ?? []}
+                  semanticPhrases={option.answerRecognition?.semanticPatterns ?? []}
+                />
+              </div>
+              <OptionPatternSignals
+                option={option}
+                questionText={question.question}
+                analytics={analytics}
+              />
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 function StudyGuidePanel({
   question,
   selectedAnswers,
@@ -460,39 +696,60 @@ function StudyGuidePanel({
   };
   return (
     <section className="study-guide" style={panelStyle}>
-      {/* <h3 style={headingStyle}>Bằng chứng Pattern trong bộ đề</h3>
+      <QuestionAnswerRelations relations={question.questionAnswerRelations} />
+      <h3 style={headingStyle}>Pattern Analytics của bộ đề</h3>
       {analytics?.summary && (
         <div className="pattern-corpus-summary">
           <div>
-            <b>{analytics.summary.patternMatcherCount ?? patterns.length}</b>
-            <span>Matchers</span>
+            <b>{analytics.summary.questionCount ?? '—'}</b>
+            <span>Câu hỏi</span>
           </div>
           <div>
             <b>{analytics.summary.patternFamilyCount ?? analytics.patternFamilies?.length ?? 0}</b>
-            <span>Pattern families</span>
+            <span>Semantic families</span>
           </div>
           <div>
             <b>{analytics.summary.correctOptionCount ?? '—'}</b>
-            <span>Đáp án đúng đã phân tích</span>
+            <span>Phương án đúng</span>
           </div>
           <div>
-            <b>{analytics.summary.incorrectOptionCount ?? '—'}</b>
-            <span>Đáp án sai đã phân tích</span>
+            <b>{analytics.summary.optionCount ?? '—'}</b>
+            <span>Tổng phương án</span>
           </div>
         </div>
-      )} */}
+      )}
+      {!!analytics?.patternFamilies?.length && (
+        <div className="pattern-family-list">
+          <b>Nhóm chủ đề xuất hiện nhiều trong đáp án đúng</b>
+          <div className="pattern-family-chips">
+            {[...analytics.patternFamilies]
+              .sort((a, b) => (b.correctOptionFrequency ?? 0) - (a.correctOptionFrequency ?? 0))
+              .slice(0, 12)
+              .map((family) => (
+                <span key={family.id}>
+                  {family.label}
+                  <small>{family.correctOptionFrequency}</small>
+                </span>
+              ))}
+          </div>
+        </div>
+      )}
       <p className="pattern-corpus-disclaimer">
         Số liệu mô tả mối liên hệ trong bộ đề này, không phải xác suất chắc chắn. Đáp án đúng vẫn
         được xác định bằng answer key.
       </p>
-      {analytics?.methodology?.limitations?.length ? (
+      {analytics?.methodology?.limitations ? (
         <details className="pattern-limitations">
           <summary>Giới hạn của Pattern Analytics</summary>
-          <ul>
-            {analytics.methodology.limitations.slice(0, 5).map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
+          {Array.isArray(analytics.methodology.limitations) ? (
+            <ul>
+              {analytics.methodology.limitations.slice(0, 5).map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>{analytics.methodology.limitations}</p>
+          )}
         </details>
       ) : null}
       <h3 style={headingStyle}>Mẹo cho câu này</h3>
@@ -546,6 +803,11 @@ function StudyGuidePanel({
                       patternIds={option.pattern}
                       patterns={patterns}
                     />
+                    <OptionPatternSignals
+                      option={option}
+                      questionText={question.question}
+                      analytics={analytics}
+                    />
                     <PatternEvidenceList option={option} patterns={patterns} />
                   </>
                 )}
@@ -555,37 +817,6 @@ function StudyGuidePanel({
           })}
         </>
       )}
-      <h3 style={headingStyle}>Đáp án đúng</h3>
-      {question.correctAnswers.map((id) => {
-        const option = optionById.get(id);
-        const clue = guide?.correctAnswerClues?.find((x) => x.optionId === id);
-        return (
-          <div
-            key={id}
-            style={{
-              borderLeft: '4px solid #55d69a',
-              padding: '8px 12px',
-              margin: '8px 0',
-              lineHeight: 1.65,
-            }}
-          >
-            <strong style={{ color: '#55d69a' }}>{id} </strong>
-            {option && (
-              <>
-                <HighlightedOptionText
-                  text={option.text}
-                  patternIds={option.pattern}
-                  patterns={patterns}
-                  keywordPhrases={option.answerRecognition?.recognitionKeywords ?? []}
-                />
-                <PatternEvidenceList option={option} patterns={patterns} />
-              </>
-            )}
-            {clue?.clue && <p>{clue.clue}</p>}
-            {option && <AnswerRecognitionDetails option={option} />}
-          </div>
-        );
-      })}
       {!!guide?.generalTips?.length && (
         <>
           <h3 style={headingStyle}>Mẹo chung</h3>
@@ -613,7 +844,7 @@ function App() {
   const [sessionContext, setSessionContext] = useState<SessionContext | null>(() =>
     loadStored<SessionContext | null>(SESSION_CONTEXT_KEY, null),
   );
-  // This build intentionally exposes only Claude Certified Associate – Foundations.
+  // This build intentionally exposes only AWS SAA-C03.
   // Ignore stale selections from previously enabled certifications in localStorage.
   const [selectedCertificationId, setSelectedCertificationId] = useState(CERTIFICATIONS[0].id);
   const [selectedExamId, setSelectedExamId] = useState(CERTIFICATIONS[0].exams[0].id);
@@ -622,13 +853,13 @@ function App() {
   const [darkMode, setDarkMode] = useState(false);
   // Independent learning preference: disable all pattern cues for unbiased self-practice.
   const [showPatterns, setShowPatterns] = useState<boolean>(() =>
-    loadStored('certlab-show-patterns-v1', true),
+    loadStored('certlab-show-patterns-v2', true),
   );
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   useEffect(() => {
     try {
-      localStorage.setItem('certlab-show-patterns-v1', JSON.stringify(showPatterns));
+      localStorage.setItem('certlab-show-patterns-v2', JSON.stringify(showPatterns));
     } catch {
       /* storage may be unavailable */
     }
@@ -678,18 +909,19 @@ function App() {
             );
           }
 
-          const expectedQuestionCount =
-            file.answerPatternAnalytics?.questionAnswerRecognition?.totalQuestionCount;
-          const coveredQuestionCount =
-            file.answerPatternAnalytics?.questionAnswerRecognition?.coveredQuestionCount;
-          if (
-            expectedQuestionCount !== undefined &&
-            (expectedQuestionCount !== file.questions.length ||
-              coveredQuestionCount !== file.questions.length)
-          ) {
-            throw new Error(
-              `${file.title}: coverage recognition không khớp số câu hỏi (${coveredQuestionCount}/${expectedQuestionCount}, thực tế ${file.questions.length}).`,
+          const recognitionRows = file.answerPatternAnalytics?.questionAnswerRecognition;
+          if (Array.isArray(recognitionRows) && recognitionRows.length > 0) {
+            const recognizedQuestionIds = new Set(
+              recognitionRows.map((row) => row.questionId).filter(Boolean),
             );
+            if (
+              recognizedQuestionIds.size > 0 &&
+              recognizedQuestionIds.size !== file.questions.length
+            ) {
+              console.warn(
+                `${file.title}: questionAnswerRecognition có ${recognizedQuestionIds.size}/${file.questions.length} câu.`,
+              );
+            }
           }
 
           return { certificationId: certification.id, file };
@@ -755,7 +987,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!session || session.submitted) return;
+    // if (!session || session.submitted) return;
     // const tick = () => {
     //   const elapsed = Math.floor((Date.now() - session.startedAt) / 1000);
     //   const nextRemaining = Math.max(0, session.durationSeconds - elapsed);
@@ -1316,6 +1548,7 @@ function App() {
         .pattern-red { background:rgba(255,75,75,.24); color:#ff7777; outline:1px solid rgba(255,75,75,.45); border-radius:3px; padding:0 2px; font-weight:800; }
         .pattern-positive { background:rgba(255,220,65,.30); color:#ffe36e; outline:1px solid rgba(255,220,65,.55); border-radius:3px; padding:0 2px; font-weight:800; }
         .recognition-keyword-highlight { background:rgba(75,190,255,.24); color:#83d7ff; outline:1px solid rgba(75,190,255,.65); border-radius:3px; padding:0 3px; font-weight:900; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; }
+        .semantic-pattern-highlight { background:rgba(255,215,55,.42); color:#ffe36e; outline:1px solid rgba(255,215,55,.78); border-radius:3px; padding:0 3px; font-weight:900; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
         .pattern-stat-pill { display:inline-flex; flex-wrap:wrap; gap:7px; align-items:center; border:1px solid #a64f4b; color:#ff817b; background:rgba(130,35,35,.12); border-radius:8px; padding:5px 10px; margin:6px 6px 2px 0; font:600 12px/1.5 ui-monospace,monospace; }
         .pattern-stat-pill span { opacity:.9; }
         .pattern-stat-exception { border-color:#b58b29; color:#f3c34d; background:rgba(181,139,41,.08); }
@@ -1338,6 +1571,30 @@ function App() {
         .pattern-limitations { margin:8px 0 18px; font-size:12px; color:var(--guide-muted,#a8b5ca); }
         .pattern-limitations summary { cursor:pointer; font-weight:700; }
         .pattern-limitations li { margin:5px 0; }
+        .option-pattern-signals { display:flex; flex-wrap:wrap; align-items:flex-start; gap:7px; margin:10px 0 8px; font-size:12px; color:var(--guide-muted,#a8b5ca); width:100%; }
+        .correct-answer-hint { margin:18px 0 8px; padding:14px 16px; border:1px solid rgba(85,214,154,.42); border-left:4px solid #55d69a; border-radius:10px; background:rgba(55,170,115,.075); }
+        .correct-answer-hint-title { margin-bottom:10px; color:#69d9a5; font-size:12px; font-weight:900; letter-spacing:.08em; }
+        .correct-answer-hint-empty { margin:6px 0 0; color:#f0b66b; font-size:12px; }
+        .answer-explanation { display:block; flex-basis:100%; margin-top:12px; padding:12px 14px; border:1px solid rgba(99,155,225,.32); border-left:3px solid #6da8ed; border-radius:9px; background:rgba(75,130,205,.08); white-space:normal; }
+        .answer-explanation-title { display:block; margin-bottom:6px; color:#83baff; font-size:11px; font-weight:900; letter-spacing:.08em; }
+        .answer-explanation p { margin:0; color:var(--guide-text,#e8edf7); font-size:13px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+        .correct-answer-hint-option { display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; align-items:start; }
+        .correct-answer-hint-option + .correct-answer-hint-option { margin-top:12px; padding-top:12px; border-top:1px solid rgba(85,214,154,.2); }
+        .correct-answer-hint-letter { color:#55d69a; font-size:14px; }
+        .correct-answer-hint-content { min-width:0; }
+        .correct-answer-hint-text { line-height:1.65; overflow-wrap:anywhere; }
+        .correct-answer-hint .option-pattern-signals { margin:9px 0 0; }
+
+        .option-pattern-signals > b { font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
+        .option-pattern-chips,.pattern-family-chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .option-pattern-chips span { display:inline-flex; padding:4px 8px; border:1px solid rgba(91,160,255,.38); border-radius:999px; background:rgba(68,139,255,.12); color:var(--guide-text,#dce9ff); font-size:11px; font-weight:700; }
+        .option-pattern-chips span.from-question { border-style:dashed; border-color:rgba(230,190,75,.55); background:rgba(230,190,75,.10); color:#f0d27a; }
+        .pattern-family-list { margin:14px 0 18px; padding:13px; border:1px solid var(--guide-border,#30384a); border-radius:10px; background:var(--guide-card,#101522); }
+        .pattern-family-list > b { display:block; margin-bottom:10px; font-size:12px; }
+        .pattern-family-chips span { display:inline-flex; align-items:center; gap:7px; padding:5px 8px; border-radius:7px; background:rgba(120,140,170,.13); font-size:11px; }
+        .pattern-family-chips small { opacity:.7; font-variant-numeric:tabular-nums; }
+        .pattern-limitations p { margin:8px 0; line-height:1.6; }
         .recognition-quality { display:inline-block; margin:6px 0; padding:3px 7px; border-radius:6px; font-size:11px; font-weight:700; }
         .quality-strong { color:#55d69a; background:rgba(50,155,112,.12); }
         .quality-moderate { color:#e7bd54; background:rgba(181,139,41,.12); }
@@ -1357,7 +1614,31 @@ function App() {
         .pattern-stat-positive { border-color:#329b70; color:#55d69a; background:rgba(50,155,112,.10); }
         .red-flag-list { padding-left:22px; }
         .red-flag-list li { margin:12px 0; line-height:1.7; }
-        @media (max-width:640px) { .study-guide-line { grid-template-columns:1fr; gap:4px; } }
+        .qa-relations { margin:18px 0 24px; padding:16px; border:1px solid var(--guide-border,#354158); border-radius:14px; background:linear-gradient(145deg,rgba(64,116,190,.10),rgba(64,116,190,.025)); }
+        .qa-relations-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+        .qa-eyebrow { color:#83baff; font:800 10px/1.4 ui-monospace,monospace; letter-spacing:.13em; }
+        .qa-relations-heading h3 { margin:3px 0 0; font-size:16px; color:var(--guide-text,#e8edf7); }
+        .qa-count { color:var(--guide-muted,#a8b5ca); font-size:10px; white-space:nowrap; }
+        .qa-relation-card { padding:13px; margin-top:10px; border:1px solid var(--guide-border,#354158); border-radius:10px; background:var(--guide-card,#101522); }
+        .qa-relation-card.is-low-confidence { border-style:dashed; }
+        .qa-relation-topline { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; font-size:12px; }
+        .qa-confidence { border-radius:999px; padding:3px 8px; font-size:10px; font-weight:800; background:rgba(230,190,75,.12); color:#e8c86a; }
+        .confidence-strong { color:#65d6a1; background:rgba(65,190,130,.12); }
+        .confidence-low { color:#efad68; background:rgba(220,140,65,.12); }
+        .qa-signal-grid { display:grid; grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr); gap:9px; align-items:stretch; }
+        .qa-signal { min-width:0; padding:10px; border-radius:8px; background:rgba(125,145,175,.08); }
+        .qa-signal > span { display:block; font-size:9px; font-weight:900; letter-spacing:.08em; color:var(--guide-muted,#a8b5ca); }
+        .qa-signal p { margin:6px 0 0; line-height:1.55; font-size:13px; overflow-wrap:anywhere; }
+        .question-signal { border-left:3px solid #69aaf2; }
+        .answer-signal { border-left:3px solid #55c995; }
+        .qa-arrow { display:grid; place-items:center; color:#83baff; font-size:20px; }
+        .qa-differentiator { margin:10px 0 0; padding:8px 10px; border-radius:7px; background:rgba(90,150,225,.08); color:var(--guide-text,#e8edf7); font-size:12px; font-weight:700; overflow-wrap:anywhere; }
+        .qa-why,.qa-distractor p,.qa-quality-note { margin:9px 0 0; color:var(--guide-muted,#a8b5ca); font-size:12px; line-height:1.6; }
+        .qa-why b { color:var(--guide-text,#e8edf7); }
+        .qa-distractor { margin-top:8px; font-size:12px; }
+        .qa-distractor summary { cursor:pointer; color:#e5b86a; font-weight:700; }
+        .qa-quality-note { padding:8px 10px; border-radius:7px; background:rgba(220,140,65,.08); color:#e9b875; }
+        @media (max-width:640px) { .study-guide-line { grid-template-columns:1fr; gap:4px; } .qa-relations { padding:12px; } .qa-signal-grid { grid-template-columns:1fr; } .qa-arrow { transform:rotate(90deg); height:14px; } .qa-relations-heading { align-items:flex-start; } }
       `}</style>
       <header className="exam-topbar">
         <button className="brand-mark" onClick={exitToHome} aria-label="Về trang chủ">
@@ -1525,7 +1806,17 @@ function App() {
                 );
               })}
             </div>
-            {revealAnswer && (
+            {showPatterns ? (
+              <CorrectAnswerHint
+                question={activeQuestion as AnalyticsQuestion}
+                patterns={
+                  (activeExam as AnalyticsExamFile | undefined)?.answerPatternAnalytics?.patterns ??
+                  []
+                }
+                analytics={(activeExam as AnalyticsExamFile | undefined)?.answerPatternAnalytics}
+              />
+            ) : null}
+            {1 && (
               <>
                 <div
                   className={`answer-feedback ${correct ? 'feedback-correct' : 'feedback-wrong'}`}
@@ -1547,8 +1838,13 @@ function App() {
                       <> · Bạn chọn {activeAnswer.join(', ')}</>
                     )}
                   </span>
-                  {!correct && activeQuestion?.explanation && (
-                    <span>{activeQuestion.explanation}</span>
+                  {activeQuestion?.explanation && (
+                    <div className="answer-explanation">
+                      <strong className="answer-explanation-title">EXPLANATION · GIẢI THÍCH</strong>
+                      <p style={{ color: '#000', whiteSpace: 'pre-wrap' }}>
+                        {activeQuestion.explanation}
+                      </p>
+                    </div>
                   )}
                 </div>
                 <StudyGuidePanel
