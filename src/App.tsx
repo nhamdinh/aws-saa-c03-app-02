@@ -59,6 +59,10 @@ const CERTIFICATIONS: CertificationConfig[] = [
         id: 'aws-saa-exam-05',
         path: '/data/aws-saa-exam-05.pattern-keyword-reviewed-v2.json',
       },
+      {
+        id: 'aws-saa-exam-06',
+        path: '/data/aws-saa-exam-06.pattern-keyword-reviewed-v2.json',
+      },
     ],
   },
 ];
