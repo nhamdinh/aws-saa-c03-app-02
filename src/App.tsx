@@ -43,6 +43,10 @@ const CERTIFICATIONS: CertificationConfig[] = [
         id: 'aws-saa-exam-01',
         path: '/data/aws-saa-exam-01-v1.2.json',
       },
+      {
+        id: 'aws-saa-exam-02',
+        path: '/data/aws-saa-exam-02.pattern-keyword-reviewed-v2.json',
+      },
     ],
   },
 ];
@@ -220,12 +224,70 @@ type AnalyticsExamFile = ExamFile & {
       recognition?: {
         optionId?: string;
         pattern?: string[];
+        semanticPatterns?: string[];
+        lexicalPatterns?: string[];
         recognitionKeywords?: string[];
-        recognitionQuality?: string;
+        recognitionQuality?: 'strong' | 'moderate' | 'low' | string;
       }[];
     }[];
   };
 };
+
+/**
+ * Normalize legacy analytics.questionAnswerRecognition into option-level cues.
+ * Exam 01 stores recognition centrally; Exam 02 additionally stores it on options.
+ * Existing option-level values always win, so the newer Exam 02 annotations remain intact.
+ */
+function normalizeExamRecognition(file: AnalyticsExamFile): AnalyticsExamFile {
+  const rows = file.answerPatternAnalytics?.questionAnswerRecognition;
+  if (!Array.isArray(rows) || rows.length === 0) return file;
+
+  const recognitionByQuestion = new Map(
+    rows.map((row) => [row.questionId, row.recognition ?? []] as const),
+  );
+
+  return {
+    ...file,
+    questions: file.questions.map((question) => {
+      const rowsForQuestion = recognitionByQuestion.get(question.id) ?? [];
+      if (rowsForQuestion.length === 0) return question;
+
+      return {
+        ...question,
+        options: question.options.map((baseOption) => {
+          const option = baseOption as AnalyticsOption;
+          const row = rowsForQuestion.find(
+            (item) => item.optionId?.toUpperCase() === option.id.toUpperCase(),
+          );
+          if (!row) return baseOption;
+
+          const existing = option.answerRecognition;
+          const semanticPatterns = existing?.semanticPatterns?.length
+            ? existing.semanticPatterns
+            : (row.semanticPatterns ?? []);
+          const lexicalPatterns = existing?.lexicalPatterns?.length
+            ? existing.lexicalPatterns
+            : (row.lexicalPatterns ?? []);
+          const recognitionKeywords = existing?.recognitionKeywords?.length
+            ? existing.recognitionKeywords
+            : (row.recognitionKeywords ?? []);
+
+          return {
+            ...option,
+            pattern: option.pattern?.length ? option.pattern : (row.pattern ?? []),
+            answerRecognition: {
+              ...existing,
+              semanticPatterns,
+              lexicalPatterns,
+              recognitionKeywords,
+              recognitionQuality: existing?.recognitionQuality ?? row.recognitionQuality ?? 'low',
+            },
+          };
+        }),
+      };
+    }),
+  };
+}
 
 function HighlightedOptionText({
   text,
@@ -429,33 +491,20 @@ function OptionPatternSignals({
     ? [...new Set(explicitSemantic)]
     : [...new Set(ids)].map((id) => labels.get(id) ?? concepts.get(id) ?? id.replace(/_/g, ' '));
 
-  // A signal is valid only when its phrase occurs in either this answer option
-  // or the question stem. Question-derived signals are explicitly labelled.
-  const containsPhrase = (source: string, phrase: string) => {
-    const tokens = phrase.trim().split(/\s+/).filter(Boolean);
-    if (!tokens.length) return false;
-    const escaped = tokens.map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    const pattern = escaped.join('[\\s\\p{P}]+');
-    return new RegExp(`(?<![\\p{L}\\p{N}_])${pattern}(?![\\p{L}\\p{N}_])`, 'iu').test(source);
-  };
-
-  const signals = candidates.flatMap((signal) => {
-    const inAnswer = containsPhrase(option.text, signal);
-    const inQuestion = containsPhrase(questionText, signal);
-    if (!inAnswer && !inQuestion) return [];
-    return [{ text: signal, source: inAnswer ? ('answer' as const) : ('question' as const) }];
-  });
+  // Semantic patterns are concept labels, not necessarily literal phrases in the stem.
+  // Do not discard a valid concept merely because its label is absent verbatim.
+  const signals = candidates.map((signal) => ({ text: signal }));
   if (!signals.length) return null;
   return (
     <span className="option-pattern-signals" aria-label="Semantic pattern từ đáp án và đề bài">
       <b>Semantic pattern:</b>
       <span className="option-pattern-chips">
-        {signals.map(({ text, source }) => (
+        {signals.map(({ text }) => (
           <span
-            className={source === 'question' ? 'from-question' : 'from-answer'}
-            key={`${source}-${text}`}
+            className="from-answer"
+            key={text}
+            style={{ backgroundColor: 'AccentColor', fontSize: '14px' }}
           >
-            {source === 'question' ? 'Đề bài · ' : ''}
             {text}
           </span>
         ))}
@@ -635,7 +684,7 @@ function CorrectAnswerHint({
           <div className="correct-answer-hint-option" key={id}>
             <strong className="correct-answer-hint-letter">{id}</strong>
             <div className="correct-answer-hint-content">
-              <div className="correct-answer-hint-text">
+              {/* <div className="correct-answer-hint-text">
                 <HighlightedOptionText
                   text={option.text}
                   patternIds={option.pattern}
@@ -643,7 +692,7 @@ function CorrectAnswerHint({
                   keywordPhrases={option.answerRecognition?.recognitionKeywords ?? []}
                   semanticPhrases={option.answerRecognition?.semanticPatterns ?? []}
                 />
-              </div>
+              </div> */}
               <OptionPatternSignals
                 option={option}
                 questionText={question.question}
@@ -872,7 +921,8 @@ function App() {
         certification.exams.map(async (exam) => {
           const response = await fetch(exam.path);
           if (!response.ok) throw new Error(`Không thể tải dữ liệu ${exam.path}`);
-          const file = (await response.json()) as AnalyticsExamFile;
+          const rawFile = (await response.json()) as AnalyticsExamFile;
+          const file = normalizeExamRecognition(rawFile);
           if (
             !Array.isArray(file.questions) ||
             file.questions.length < 60 ||
@@ -888,7 +938,7 @@ function App() {
             );
           }
 
-          // Fail fast if any correct option lacks recognition cues.
+          // Missing recognition cues should be visible for QA, but must not prevent an exam loading.
           const uncoveredCorrectOptions = file.questions.flatMap((question) =>
             question.correctAnswers.flatMap((answerId) => {
               const option = question.options.find((item) => item.id === answerId) as
@@ -904,8 +954,8 @@ function App() {
             }),
           );
           if (uncoveredCorrectOptions.length > 0) {
-            throw new Error(
-              `${file.title}: ${uncoveredCorrectOptions.length} đáp án đúng thiếu pattern/keyword. Ví dụ: ${uncoveredCorrectOptions.slice(0, 10).join(', ')}`,
+            console.warn(
+              `${file.title}: ${uncoveredCorrectOptions.length} đáp án đúng chưa có pattern/keyword. Ví dụ: ${uncoveredCorrectOptions.slice(0, 10).join(', ')}`,
             );
           }
 
@@ -1816,7 +1866,7 @@ function App() {
                 analytics={(activeExam as AnalyticsExamFile | undefined)?.answerPatternAnalytics}
               />
             ) : null}
-            {1 && (
+            {showPatterns && (
               <>
                 <div
                   className={`answer-feedback ${correct ? 'feedback-correct' : 'feedback-wrong'}`}
