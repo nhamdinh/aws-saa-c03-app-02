@@ -4482,7 +4482,7 @@
         },
         {
           "id": "B",
-          "text": "Upgrade the exception-handling worker to the newest Opus-tier",
+          "text": "Upgrade the exception-handling worker to the newest Opus-tier generation and delegate the task again. ",
           "pattern": []
         },
         {
@@ -7212,7 +7212,7 @@
         },
         {
           "id": "C",
-          "text": "A stratified sample with a fixed daily quota of graded summaries from",
+          "text": "A stratified sample with a fixed daily quota of graded summaries from each feed.",
           "pattern": ["sem_stratified_sample_fixed"],
           "answerRecognition": {
             "semanticPatterns": ["stratified sample fixed"],
@@ -7519,7 +7519,7 @@
         },
         {
           "id": "D",
-          "text": "Rerun the eval several times and compare the spread of scores",
+          "text": "Rerun the eval several times and compare the spread of scores against the measured noise band.",
           "pattern": ["sem_rerun_eval_several"],
           "answerRecognition": {
             "semanticPatterns": ["rerun eval several"],
@@ -8975,7 +8975,7 @@
         },
         {
           "id": "C",
-          "text": "The classifier confidence threshold was set too high for messages in the",
+          "text": "The classifier confidence threshold was set too high for messages in the warranty-claim category.",
           "pattern": []
         },
         {
@@ -9504,7 +9504,7 @@
         },
         {
           "id": "D",
-          "text": "Instruct the agent to write concise replies and cap output length on the",
+          "text": "Instruct the agent to write concise replies and cap output length on the drafting route.",
           "pattern": ["sem_instruct_agent_write"],
           "answerRecognition": {
             "semanticPatterns": ["instruct agent write"],
@@ -10405,7 +10405,7 @@
         },
         {
           "id": "C",
-          "text": "The proportion of scheduled runs that post a complete exception",
+          "text": "The proportion of scheduled runs that post a complete exception summary before the shift-start deadline.",
           "pattern": ["sem_proportion_scheduled_runs"],
           "answerRecognition": {
             "semanticPatterns": ["proportion scheduled runs"],
@@ -10489,7 +10489,7 @@
         },
         {
           "id": "B",
-          "text": "Let in-flight runs finish on the current model and route new runs to the new",
+          "text": "Let in-flight runs finish on the current model and route new runs to the new one, shifting traffic gradually.",
           "pattern": ["sem_let_in_flight_runs"],
           "answerRecognition": {
             "semanticPatterns": ["let in-flight runs"],
@@ -11162,7 +11162,7 @@
         },
         {
           "id": "D",
-          "text": "Grade a weekly batch against reference documents and report the",
+          "text": "Grade a weekly batch against reference documents and report the score each Monday.",
           "pattern": []
         }
       ],
@@ -11264,7 +11264,7 @@
         },
         {
           "id": "D",
-          "text": "Routine human review can stop, and the judge can replace both",
+          "text": "Routine human review can stop, and the judge can replace both annotators.",
           "pattern": []
         }
       ],
@@ -11387,7 +11387,7 @@
         },
         {
           "id": "B",
-          "text": "Push rotated provider keys to every plant machine on a schedule through",
+          "text": "Push rotated provider keys to every plant machine on a schedule through device management and log each key by team.",
           "pattern": []
         },
         {
@@ -13483,7 +13483,7 @@
         },
         {
           "id": "B",
-          "text": "Keep subagent delegation and let the lead agent dispatch ten reports at",
+          "text": "Keep subagent delegation and let the lead agent dispatch ten reports at a time in parallel.",
           "pattern": []
         },
         {
