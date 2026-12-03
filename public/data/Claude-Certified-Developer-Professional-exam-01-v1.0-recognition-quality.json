@@ -4380,7 +4380,7 @@
         },
         {
           "id": "B",
-          "text": "Upgrade the exception-handling worker to the newest Opus-tier",
+          "text": "Upgrade the exception-handling worker to the newest Opus-tier generation and delegate the task again. ",
           "pattern": []
         },
         {
@@ -7359,7 +7359,7 @@
         },
         {
           "id": "D",
-          "text": "Rerun the eval several times and compare the spread of scores",
+          "text": "Rerun the eval several times and compare the spread of scores against the measured noise band.",
           "pattern": ["sem_rerun_eval_several"],
           "answerRecognition": {
             "semanticPatterns": ["rerun eval several"],

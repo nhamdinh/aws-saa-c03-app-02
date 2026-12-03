@@ -65,6 +65,17 @@ const CERTIFICATIONS: CertificationConfig[] = [
       },
     ],
   },
+  {
+    id: 'claude-certified-developer-professional',
+    title: 'Claude Certified Developer Professional',
+    description: 'Luyện thi SAA-C03 · 65 câu hỏi · Phân tích đáp án và nhận diện bẫy',
+    exams: [
+      {
+        id: 'claude-developer-professional-exam-01-v1.2-restored-recognition-keywords',
+        path: '/data/claude-certified-developer-professional-exam-01-v1.0.2-pattern-keyword-enhanced.json',
+      },
+    ],
+  },
 ];
 
 const SESSION_KEY = 'certlab-practice-session-v2';
