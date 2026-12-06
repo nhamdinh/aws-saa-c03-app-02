@@ -41,27 +41,27 @@ const CERTIFICATIONS: CertificationConfig[] = [
     exams: [
       {
         id: 'aws-saa-exam-01',
-        path: '/data/aws-saa-exam-01-v1.2.json',
+        path: '/data/aws-saa-exam-01-v1.2.formatted-explanation.enriched.json',
       },
       {
         id: 'aws-saa-exam-02',
-        path: '/data/aws-saa-exam-02.pattern-keyword-reviewed-v2.json',
+        path: '/data/aws-saa-exam-02.pattern-keyword-reviewed-v2.enriched.json',
       },
       {
         id: 'aws-saa-exam-03',
-        path: '/data/aws-saa-exam-03.pattern-keyword-reviewed-v2.json',
+        path: '/data/aws-saa-exam-03.pattern-keyword-reviewed-v2.enriched.json',
       },
       {
         id: 'aws-saa-exam-04',
-        path: '/data/aws-saa-exam-04.pattern-keyword-reviewed-v2.json',
+        path: '/data/aws-saa-exam-04.pattern-keyword-reviewed-v2.enriched.json',
       },
       {
         id: 'aws-saa-exam-05',
-        path: '/data/aws-saa-exam-05.pattern-keyword-reviewed-v2.json',
+        path: '/data/aws-saa-exam-05.pattern-keyword-reviewed-v2.enriched.json',
       },
       {
         id: 'aws-saa-exam-06',
-        path: '/data/aws-saa-exam-06.pattern-keyword-reviewed-v2.json',
+        path: '/data/aws-saa-exam-06.pattern-keyword-reviewed-v2.enriched.json',
       },
     ],
   },
@@ -238,6 +238,11 @@ type QuestionAnswerRelation = {
   distractorContrast?: string;
   evidenceSource?: string[];
   confidence?: 'strong' | 'medium' | 'low' | string;
+};
+type StudySummaryQuestion = Question & {
+  'tóm tắt đề'?: string;
+  'tóm tắt đáp án đúng'?: string;
+  'Tips and tricks'?: string;
 };
 type AnalyticsQuestion = Question & {
   metadata?: { domain?: string; difficulty?: string; tags?: string[] };
@@ -931,6 +936,10 @@ function App() {
   const [showPatterns, setShowPatterns] = useState<boolean>(() =>
     loadStored('certlab-show-patterns-v2', true),
   );
+  // Show the per-question study summary from enriched exam JSON.
+  const [showStudySummary, setShowStudySummary] = useState<boolean>(() =>
+    loadStored('certlab-show-study-summary-v1', false),
+  );
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   useEffect(() => {
@@ -940,6 +949,14 @@ function App() {
       /* storage may be unavailable */
     }
   }, [showPatterns]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('certlab-show-study-summary-v1', JSON.stringify(showStudySummary));
+    } catch {
+      /* storage may be unavailable */
+    }
+  }, [showStudySummary]);
 
   useEffect(() => {
     let cancelled = false;
@@ -1835,6 +1852,107 @@ function App() {
               )}
             </div>
             <h1 className="whitespace-pre-line">{activeQuestion.question}</h1>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 12,
+                margin: '18px 0 12px',
+              }}
+            >
+              <button
+                type="button"
+                role="switch"
+                aria-checked={showStudySummary}
+                aria-label="Hiển thị tóm tắt đề, đáp án đúng và Tips and tricks"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  border: 0,
+                  borderRadius: 999,
+                  padding: '6px 10px',
+                  minWidth: 68,
+                  justifyContent: 'space-between',
+                  cursor: 'pointer',
+                  color: '#fff',
+                  background: showStudySummary ? '#16845b' : '#7b8492',
+                  fontSize: 11,
+                  fontWeight: 700,
+                }}
+                onClick={() => setShowStudySummary((current) => !current)}
+              >
+                <span
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: '50%',
+                    background: '#fff',
+                    display: 'inline-block',
+                  }}
+                />
+                <span>{showStudySummary ? 'ON' : 'OFF'}</span>
+              </button>
+              <span style={{ fontSize: 13, fontWeight: 600 }}>Gợi ý học tập cho câu hỏi</span>
+            </div>
+            {showStudySummary &&
+              (() => {
+                const studyQuestion = activeQuestion as StudySummaryQuestion;
+                const summarySections = [
+                  { title: 'TÓM TẮT ĐỀ', content: studyQuestion['tóm tắt đề'] },
+                  { title: 'TÓM TẮT ĐÁP ÁN ĐÚNG', content: studyQuestion['tóm tắt đáp án đúng'] },
+                  { title: 'TIPS AND TRICKS', content: studyQuestion['Tips and tricks'] },
+                ].filter(
+                  (section) => typeof section.content === 'string' && section.content.trim(),
+                );
+                return (
+                  <section
+                    aria-label="Tóm tắt và mẹo làm bài"
+                    style={{ display: 'grid', gap: 10, margin: '0 0 18px' }}
+                  >
+                    {summarySections.length > 0 ? (
+                      summarySections.map((section) => (
+                        <article
+                          key={section.title}
+                          style={{
+                            padding: 14,
+                            borderRadius: 10,
+                            border: '1px solid var(--border-color, #d7dce2)',
+                            background: 'var(--surface-secondary, rgba(127,127,127,0.06))',
+                          }}
+                        >
+                          <h3
+                            style={{
+                              margin: '0 0 7px',
+                              fontSize: 12,
+                              letterSpacing: '.04em',
+                              fontWeight: 750,
+                            }}
+                          >
+                            {section.title}
+                          </h3>
+                          <p style={{ margin: 0, whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>
+                            {section.content}
+                          </p>
+                        </article>
+                      ))
+                    ) : (
+                      <p
+                        style={{
+                          margin: 0,
+                          padding: 12,
+                          borderRadius: 8,
+                          background: 'rgba(127,127,127,0.08)',
+                        }}
+                      >
+                        Câu hỏi này chưa có dữ liệu tóm tắt. Hãy sử dụng file JSON đã bổ sung 3
+                        trường học tập.
+                      </p>
+                    )}
+                  </section>
+                );
+              })()}
             {activeQuestion.type === 'multi-select' && (
               <p className="multi-hint">
                 Select {activeQuestion.selectCount ?? activeQuestion.correctAnswers.length} answers.
