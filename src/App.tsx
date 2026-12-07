@@ -2011,7 +2011,7 @@ function App() {
                 analytics={(activeExam as AnalyticsExamFile | undefined)?.answerPatternAnalytics}
               />
             ) : null}
-            {showPatterns && (
+            {!!0 && (
               <>
                 <div
                   className={`answer-feedback ${correct ? 'feedback-correct' : 'feedback-wrong'}`}
@@ -2089,6 +2089,10 @@ function App() {
                     <ArrowRight size={17} />
                   </button>
                 )}
+                <button className="next-button" onClick={nextQuestion}>
+                  {session.currentIndex === session.questions.length - 1 ? 'Submit' : 'Next'}{' '}
+                  <ArrowRight size={17} />
+                </button>
               </div>
               <div className="right-actions">
                 <button
