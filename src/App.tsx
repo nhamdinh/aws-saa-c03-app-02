@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  Copy,
   CircleHelp,
   Clock3,
   Layers3,
@@ -34,34 +35,46 @@ type SessionContext = {
 
 // Add future certifications/exams here. Each JSON file represents one complete exam.
 const CERTIFICATIONS: CertificationConfig[] = [
+  // {
+  //   id: 'aws-saa-c03',
+  //   title: 'AWS Certified Solutions Architect – Associate',
+  //   description: 'Luyện thi SAA-C03 · 65 câu hỏi · Phân tích đáp án và nhận diện bẫy',
+  //   exams: [
+  //     {
+  //       id: 'aws-saa-exam-01',
+  //       path: '/data/aws-saa-exam-01-v1.2.formatted-explanation.enriched.json',
+  //     },
+  //     {
+  //       id: 'aws-saa-exam-02',
+  //       path: '/data/aws-saa-exam-02.pattern-keyword-reviewed-v2.enriched.json',
+  //     },
+  //     {
+  //       id: 'aws-saa-exam-03',
+  //       path: '/data/aws-saa-exam-03.pattern-keyword-reviewed-v2.enriched.json',
+  //     },
+  //     {
+  //       id: 'aws-saa-exam-04',
+  //       path: '/data/aws-saa-exam-04.pattern-keyword-reviewed-v2.enriched.json',
+  //     },
+  //     {
+  //       id: 'aws-saa-exam-05',
+  //       path: '/data/aws-saa-exam-05.pattern-keyword-reviewed-v2.enriched.json',
+  //     },
+  //     {
+  //       id: 'aws-saa-exam-06',
+  //       path: '/data/aws-saa-exam-06.pattern-keyword-reviewed-v2.enriched.json',
+  //     },
+  //   ],
+  // },
   {
-    id: 'aws-saa-c03',
-    title: 'AWS Certified Solutions Architect – Associate',
-    description: 'Luyện thi SAA-C03 · 65 câu hỏi · Phân tích đáp án và nhận diện bẫy',
+    id: 'databricks-certified-data-engineer-professional',
+    title: 'Databricks Certified Data Engineer Professional',
+    description:
+      'Luyện thi Databricks Certified Data Engineer Professional · Phân tích đáp án và nhận diện bẫy',
     exams: [
       {
-        id: 'aws-saa-exam-01',
-        path: '/data/aws-saa-exam-01-v1.2.formatted-explanation.enriched.json',
-      },
-      {
-        id: 'aws-saa-exam-02',
-        path: '/data/aws-saa-exam-02.pattern-keyword-reviewed-v2.enriched.json',
-      },
-      {
-        id: 'aws-saa-exam-03',
-        path: '/data/aws-saa-exam-03.pattern-keyword-reviewed-v2.enriched.json',
-      },
-      {
-        id: 'aws-saa-exam-04',
-        path: '/data/aws-saa-exam-04.pattern-keyword-reviewed-v2.enriched.json',
-      },
-      {
-        id: 'aws-saa-exam-05',
-        path: '/data/aws-saa-exam-05.pattern-keyword-reviewed-v2.enriched.json',
-      },
-      {
-        id: 'aws-saa-exam-06',
-        path: '/data/aws-saa-exam-06.pattern-keyword-reviewed-v2.enriched.json',
+        id: 'databricks-de-prof-pdf-2',
+        path: '/data/databricks-de-prof-pdf-2.q061-120.enriched.json',
       },
     ],
   },
@@ -244,6 +257,127 @@ type StudySummaryQuestion = Question & {
   'tóm tắt đáp án đúng'?: string;
   'Tips and tricks'?: string;
 };
+
+type QuestionContentBlock = {
+  type: 'text' | 'code' | 'sql' | 'terminal' | 'output' | 'image';
+  content?: string;
+  language?: string;
+  showLineNumbers?: boolean;
+  src?: string;
+  alt?: string;
+};
+type ContentBlockQuestion = Question & { contentBlocks?: QuestionContentBlock[] };
+
+/** Render ordered question content blocks, with a legacy Markdown-fence fallback. */
+function QuestionPrompt({ question }: { question: Question }) {
+  const extended = question as ContentBlockQuestion;
+  const blocks: QuestionContentBlock[] = Array.isArray(extended.contentBlocks)
+    ? extended.contentBlocks
+    : splitLegacyCodeFences(question.question);
+
+  return (
+    <div className="question-prompt">
+      {blocks.map((block, index) => {
+        const key = `${block.type}-${index}`;
+        if (
+          block.type === 'code' ||
+          block.type === 'sql' ||
+          block.type === 'terminal' ||
+          block.type === 'output'
+        ) {
+          return <CodeBlock key={key} block={block} />;
+        }
+        if (block.type === 'image' && block.src) {
+          return (
+            <img
+              key={key}
+              className="question-content-image"
+              src={block.src}
+              alt={block.alt ?? 'Question illustration'}
+            />
+          );
+        }
+        return (
+          <p className="question-prompt-text" key={key}>
+            {block.content ?? ''}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+function splitLegacyCodeFences(value: string): QuestionContentBlock[] {
+  const blocks: QuestionContentBlock[] = [];
+  const fence = /```([\w+-]*)\n([\s\S]*?)```/g;
+  let cursor = 0;
+  let match: RegExpExecArray | null;
+  while ((match = fence.exec(value)) !== null) {
+    if (match.index > cursor) {
+      const text = value.slice(cursor, match.index).trim();
+      if (text) blocks.push({ type: 'text', content: text });
+    }
+    blocks.push({
+      type: 'code',
+      language: match[1] || 'text',
+      content: match[2].replace(/\n$/, ''),
+      showLineNumbers: true,
+    });
+    cursor = fence.lastIndex;
+  }
+  const remainder = value.slice(cursor).trim();
+  if (remainder) blocks.push({ type: 'text', content: remainder });
+  return blocks.length ? blocks : [{ type: 'text', content: value }];
+}
+
+function CodeBlock({ block }: { block: QuestionContentBlock }) {
+  const language =
+    block.language ||
+    (block.type === 'sql'
+      ? 'sql'
+      : block.type === 'terminal'
+        ? 'bash'
+        : block.type === 'output'
+          ? 'output'
+          : 'text');
+  const lines = (block.content ?? '').split('\n');
+  const copyCode = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(block.content ?? '');
+    }
+  };
+
+  return (
+    <section className="question-code-block" aria-label={`${language} code block`}>
+      <header className="question-code-header">
+        <span className="question-code-language">{language}</span>
+        <button
+          type="button"
+          className="question-code-copy"
+          onClick={copyCode}
+          aria-label="Copy code"
+          title="Copy code"
+        >
+          <Copy size={14} /> <span>Copy</span>
+        </button>
+      </header>
+      <pre className="question-code-pre">
+        <code>
+          {lines.map((line, index) => (
+            <span className="question-code-line" key={index}>
+              {block.showLineNumbers && (
+                <span className="question-code-line-number" aria-hidden="true">
+                  {index + 1}
+                </span>
+              )}
+              <span>{line || ' '}</span>
+            </span>
+          ))}
+        </code>
+      </pre>
+    </section>
+  );
+}
 type AnalyticsQuestion = Question & {
   metadata?: { domain?: string; difficulty?: string; tags?: string[] };
   studyGuide?: StudyGuideData | null;
@@ -535,7 +669,11 @@ function OptionPatternSignals({
           <span
             className="from-answer"
             key={text}
-            style={{ backgroundColor: 'AccentColor', fontSize: '14px' }}
+            style={{
+              backgroundColor: 'var(--mark-keyword-bg)',
+              color: 'var(--mark-keyword-text)',
+              fontSize: '14px',
+            }}
           >
             {text}
           </span>
@@ -835,7 +973,7 @@ function StudyGuidePanel({
       ) : null}
       <h3 style={headingStyle}>Mẹo cho câu này</h3>
       <div style={cardStyle}>
-        <strong style={{ color: '#83a8ff', display: 'block', marginBottom: 12 }}>
+        <strong style={{ color: 'var(--tone-blue)', display: 'block', marginBottom: 12 }}>
           {guide?.category ?? question.metadata?.domain ?? 'Study guide'}
         </strong>
         {guide?.questionSays && (
@@ -870,13 +1008,13 @@ function StudyGuidePanel({
               <div
                 key={id}
                 style={{
-                  borderLeft: '4px solid #ff817b',
+                  borderLeft: '4px solid var(--tone-red)',
                   padding: '8px 12px',
                   margin: '8px 0',
                   lineHeight: 1.65,
                 }}
               >
-                <strong style={{ color: '#ff817b' }}>{id} </strong>
+                <strong style={{ color: 'var(--tone-red)' }}>{id} </strong>
                 {option && (
                   <>
                     <HighlightedOptionText
@@ -967,15 +1105,15 @@ function App() {
           if (!response.ok) throw new Error(`Không thể tải dữ liệu ${exam.path}`);
           const rawFile = (await response.json()) as AnalyticsExamFile;
           const file = normalizeExamRecognition(rawFile);
-          if (
-            !Array.isArray(file.questions) ||
-            file.questions.length < 60 ||
-            file.questions.length > 200
-          ) {
-            throw new Error(
-              `${file.title}: mỗi đề phải có từ 60 đến 200 câu hỏi (hiện có ${file.questions?.length ?? 0}).`,
-            );
-          }
+          // if (
+          //   !Array.isArray(file.questions) ||
+          //   file.questions.length < 60 ||
+          //   file.questions.length > 200
+          // ) {
+          //   throw new Error(
+          //     `${file.title}: mỗi đề phải có từ 60 đến 200 câu hỏi (hiện có ${file.questions?.length ?? 0}).`,
+          //   );
+          // }
           if (file.certificationId !== certification.id) {
             throw new Error(
               `certificationId trong ${exam.path} không khớp cấu hình ${certification.id}.`,
@@ -1629,34 +1767,64 @@ function App() {
   return (
     <main className={`app-shell exam-shell ${isDark ? 'dark' : ''}`}>
       <style>{`
+        /* Color tokens: every text/background pair below is defined once per mode. */
+        .app-shell.exam-shell { color-scheme:light; --guide-text:#1f2937; --guide-muted:#4b5b73; --guide-card:#f6f8fc; --guide-border:#cbd5e3; --border-color:#cbd5e3; --surface-secondary:#f3f6fb; --exam-surface:#ffffff; --option-surface:#ffffff; --option-selected:#e3edff; --option-correct:#ddf5e8; --option-wrong:#fde5e3; --tone-blue:#1d4ed8; --tone-green:#0b6140; --tone-amber:#744700; --tone-orange:#8a3b05; --tone-red:#a61b12; --mark-pattern-bg:#fde68a; --mark-pattern-text:#422006; --mark-keyword-bg:#cfe8ff; --mark-keyword-text:#0b3b66; --mark-red-bg:#fdd5d2; --mark-red-text:#7f1d1d; }
+        .app-shell.exam-shell.dark { color-scheme:dark; --guide-text:#e8edf7; --guide-muted:#b4c0d4; --guide-card:#101522; --guide-border:#3a465c; --border-color:#3a465c; --surface-secondary:#1e2738; --exam-surface:#171e2c; --option-surface:#1c2535; --option-selected:#1f3763; --option-correct:#143d2e; --option-wrong:#4a2024; --tone-blue:#8fbcff; --tone-green:#6ee0ab; --tone-amber:#f0cf6a; --tone-orange:#f4b274; --tone-red:#ff9a94; --mark-pattern-bg:#5a4a0c; --mark-pattern-text:#ffe98a; --mark-keyword-bg:#123f5e; --mark-keyword-text:#a9e0ff; --mark-red-bg:#5c2023; --mark-red-text:#ffc2be; }
+        .exam-shell .question-card { background:var(--exam-surface); color:var(--guide-text); }
+        .exam-shell .question-meta { color:var(--guide-muted); }
+        .exam-shell .options-list .option-row { background:var(--option-surface); border-color:var(--guide-border); color:var(--guide-text); opacity:1; }
+        .exam-shell .options-list .option-row.selected { background:var(--option-selected); border-color:var(--tone-blue); }
+        .exam-shell .options-list .option-row.option-correct { background:var(--option-correct); border-color:var(--tone-green); }
+        .exam-shell .options-list .option-row.option-wrong { background:var(--option-wrong); border-color:var(--tone-red); }
+        .exam-shell .options-list .option-row .option-text { color:inherit; }
+        .exam-shell .answer-feedback { color:var(--guide-text); }
+        .exam-shell .answer-feedback.feedback-correct { background:var(--option-correct); }
+        .exam-shell .answer-feedback.feedback-wrong { background:var(--option-wrong); }
+        .exam-shell .answer-feedback .answer-explanation { background:var(--exam-surface); }
+        .exam-shell .answer-feedback > span > mark { background:var(--mark-pattern-bg); color:var(--mark-pattern-text); }
+        .exam-shell .multi-hint { color:var(--guide-muted); }
+        .question-prompt { display:grid; gap:12px; min-width:0; margin:12px 0 18px; }
+        .question-prompt-text { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.75; color:var(--guide-text,#202938); }
+        .question-code-block { min-width:0; overflow:hidden; border:1px solid #344155; border-radius:11px; background:#111827; color:#e5e7eb; box-shadow:0 5px 18px rgba(0,0,0,.12); }
+        .question-code-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 13px; border-bottom:1px solid #303b4d; background:#172235; }
+        .question-code-language { color:#a9c7f5; font:700 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; text-transform:uppercase; letter-spacing:.06em; }
+        .question-code-copy { display:inline-flex; align-items:center; gap:6px; border:1px solid #43516a; border-radius:6px; padding:5px 8px; background:#202d41; color:#dce6f5; font-size:11px; cursor:pointer; }
+        .question-code-copy:hover { background:#2a3a53; }
+        .question-code-pre { margin:0; padding:13px 0; overflow-x:auto; tab-size:4; font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace; }
+        .question-code-pre code { display:block; min-width:max-content; }
+        .question-code-line { display:grid; grid-template-columns:auto 1fr; min-height:1.7em; padding:0 15px; white-space:pre; }
+        .question-code-line-number { width:28px; padding-right:12px; color:#94a3b8; text-align:right; user-select:none; }
+        .question-content-image { display:block; max-width:100%; height:auto; border:1px solid var(--border-color,#d7dce2); border-radius:9px; }
+        .answer-explanation-content .question-prompt { margin:0; gap:9px; }
+        .answer-explanation-content .question-prompt-text { color:var(--guide-text,#e8edf7); font-size:13px; }
         .study-guide-line { display:grid; grid-template-columns: 150px minmax(0,1fr); gap:12px; margin:8px 0; align-items:start; }
-        .study-guide-line > span { color:#9aaac4; font:700 12px/1.5 ui-monospace,monospace; letter-spacing:.06em; }
+        .study-guide-line > span { color:var(--guide-muted); font:700 12px/1.5 ui-monospace,monospace; letter-spacing:.06em; }
         .study-guide-line p { margin:0; line-height:1.65; overflow-wrap:anywhere; }
-        .study-guide mark { background:#f5d83f; color:#111827; padding:1px 4px; border-radius:3px; }
-        .study-guide-empty,.study-guide-muted { color:#9aaac4; font-size:.92em; }
+        .study-guide mark { background:var(--mark-pattern-bg); color:var(--mark-pattern-text); padding:1px 4px; border-radius:3px; }
+        .study-guide-empty,.study-guide-muted { color:var(--guide-muted); font-size:.92em; }
         .study-guide-empty { margin:0; }
         .study-guide p { line-height:1.65; }
         .practice-mode-indicator { display:inline-flex; align-items:center; margin-left:8px; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; }
-        .practice-mode-indicator.with-patterns { color:#e6c84f; background:rgba(230,200,79,.12); border:1px solid rgba(230,200,79,.35); }
-        .practice-mode-indicator.without-patterns { color:#65c99a; background:rgba(65,180,125,.12); border:1px solid rgba(65,180,125,.35); }
-        .pattern-red { background:rgba(255,75,75,.24); color:#ff7777; outline:1px solid rgba(255,75,75,.45); border-radius:3px; padding:0 2px; font-weight:800; }
-        .pattern-positive { background:rgba(255,220,65,.30); color:#ffe36e; outline:1px solid rgba(255,220,65,.55); border-radius:3px; padding:0 2px; font-weight:800; }
-        .recognition-keyword-highlight { background:rgba(75,190,255,.24); color:#83d7ff; outline:1px solid rgba(75,190,255,.65); border-radius:3px; padding:0 3px; font-weight:900; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; }
-        .semantic-pattern-highlight { background:rgba(255,215,55,.42); color:#ffe36e; outline:1px solid rgba(255,215,55,.78); border-radius:3px; padding:0 3px; font-weight:900; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-        .pattern-stat-pill { display:inline-flex; flex-wrap:wrap; gap:7px; align-items:center; border:1px solid #a64f4b; color:#ff817b; background:rgba(130,35,35,.12); border-radius:8px; padding:5px 10px; margin:6px 6px 2px 0; font:600 12px/1.5 ui-monospace,monospace; }
+        .practice-mode-indicator.with-patterns { color:var(--tone-amber); background:rgba(230,200,79,.12); border:1px solid rgba(230,200,79,.35); }
+        .practice-mode-indicator.without-patterns { color:var(--tone-green); background:rgba(65,180,125,.12); border:1px solid rgba(65,180,125,.35); }
+        .pattern-red { background:var(--mark-red-bg); color:var(--mark-red-text); outline:1px solid rgba(255,75,75,.45); border-radius:3px; padding:0 2px; font-weight:800; }
+        .pattern-positive { background:var(--mark-pattern-bg); color:var(--mark-pattern-text); outline:1px solid rgba(255,220,65,.55); border-radius:3px; padding:0 2px; font-weight:800; }
+        .recognition-keyword-highlight { background:var(--mark-keyword-bg); color:var(--mark-keyword-text); outline:1px solid rgba(75,190,255,.65); border-radius:3px; padding:0 3px; font-weight:900; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; }
+        .semantic-pattern-highlight { background:var(--mark-pattern-bg); color:var(--mark-pattern-text); outline:1px solid rgba(255,215,55,.78); border-radius:3px; padding:0 3px; font-weight:900; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+        .pattern-stat-pill { display:inline-flex; flex-wrap:wrap; gap:7px; align-items:center; border:1px solid #a64f4b; color:var(--tone-red); background:rgba(130,35,35,.12); border-radius:8px; padding:5px 10px; margin:6px 6px 2px 0; font:600 12px/1.5 ui-monospace,monospace; }
         .pattern-stat-pill span { opacity:.9; }
-        .pattern-stat-exception { border-color:#b58b29; color:#f3c34d; background:rgba(181,139,41,.08); }
+        .pattern-stat-exception { border-color:#b58b29; color:var(--tone-amber); background:rgba(181,139,41,.08); }
 
         .option-pattern-evidence { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
         .pattern-evidence-card { flex:1 1 240px; min-width:220px; max-width:100%; border:1px solid var(--guide-border,#39445a); border-radius:8px; padding:6px 9px; background:rgba(120,130,150,.06); font-size:11px; }
         .pattern-evidence-card.is-positive { border-left:3px solid #d7b93e; }
         .pattern-evidence-card.is-red { border-left:3px solid #df6868; }
         .pattern-evidence-card summary { cursor:pointer; display:flex; justify-content:space-between; gap:8px; font-weight:700; }
-        .pattern-evidence-card summary small { opacity:.72; white-space:nowrap; }
+        .pattern-evidence-card summary small { color:var(--guide-muted); white-space:nowrap; }
         .pattern-evidence-metrics { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:8px; color:var(--guide-muted,#a8b5ca); }
         .pattern-evidence-metrics b { color:var(--guide-text,#e8edf7); }
-        .pattern-evidence-warning { margin-top:7px; color:#f2c75c; line-height:1.45; }
-        .pattern-evidence-note { margin-top:5px; opacity:.75; }
+        .pattern-evidence-warning { margin-top:7px; color:var(--tone-amber); line-height:1.45; }
+        .pattern-evidence-note { margin-top:5px; color:var(--guide-muted); }
         .pattern-corpus-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; margin-bottom:10px; }
         .pattern-corpus-summary div { display:flex; flex-direction:column; gap:2px; padding:10px; border:1px solid var(--guide-border,#30384a); border-radius:9px; background:var(--guide-card,#101522); }
         .pattern-corpus-summary b { font-size:18px; }
@@ -1667,15 +1835,15 @@ function App() {
         .pattern-limitations li { margin:5px 0; }
         .option-pattern-signals { display:flex; flex-wrap:wrap; align-items:flex-start; gap:7px; margin:10px 0 8px; font-size:12px; color:var(--guide-muted,#a8b5ca); width:100%; }
         .correct-answer-hint { margin:18px 0 8px; padding:14px 16px; border:1px solid rgba(85,214,154,.42); border-left:4px solid #55d69a; border-radius:10px; background:rgba(55,170,115,.075); }
-        .correct-answer-hint-title { margin-bottom:10px; color:#69d9a5; font-size:12px; font-weight:900; letter-spacing:.08em; }
-        .correct-answer-hint-empty { margin:6px 0 0; color:#f0b66b; font-size:12px; }
+        .correct-answer-hint-title { margin-bottom:10px; color:var(--tone-green); font-size:12px; font-weight:900; letter-spacing:.08em; }
+        .correct-answer-hint-empty { margin:6px 0 0; color:var(--tone-orange); font-size:12px; }
         .answer-explanation { display:block; flex-basis:100%; margin-top:12px; padding:12px 14px; border:1px solid rgba(99,155,225,.32); border-left:3px solid #6da8ed; border-radius:9px; background:rgba(75,130,205,.08); white-space:normal; }
-        .answer-explanation-title { display:block; margin-bottom:6px; color:#83baff; font-size:11px; font-weight:900; letter-spacing:.08em; }
+        .answer-explanation-title { display:block; margin-bottom:6px; color:var(--tone-blue); font-size:11px; font-weight:900; letter-spacing:.08em; }
         .answer-explanation p { margin:0; color:var(--guide-text,#e8edf7); font-size:13px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
 
         .correct-answer-hint-option { display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; align-items:start; }
         .correct-answer-hint-option + .correct-answer-hint-option { margin-top:12px; padding-top:12px; border-top:1px solid rgba(85,214,154,.2); }
-        .correct-answer-hint-letter { color:#55d69a; font-size:14px; }
+        .correct-answer-hint-letter { color:var(--tone-green); font-size:14px; }
         .correct-answer-hint-content { min-width:0; }
         .correct-answer-hint-text { line-height:1.65; overflow-wrap:anywhere; }
         .correct-answer-hint .option-pattern-signals { margin:9px 0 0; }
@@ -1683,55 +1851,55 @@ function App() {
         .option-pattern-signals > b { font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
         .option-pattern-chips,.pattern-family-chips { display:flex; flex-wrap:wrap; gap:6px; }
         .option-pattern-chips span { display:inline-flex; padding:4px 8px; border:1px solid rgba(91,160,255,.38); border-radius:999px; background:rgba(68,139,255,.12); color:var(--guide-text,#dce9ff); font-size:11px; font-weight:700; }
-        .option-pattern-chips span.from-question { border-style:dashed; border-color:rgba(230,190,75,.55); background:rgba(230,190,75,.10); color:#f0d27a; }
+        .option-pattern-chips span.from-question { border-style:dashed; border-color:rgba(230,190,75,.55); background:rgba(230,190,75,.10); color:var(--tone-amber); }
         .pattern-family-list { margin:14px 0 18px; padding:13px; border:1px solid var(--guide-border,#30384a); border-radius:10px; background:var(--guide-card,#101522); }
         .pattern-family-list > b { display:block; margin-bottom:10px; font-size:12px; }
         .pattern-family-chips span { display:inline-flex; align-items:center; gap:7px; padding:5px 8px; border-radius:7px; background:rgba(120,140,170,.13); font-size:11px; }
-        .pattern-family-chips small { opacity:.7; font-variant-numeric:tabular-nums; }
+        .pattern-family-chips small { color:var(--guide-muted); font-variant-numeric:tabular-nums; }
         .pattern-limitations p { margin:8px 0; line-height:1.6; }
         .recognition-quality { display:inline-block; margin:6px 0; padding:3px 7px; border-radius:6px; font-size:11px; font-weight:700; }
-        .quality-strong { color:#55d69a; background:rgba(50,155,112,.12); }
-        .quality-moderate { color:#e7bd54; background:rgba(181,139,41,.12); }
-        .quality-low { color:#f0a45a; background:rgba(210,120,45,.12); }
+        .quality-strong { color:var(--tone-green); background:rgba(50,155,112,.12); }
+        .quality-moderate { color:var(--tone-amber); background:rgba(181,139,41,.12); }
+        .quality-low { color:var(--tone-orange); background:rgba(210,120,45,.12); }
         .recognition-evidence { margin-top:8px; font-size:11px; }
         .recognition-evidence summary { cursor:pointer; font-weight:700; }
         .recognition-evidence-row { display:grid; gap:3px; padding:7px 0; border-bottom:1px solid var(--guide-border,#30384a); }
         .recognition-evidence-row span,.recognition-evidence-row small,.recognition-warning { color:var(--guide-muted,#a8b5ca); }
         .recognition-warning { display:block; margin-top:7px; line-height:1.5; }
         .answer-recognition { margin-top:10px; padding:10px 12px; border:1px solid rgba(85,214,154,.35); border-radius:8px; background:rgba(55,170,115,.07); font-size:12px; }
-        .answer-recognition > strong { display:block; margin-bottom:7px; color:#69d9a5; }
+        .answer-recognition > strong { display:block; margin-bottom:7px; color:var(--tone-green); }
         .recognition-keywords { display:flex; flex-wrap:wrap; gap:6px; }
         .recognition-keywords mark { padding:3px 7px; border-radius:5px; background:rgba(85,214,154,.18); color:var(--guide-text,#e8edf7); font-weight:700; overflow-wrap:anywhere; }
         .recognition-pattern-line { margin-top:7px; color:var(--guide-muted,#a8b5ca); line-height:1.5; overflow-wrap:anywhere; }
         .recognition-pattern-line b { color:var(--guide-text,#e8edf7); }
 
-        .pattern-stat-positive { border-color:#329b70; color:#55d69a; background:rgba(50,155,112,.10); }
+        .pattern-stat-positive { border-color:#329b70; color:var(--tone-green); background:rgba(50,155,112,.10); }
         .red-flag-list { padding-left:22px; }
         .red-flag-list li { margin:12px 0; line-height:1.7; }
         .qa-relations { margin:18px 0 24px; padding:16px; border:1px solid var(--guide-border,#354158); border-radius:14px; background:linear-gradient(145deg,rgba(64,116,190,.10),rgba(64,116,190,.025)); }
         .qa-relations-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
-        .qa-eyebrow { color:#83baff; font:800 10px/1.4 ui-monospace,monospace; letter-spacing:.13em; }
+        .qa-eyebrow { color:var(--tone-blue); font:800 10px/1.4 ui-monospace,monospace; letter-spacing:.13em; }
         .qa-relations-heading h3 { margin:3px 0 0; font-size:16px; color:var(--guide-text,#e8edf7); }
         .qa-count { color:var(--guide-muted,#a8b5ca); font-size:10px; white-space:nowrap; }
         .qa-relation-card { padding:13px; margin-top:10px; border:1px solid var(--guide-border,#354158); border-radius:10px; background:var(--guide-card,#101522); }
         .qa-relation-card.is-low-confidence { border-style:dashed; }
         .qa-relation-topline { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; font-size:12px; }
-        .qa-confidence { border-radius:999px; padding:3px 8px; font-size:10px; font-weight:800; background:rgba(230,190,75,.12); color:#e8c86a; }
-        .confidence-strong { color:#65d6a1; background:rgba(65,190,130,.12); }
-        .confidence-low { color:#efad68; background:rgba(220,140,65,.12); }
+        .qa-confidence { border-radius:999px; padding:3px 8px; font-size:10px; font-weight:800; background:rgba(230,190,75,.12); color:var(--tone-amber); }
+        .confidence-strong { color:var(--tone-green); background:rgba(65,190,130,.12); }
+        .confidence-low { color:var(--tone-orange); background:rgba(220,140,65,.12); }
         .qa-signal-grid { display:grid; grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr); gap:9px; align-items:stretch; }
         .qa-signal { min-width:0; padding:10px; border-radius:8px; background:rgba(125,145,175,.08); }
         .qa-signal > span { display:block; font-size:9px; font-weight:900; letter-spacing:.08em; color:var(--guide-muted,#a8b5ca); }
         .qa-signal p { margin:6px 0 0; line-height:1.55; font-size:13px; overflow-wrap:anywhere; }
         .question-signal { border-left:3px solid #69aaf2; }
         .answer-signal { border-left:3px solid #55c995; }
-        .qa-arrow { display:grid; place-items:center; color:#83baff; font-size:20px; }
+        .qa-arrow { display:grid; place-items:center; color:var(--tone-blue); font-size:20px; }
         .qa-differentiator { margin:10px 0 0; padding:8px 10px; border-radius:7px; background:rgba(90,150,225,.08); color:var(--guide-text,#e8edf7); font-size:12px; font-weight:700; overflow-wrap:anywhere; }
         .qa-why,.qa-distractor p,.qa-quality-note { margin:9px 0 0; color:var(--guide-muted,#a8b5ca); font-size:12px; line-height:1.6; }
         .qa-why b { color:var(--guide-text,#e8edf7); }
         .qa-distractor { margin-top:8px; font-size:12px; }
-        .qa-distractor summary { cursor:pointer; color:#e5b86a; font-weight:700; }
-        .qa-quality-note { padding:8px 10px; border-radius:7px; background:rgba(220,140,65,.08); color:#e9b875; }
+        .qa-distractor summary { cursor:pointer; color:var(--tone-amber); font-weight:700; }
+        .qa-quality-note { padding:8px 10px; border-radius:7px; background:rgba(220,140,65,.08); color:var(--tone-amber); }
         @media (max-width:640px) { .study-guide-line { grid-template-columns:1fr; gap:4px; } .qa-relations { padding:12px; } .qa-signal-grid { grid-template-columns:1fr; } .qa-arrow { transform:rotate(90deg); height:14px; } .qa-relations-heading { align-items:flex-start; } }
       `}</style>
       <header className="exam-topbar">
@@ -1851,7 +2019,7 @@ function App() {
                 </span>
               )}
             </div>
-            <h1 className="whitespace-pre-line">{activeQuestion.question}</h1>
+            <QuestionPrompt question={activeQuestion} />
             <div
               style={{
                 display: 'flex',
@@ -1877,7 +2045,7 @@ function App() {
                   justifyContent: 'space-between',
                   cursor: 'pointer',
                   color: '#fff',
-                  background: showStudySummary ? '#16845b' : '#7b8492',
+                  background: showStudySummary ? '#117a52' : '#5b6472',
                   fontSize: 11,
                   fontWeight: 700,
                 }}
@@ -2011,7 +2179,7 @@ function App() {
                 analytics={(activeExam as AnalyticsExamFile | undefined)?.answerPatternAnalytics}
               />
             ) : null}
-            {!!0 && (
+            {showPatterns && (
               <>
                 <div
                   className={`answer-feedback ${correct ? 'feedback-correct' : 'feedback-wrong'}`}
@@ -2036,9 +2204,13 @@ function App() {
                   {activeQuestion?.explanation && (
                     <div className="answer-explanation">
                       <strong className="answer-explanation-title">EXPLANATION · GIẢI THÍCH</strong>
-                      <p style={{ color: '#000', whiteSpace: 'pre-wrap' }}>
-                        {activeQuestion.explanation}
-                      </p>
+                      <div className="answer-explanation-content">
+                        <QuestionPrompt
+                          question={
+                            { ...activeQuestion, question: activeQuestion.explanation } as Question
+                          }
+                        />
+                      </div>
                     </div>
                   )}
                 </div>
@@ -2089,10 +2261,6 @@ function App() {
                     <ArrowRight size={17} />
                   </button>
                 )}
-                <button className="next-button" onClick={nextQuestion}>
-                  {session.currentIndex === session.questions.length - 1 ? 'Submit' : 'Next'}{' '}
-                  <ArrowRight size={17} />
-                </button>
               </div>
               <div className="right-actions">
                 <button
