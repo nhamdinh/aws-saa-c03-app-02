@@ -74,7 +74,7 @@ const CERTIFICATIONS: CertificationConfig[] = [
     exams: [
       {
         id: 'PENDING-EXAMID-BATCH01-DRAFT',
-        path: '/data/BATCH01_PENDING-EXAMID.q001-060.enriched.DRAFT.json',
+        path: '/data/BATCH01_PENDING-EXAMID.q001-060.enriched.DRAFTv2.json',
       },
       {
         id: 'databricks-de-prof-pdf-2',
@@ -82,7 +82,7 @@ const CERTIFICATIONS: CertificationConfig[] = [
       },
       {
         id: 'PENDING-EXAMID-BATCH03-DRAFT',
-        path: '/data/BATCH03_PENDING-EXAMID.q121-180.enriched.DRAFT.json',
+        path: '/data/BATCH03_PENDING-EXAMID.q121-180.enriched.DRAFTv2.json',
       },
     ],
   },
